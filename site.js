@@ -6,12 +6,11 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(pointer: fine)').matches;
 
-  var TOOLS = ['Dart', 'Flutter', 'Python', 'JavaScript', 'HTML & CSS', 'Git', 'GitHub Actions', 'SQLite',
+  var TOOLS = ['Dart', 'Flutter', 'Bluetooth LE', 'iOS', 'Ionic', 'AngularJS', 'Python', 'JavaScript', 'HTML & CSS', 'Git', 'GitHub Actions', 'SQLite',
     'REST APIs', 'Google Play Console', 'Play Developer API', 'Firebase', 'NumPy', 'SciPy', 'skyfield',
     'MediaPipe', 'WebAssembly', 'Linux & shell', 'Figma'];
-  var ROLES = ['Flutter engineer · Android, iOS and web', 'Offline-first, private by design',
-    'Scientific computing on a phone', 'QA that checks against independent sources',
-    'Hindi and English, as equals'];
+  var ROLES = ['Mobile Architect · Flutter · 8.5 years', 'Enterprise BPM apps at Newgen', 'Bluetooth health devices at InnerGize', 'Offline-first, private by design',
+    'Offline-first, private by design', 'Hindi and English, as equals'];
 
   /* ---------- tools + marquee ---------- */
   $('#tools').innerHTML = TOOLS.map(function (t) { return '<span>' + t.replace('&', '&amp;') + '</span>'; }).join('');
@@ -124,6 +123,36 @@
     addEventListener('pointermove', function (e) { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; }, { passive: true });
   }
 
+  /* ---------- depth portrait ---------- */
+  (function () {
+    var tilt = $('#pTilt'), hero = $('.hero-shell'), disc = $('.p-disc'); if (!tilt || reduce) return;
+    var rx = 0, ry = 0, tx = 0, ty = 0, raf = 0, lastOrient = -1e9;
+    function apply() {
+      rx += (tx - rx) * .12; ry += (ty - ry) * .12;
+      tilt.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      disc.style.setProperty('--lx', (50 - ry * 1.6) + '%'); disc.style.setProperty('--ly', (30 + rx * 1.6) + '%');
+      raf = (Math.abs(tx - rx) + Math.abs(ty - ry) > .05) ? requestAnimationFrame(apply) : 0;
+    }
+    function aim(x, y) { tx = Math.max(-18, Math.min(18, -y * 22)); ty = Math.max(-22, Math.min(22, x * 26)); if (!raf) raf = requestAnimationFrame(apply); }
+    hero.addEventListener('pointermove', function (e) {
+      var r = $('#portrait').getBoundingClientRect();
+      aim((e.clientX - (r.left + r.width / 2)) / innerWidth, (e.clientY - (r.top + r.height / 2)) / innerHeight);
+    });
+    hero.addEventListener('pointerleave', function () { aim(0, 0); });
+    // phones: tilt with the device where the browser allows it without a prompt
+    addEventListener('deviceorientation', function (e) {
+      if (e.gamma == null || fine) return;
+      lastOrient = performance.now();
+      aim(Math.max(-1, Math.min(1, e.gamma / 30)) * .6, Math.max(-1, Math.min(1, (e.beta - 45) / 30)) * .6);
+    });
+    // idle drift so the depth reads even before anyone moves
+    var t0 = performance.now();
+    (function idle(t) {
+      if (!hero.matches(':hover') && t - lastOrient > 2000) aim(Math.sin((t - t0) / 2600) * .25, Math.cos((t - t0) / 3400) * .15);
+      setTimeout(function () { requestAnimationFrame(idle); }, 60);
+    })(t0);
+  })();
+
   /* ---------- counters + reveal ---------- */
   function countUp(el) {
     var end = +el.dataset.count; if (reduce) { el.textContent = end; return; }
@@ -144,12 +173,12 @@
     var cio = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { $$('[data-count]', en.target).forEach(countUp); cio.unobserve(en.target); } });
     }, { threshold: .3 });
-    var st = $('.stats'); if (st) cio.observe(st);
+    var st = $('.hero-stats'); if (st) cio.observe(st);
   }
 
   /* ---------- nav ---------- */
   var links = $$('.links a');
-  var secs = ['skills', 'work', 'qa', 'build', 'console', 'kundli', 'contact'].map(function (id) { return document.getElementById(id); });
+  var secs = ['experience', 'skills', 'work', 'qa', 'build', 'console', 'kundli', 'contact'].map(function (id) { return document.getElementById(id); });
   var prog = $('.progress');
   function onScroll() {
     var max = document.documentElement.scrollHeight - innerHeight;
@@ -185,17 +214,28 @@
       ['chehra', 'Chehra', 'real-time face reading in the browser', 'chehra/'],
       ['vyuhbhed', 'Vyuhbhed', 'a job hunt run like a campaign', 'work/vyuhbhed.html'],
       ['saath', 'Saath', 'a relationship counsellor on the phone', 'work/saath.html'],
+      ['phonesaar', 'PhoneSaar', 'a faster Android phone or TV, safely, over adb', 'https://pallavsharmaofficial.github.io/PhoneSaar/'],
+      ['tgsearch', 'tgsearch', 'search Telegram as your own account', 'https://pallavsharmaofficial.github.io/tgsearch/'],
+      ['brandhoop', 'Brandhoop', 'a shop app for a mobile store, every role', 'https://github.com/pallavsharmaofficial/brandhoop'],
       ['launchkit', 'Launchkit', 'Google Play shipping, automated', 'work/launchkit.html']
     ];
     var C = {
       help: function () {
-        print('<span class="c">commands</span>\n  whoami          who I am\n  projects        what I have shipped\n  open &lt;name&gt;     open a project page (e.g. open kundlisaar)\n  planets         where the planets are right now\n  skills          what I can do\n  tests           how I check the maths\n  contact         how to reach me\n  kundli          get a kundli\n  sudo hire pallav\n  clear           clear the screen');
+        print('<span class="c">commands</span>\n  whoami          who I am\n  experience      where I have worked\n  linkedin        open my LinkedIn\n  projects        what I have shipped\n  open &lt;name&gt;     open a project page (e.g. open kundlisaar)\n  planets         where the planets are right now\n  skills          what I can do\n  tests           how I check the maths\n  contact         how to reach me\n  kundli          get a kundli\n  sudo hire pallav\n  clear           clear the screen');
       },
       whoami: function () {
-        print('Pallav Sharma · <span class="hi">पल्लव शर्मा</span>\nFlutter engineer. Apps that run entirely on the phone:\nno server, no account, nothing uploaded. Hindi and English.');
+        print('Pallav Sharma · <span class="hi">पल्लव शर्मा</span> · Noida, India\nMobile Architect · Flutter · 8.5 years\nInnerGize (DUSQ) · Newgen Software · Hexaview Technologies\nB.Tech Computer Engineering, BKBIET Pilani');
       },
+      experience: function () {
+        print(['<span class="c">Dec 2025 – now </span> Mobile Architect · InnerGize (DUSQ)',
+          '<span class="c">Dec 2020 – now </span> Senior Software Engineer · Newgen Software',
+          '<span class="c">Jun 2018 – 2020</span> Application Engineer · Hexaview Technologies',
+          '<span class="c">Jan 2018       </span> Associate Application Engineer · Hexaview',
+          '<span class="c">2014 – 2018    </span> B.Tech Computer Engineering · BKBIET Pilani'].join('\n'));
+      },
+      linkedin: function () { print('opening linkedin.com/in/the-pallav-sharma…', 'm'); setTimeout(function () { location.href = 'https://www.linkedin.com/in/the-pallav-sharma'; }, 500); },
       projects: function () {
-        print(PROJECTS.map(function (p) { return '<span class="c">' + p[0].padEnd(12) + '</span> ' + p[2]; }).join('\n') + '\n<span class="m">type "open kundlisaar"</span>');
+        print('<span class="m">at work</span>\n  DUSQ · NewgenONE Mobile · iBPS Mobile · ViCardio · ATOM Wealth\n<span class="m">my own</span>\n' + PROJECTS.map(function (p) { return '<span class="c">' + p[0].padEnd(12) + '</span> ' + p[2]; }).join('\n') + '\n<span class="m">type "open kundlisaar"</span>');
       },
       open: function (a) {
         var p = PROJECTS.find(function (x) { return x[0] === (a[0] || '').toLowerCase(); });
