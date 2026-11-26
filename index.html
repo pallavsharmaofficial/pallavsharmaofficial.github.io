@@ -2,442 +2,423 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pallav Sharma — apps that work offline, in Hindi and English</title>
-<meta name="description" content="I build Flutter apps that run entirely on the phone: no server, no account, nothing uploaded. Four of them, including a Vedic astrology engine fitted to NASA JPL data.">
+<meta name="description" content="I build Flutter apps that run entirely on the phone: no server, no account, nothing uploaded. Including a Vedic astrology engine fitted to NASA JPL data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Mukta:wght@400;600&display=swap">
 <link rel="icon" href="assets/kundlisaar.png">
-<meta name="theme-color" content="#111317">
+<meta name="theme-color" content="#03080c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pallav Sharma — apps that work offline">
 <meta property="og:description" content="Flutter apps that run entirely on the phone. No server, no account, nothing uploaded.">
 <meta property="og:url" content="https://pallavsharmaofficial.github.io/">
+<meta property="og:image" content="https://pallavsharmaofficial.github.io/assets/kundlisaar-shot.png">
 <link rel="canonical" href="https://pallavsharmaofficial.github.io/">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"><div class="grid"></div><div class="aur a1"></div><div class="aur a2"></div></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
 
-<nav class="topbar"><div class="wrap">
-  <a href="#" class="back">Pallav Sharma</a>
-  <span class="navlinks">
-    <a href="#skills">Skills</a>
-    <a href="#work">Work</a>
-    <a href="#qa">QA</a>
-    <a href="#kundli">कुंडली</a>
-  </span>
-  <a href="proposal.html" class="btn small primary">Start a project</a>
-</div></nav>
-
-<header class="hero">
+<header class="nav">
   <div class="wrap">
-    <p class="kicker">Pallav Sharma · पल्लव शर्मा</p>
-    <h1>I build apps that keep working<br><em>when the internet stops.</em></h1>
-    <p class="lede">
-      Four apps built, all of them Flutter, all of them bilingual,
-      all of them running entirely on the phone — no server, no account,
-      nothing uploaded. One of them computes the planets from a solar-system
-      model I fitted to NASA JPL's own data, accurate to about an arcsecond,
-      offline.
-    </p>
-    <div class="cta">
-      <a class="btn primary" href="#build">I need an app built</a>
-      <a class="btn ghost" href="#kundli">I want a kundli</a>
+    <div class="bar glass">
+      <a href="#top" class="logo"><img src="assets/kundlisaar.png" alt="" width="32" height="32"><span>Pallav Sharma</span></a>
+      <ul class="links" id="links">
+        <li><a href="#top" class="active">Home</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#qa">QA</a></li>
+        <li><a href="#console">Console</a></li>
+        <li><a href="#kundli" lang="hi">कुंडली</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="proposal.html" class="btn primary talk magnetic">Start a project
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
   </div>
 </header>
 
-<section class="proof">
-  <div class="wrap grid-4">
-    <div><b>4</b><span>apps built</span></div>
-    <div><b>450+</b><span>tests on one app</span></div>
-    <div><b>1″</b><span>ephemeris accuracy</span></div>
-    <div><b>2</b><span>languages, everywhere</span></div>
-  </div>
-</section>
+<main id="main">
+<span id="top"></span>
 
-<section id="skills" class="alt">
+<!-- HERO -->
+<section class="hero">
   <div class="wrap">
-    <h2>What I can do, and how I know</h2>
-    <p class="sub">Every line below points at something on this page you can
-      open and check. I have left out anything I could not show you.</p>
-
-    <div class="skills">
-      <div class="skill">
-        <h4>Flutter &amp; Dart</h4>
-        <p class="lvl">Five apps, one codebase each, Android · iOS · web</p>
-        <p>Bloc and cubits, go_router, deferred loading, golden tests,
-          localisation, platform channels where the plugin did not exist.
-          Shipped to Google Play with signing and release tracks.</p>
-        <p class="ev">KundliSaar · SurSaar · Vyuhbhed · Saath</p>
+    <div class="hero-shell glass">
+      <div class="hero-copy">
+        <span class="pill"><i></i> Taking new projects · same-day reply</span>
+        <p class="kicker">Pallav Sharma · <span class="hi" lang="hi">पल्लव शर्मा</span></p>
+        <h1>I build apps that keep working <em>when the internet stops.<span class="caret" aria-hidden="true"></span></em></h1>
+        <p class="role"><span class="pre">~/</span><span id="typed">Flutter engineer · Android, iOS and web</span></p>
+        <p class="lede">Flutter apps, all of them bilingual, all of them running entirely on the phone: <b>no server, no account, nothing uploaded.</b> One of them computes the planets from a solar-system model I fitted to NASA JPL's own data, accurate to about an arcsecond, offline.</p>
+        <div class="cta">
+          <a class="btn primary magnetic" href="#build">I need an app built
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn magnetic" href="#kundli"><span lang="hi" class="hi">कुंडली</span> I want a kundli</a>
+        </div>
+        <div class="socials" aria-label="Elsewhere">
+          <a href="https://github.com/pallavsharmaofficial" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+          <a href="mailto:pallavsharmaofficial@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+          <a href="#contact" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.1-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.600-2c-.2-.3 0-.5.1-.6l.5-.5.3-.5v-.5l-1-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3 3 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg></a>
+        </div>
       </div>
 
-      <div class="skill">
-        <h4>Numerical &amp; scientific work</h4>
-        <p class="lvl">An ephemeris accurate to about an arcsecond</p>
-        <p>Fitted a Poisson series to NASA JPL's DE440s with matching pursuit
-          in Python, then emitted it as Dart tables that evaluate in
-          milliseconds on a phone. Precession, nutation, light-time,
-          aberration, sidereal frames, rise and set.</p>
-        <p class="ev">KundliSaar's engine · verified against skyfield</p>
-      </div>
-
-      <div class="skill">
-        <h4>On-device signal processing</h4>
-        <p class="lvl">Pitch and chord detection, live, offline</p>
-        <p>Audio from the microphone analysed on the handset in real time,
-          with no server in the path — because the alternative is streaming
-          somebody's room to a datacentre.</p>
-        <p class="ev">SurSaar</p>
-      </div>
-
-      <div class="skill">
-        <h4>Python &amp; automation</h4>
-        <p class="lvl">The boring forty steps, done by a machine</p>
-        <p>Google Play Developer API v3: store listings in every locale,
-          graphics, screenshots, release tracks, all from the command line.
-          Plus the data pipelines behind the astronomy work.</p>
-        <p class="ev">Launchkit</p>
-      </div>
-
-      <div class="skill wide">
-        <h4>Testing &amp; QA — manual and automated</h4>
-        <p class="lvl">450+ tests on one app · test plans · release verification</p>
-        <p>Where the maths is the product, tests are the only thing standing
-          between you and a confident wrong answer. Results are checked
-          against <em>independent</em> sources rather than against themselves,
-          and every bug found gets pinned by a test so it cannot come back.</p>
-        <p>I can take this on as its own piece of work, separate from
-          building: a written test plan, automated suites that run on every
-          push, structured manual passes where automation is the wrong tool,
-          and reports you can actually read and act on — what was tested,
-          what passed, what failed, and how bad each failure is.</p>
-        <p class="ev">KundliSaar · cross-checked against published almanacs
-          and NASA JPL data</p>
-      </div>
-
-      <div class="skill">
-        <h4>Offline-first &amp; privacy</h4>
-        <p class="lvl">No server, no account, nothing uploaded</p>
-        <p>Apps that keep working with the radio off and hold private data on
-          the handset. Harder than it sounds: it means everything, including
-          the heavy computation, has to fit and run locally.</p>
-        <p class="ev">All five apps</p>
-      </div>
-
-      <div class="skill">
-        <h4>CI/CD &amp; release</h4>
-        <p class="lvl">Push to main, it is live</p>
-        <p>GitHub Actions that analyse, test, build the web app, deploy the
-          site and push a Play release. Plus the unglamorous parts: signing
-          keys, store policy, content ratings, closed testing.</p>
-        <p class="ev">Every repository here</p>
-      </div>
-
-      <div class="skill">
-        <h4>Hindi &amp; English, as equals</h4>
-        <p class="lvl">Not a translation layer bolted on at the end</p>
-        <p>Every app reads naturally in both, including the hard parts:
-          Devanagari typography, number and date formats, and domain
-          vocabulary that has no clean English equivalent.</p>
-        <p class="ev">All five apps</p>
+      <div class="hero-stage" id="stage">
+        <div class="stage-fallback" id="fallback" aria-hidden="true"><div class="orb"></div></div>
+        <canvas id="orrery" role="img" aria-label="Live 3D model of the solar system, with each planet placed at today's position. Drag to turn it."></canvas>
+        <span class="corner a"></span><span class="corner b"></span>
+        <div class="warp glass" role="group" aria-label="Time speed">
+          <button type="button" data-w="0" aria-pressed="false">today</button>
+          <button type="button" data-w="2" aria-pressed="true">2 d/s</button>
+          <button type="button" data-w="30" aria-pressed="false">30 d/s</button>
+        </div>
+        <div class="hud tl" aria-hidden="true">
+          <div class="row"><span>date</span><b id="hDate">—</b></div>
+          <div class="row"><span>☿ λ</span><b id="hMe">—</b></div>
+          <div class="row"><span>♀ λ</span><b id="hVe">—</b></div>
+          <div class="row"><span>♂ λ</span><b id="hMa">—</b></div>
+          <div class="row"><span>♃ λ</span><b id="hJu">—</b></div>
+        </div>
+        <div class="stats glass" aria-label="In numbers">
+          <div class="stat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><div><strong data-count="5">5</strong><small>apps built</small></div></div>
+          <div class="stat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg></span><div><strong><span data-count="450">450</span>+</strong><small>tests on one app</small></div></div>
+          <div class="stat"><span class="ic">1″</span><div><strong>1″</strong><small>ephemeris accuracy</small></div></div>
+          <div class="stat"><span class="ic hi" lang="hi">अ</span><div><strong>2</strong><small>languages, everywhere</small></div></div>
+        </div>
+        <div class="codecard glass" aria-hidden="true">
+          <div class="top"><i></i><i></i><i></i><span>ephemeris.dart</span></div>
+          <pre id="code"></pre>
+        </div>
+        <div class="hud br" aria-hidden="true">J2000 mean longitudes<br>drag to orbit · <b>WebGL</b></div>
       </div>
     </div>
-
-    <h3 class="tools-h">Tools I reach for</h3>
-    <p class="tools">Dart · Flutter · Python · JavaScript · HTML &amp; CSS ·
-      Git &amp; GitHub Actions · SQLite · REST APIs · Google Play Console
-      &amp; Developer API · Firebase · NumPy &amp; SciPy · skyfield ·
-      Linux &amp; shell · Figma</p>
-
-    <p class="note">If something you need is not on this list, say so and I
-      will tell you honestly whether I can pick it up quickly or whether you
-      want somebody else. That answer costs you one message and saves you a
-      month.</p>
   </div>
 </section>
 
-<section id="work">
-  <div class="wrap">
-    <h2>What I have actually shipped</h2>
-    <p class="sub">Not mockups. Public repositories, running apps, and the
-      engineering written down so it can be checked.</p>
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
 
-    <article class="card feature">
-      <img src="assets/kundlisaar.png" alt="" class="icon">
+<!-- SKILLS -->
+<section class="block" id="skills">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Skills</span><h2>What I can do, <em>and how I know</em></h2></div>
+      <p>Every card points at something on this page you can open and check. I have left out anything I could not show you.</p>
+    </div>
+    <div class="skills">
+      <article class="skill glass spot rv" style="--c:#5ec8ff">
+        <div class="head"><span class="ic">FL</span><div><h3>Flutter &amp; Dart</h3><p class="lvl">Five apps · Android · iOS · web</p></div></div>
+        <p>Bloc and cubits, go_router, deferred loading, golden tests, localisation, platform channels where the plugin did not exist. Shipped to Google Play with signing and release tracks.</p>
+        <div class="ev"><span>evidence</span><span>KundliSaar</span><span>SurSaar</span><span>Vyuhbhed</span><span>Saath</span></div>
+      </article>
+      <article class="skill glass spot rv" style="--c:#ffcf70">
+        <div class="head"><span class="ic">∑</span><div><h3>Numerical &amp; scientific work</h3><p class="lvl">An ephemeris accurate to ~1 arcsecond</p></div></div>
+        <p>Fitted a Poisson series to NASA JPL's DE440s with matching pursuit in Python, then emitted it as Dart tables that evaluate in milliseconds on a phone. Precession, nutation, light-time, aberration, sidereal frames, rise and set.</p>
+        <div class="ev"><span>evidence</span><span>KundliSaar engine</span><span>verified vs skyfield</span></div>
+      </article>
+      <article class="skill glass spot rv" style="--c:#2fd3b4">
+        <div class="head"><span class="ic">∿</span><div><h3>On-device signal processing</h3><p class="lvl">Pitch and chord detection, live, offline</p></div></div>
+        <p>Microphone audio analysed on the handset in real time, with no server in the path, because the alternative is streaming somebody's room to a datacentre.</p>
+        <div class="ev"><span>evidence</span><span>SurSaar</span></div>
+      </article>
+      <article class="skill glass spot rv" style="--c:#c49bff">
+        <div class="head"><span class="ic">◉</span><div><h3>Computer vision in the browser</h3><p class="lvl">478-point face mesh · live tracking</p></div></div>
+        <p>MediaPipe face landmarks plus a pyramidal Lucas-Kanade tracker that takes over past 60° of head turn, guiding a device to a spot behind the ear in real time. No upload, no server.</p>
+        <div class="ev"><span>evidence</span><span>Chehra</span></div>
+      </article>
+      <article class="skill glass spot rv wide" style="--c:#5af2a4">
+        <div class="head"><span class="ic">QA</span><div><h3>Testing &amp; QA, manual and automated</h3><p class="lvl">450+ tests on one app · test plans · release verification</p></div></div>
+        <p>Where the maths is the product, tests are the only thing standing between you and a confident wrong answer. Results are checked against <em>independent</em> sources rather than against themselves, and every bug found gets pinned by a test so it cannot come back. I take this on as its own piece of work too: a written plan, suites that run on every push, structured manual passes, and reports you can act on.</p>
+        <div class="ev"><span>evidence</span><span>KundliSaar</span><span>published almanacs</span><span>NASA JPL data</span></div>
+      </article>
+      <article class="skill glass spot rv" style="--c:#38bdf8">
+        <div class="head"><span class="ic">Py</span><div><h3>Python &amp; automation</h3><p class="lvl">The boring forty steps, done by a machine</p></div></div>
+        <p>Google Play Developer API v3: store listings in every locale, graphics, screenshots and release tracks, all from the command line. Plus the data pipelines behind the astronomy work.</p>
+        <div class="ev"><span>evidence</span><span>Launchkit</span></div>
+      </article>
+      <article class="skill glass spot rv" style="--c:#7fd8ff">
+        <div class="head"><span class="ic">⌁</span><div><h3>Offline-first &amp; privacy</h3><p class="lvl">No server, no account, nothing uploaded</p></div></div>
+        <p>Apps that keep working with the radio off and hold private data on the handset. That means everything, including the heavy computation, has to fit and run locally.</p>
+        <div class="ev"><span>evidence</span><span>every app here</span></div>
+      </article>
+      <article class="skill glass spot rv" style="--c:#9fb4ff">
+        <div class="head"><span class="ic">CI</span><div><h3>CI/CD &amp; release</h3><p class="lvl">Push to main, it is live</p></div></div>
+        <p>GitHub Actions that analyse, test, build the web app, deploy the site and push a Play release. Plus the unglamorous parts: signing keys, store policy, content ratings, closed testing.</p>
+        <div class="ev"><span>evidence</span><span>every repository</span></div>
+      </article>
+      <article class="skill glass spot rv" style="--c:#ff9c6b">
+        <div class="head"><span class="ic hi" lang="hi">अ</span><div><h3>Hindi &amp; English, as equals</h3><p class="lvl">Not a translation layer bolted on</p></div></div>
+        <p>Every app reads naturally in both, including the hard parts: Devanagari typography, number and date formats, and domain vocabulary with no clean English equivalent.</p>
+        <div class="ev"><span>evidence</span><span>every app here</span></div>
+      </article>
+    </div>
+
+    <div class="tools glass rv">
+      <h3>Tools I reach for</h3>
+      <div class="chips" id="tools"></div>
+    </div>
+    <p class="note rv">If something you need is not on this list, say so and I will tell you honestly whether I can pick it up quickly or whether you want somebody else. That answer costs you one message and saves you a month.</p>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Work</span><h2>What I have <em>actually shipped</em></h2></div>
+      <p>Not mockups. Public repositories, running apps, and the engineering written down so it can be checked.</p>
+    </div>
+
+    <article class="feature glass spot rv">
       <div class="body">
-        <h3>KundliSaar <span class="tag">Flutter · Dart</span></h3>
-        <p>A Vedic astrology app with <b>its own ephemeris</b>. Rather than
-          licence Swiss Ephemeris — which would have forced the whole project
-          open under AGPL — I fitted a Poisson series to JPL's DE440s and
-          emitted it as Dart tables. Planetary longitudes land within about an
-          arcsecond from 1900 to 2070, computed on the handset with the radio
-          off.</p>
-        <p>On top of that: sixteen divisional charts, Vimshottari to three
-          levels with dated periods, a full panchang checked against published
-          almanacs to the minute, Tajika varshphal, ashtakavarga, shadbala,
-          and a predictive layer that names the chart factor behind every
-          sentence it writes.</p>
+        <div class="title"><img src="assets/kundlisaar.png" alt="" width="54" height="54"><div><span class="tag">Flutter · Dart · featured</span><h3>KundliSaar</h3></div></div>
+        <p>A Vedic astrology app with <b>its own ephemeris</b>. Rather than licence Swiss Ephemeris, which would have forced the whole project open under AGPL, I fitted a Poisson series to JPL's DE440s and emitted it as Dart tables. Planetary longitudes land within about an arcsecond from 1900 to 2070, computed on the handset with the radio off.</p>
+        <p>On top of that: sixteen divisional charts, Vimshottari to three levels with dated periods, a full panchang checked against published almanacs to the minute, Tajika varshphal, ashtakavarga, shadbala, and a predictive layer that names the chart factor behind every sentence it writes.</p>
         <ul class="facts">
           <li>450+ tests, verified against skyfield and DE440s</li>
           <li>7,084 Indian towns, searchable without diacritics</li>
           <li>Hindi and English throughout; nothing leaves the device</li>
         </ul>
-        <p class="links">
-          <a href="work/kundlisaar.html">The full story →</a>
-          <a href="https://pallavsharmaofficial.github.io/KundliSaar/app/">Open the app</a>
-          <a href="https://github.com/pallavsharmaofficial/KundliSaar">Source</a>
-        </p>
+        <div class="plinks">
+          <a class="btn primary magnetic" href="work/kundlisaar.html">The full story
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="https://pallavsharmaofficial.github.io/KundliSaar/app/">Open the app</a>
+          <a class="btn" href="https://github.com/pallavsharmaofficial/KundliSaar">Source</a>
+        </div>
       </div>
-      <img src="assets/kundlisaar-shot.png" alt="KundliSaar birth chart screen" class="shot">
+      <div class="stage-phone" id="ksPhone">
+        <div class="phone"><div class="screen">
+          <img class="on" src="assets/shots/kundlisaar-01-chart.png" alt="KundliSaar birth chart screen" width="1080" height="1920">
+          <img src="assets/shots/kundlisaar-02-panchang.png" alt="KundliSaar panchang screen" width="1080" height="1920" loading="lazy">
+          <img src="assets/shots/kundlisaar-03-strengths.png" alt="KundliSaar planetary strengths screen" width="1080" height="1920" loading="lazy">
+          <img src="assets/shots/kundlisaar-04-ask.png" alt="KundliSaar ask a question screen" width="1080" height="1920" loading="lazy">
+          <img src="assets/shots/kundlisaar-05-hastrekha.png" alt="KundliSaar palm reading screen" width="1080" height="1920" loading="lazy">
+        </div></div>
+        <div class="shot-tabs" role="group" aria-label="KundliSaar screens">
+          <button type="button" aria-pressed="true">Chart</button><button type="button" aria-pressed="false">Panchang</button><button type="button" aria-pressed="false">Strengths</button><button type="button" aria-pressed="false">Ask</button><button type="button" aria-pressed="false">Hastrekha</button>
+        </div>
+      </div>
     </article>
 
     <div class="worklist">
-      <a href="ownyourmind/">
-        <img src="assets/ownyourmind.png" alt="">
+      <a class="work glass spot rv with-shot" href="work/sursaar.html">
+        <div class="text">
+          <div class="top"><img src="assets/sursaar.png" alt="" width="48" height="48"><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <h3>SurSaar</h3>
+          <p>A guitar teacher that listens. Pitch and chord detection on the device, so practice works with no signal. Lessons, a tuner, songs and progress tracking.</p>
+          <div class="chips"><span>Flutter</span><span>DSP</span><span>offline</span></div>
+        </div>
+        <div class="thumbs" aria-hidden="true">
+          <img src="assets/shots/sursaar-04-tuner.png" alt="" loading="lazy" width="1080" height="1920">
+          <img src="assets/shots/sursaar-02-practice.png" alt="" loading="lazy" width="1080" height="1920">
+          <img src="assets/shots/sursaar-06-progress.png" alt="" loading="lazy" width="1080" height="1920">
+        </div>
+      </a>
+      <a class="work glass spot rv" href="ownyourmind/">
+        <div class="top"><img src="assets/ownyourmind.png" alt="" width="48" height="48"><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         <h3>OwnYourMind</h3>
-        <p>An inner voice that knocks at random moments and asks who is
-          driving. Experience sampling, an Inner Map of the five koshas, and
-          practices from the Upanishads to the Stoics.</p>
-        <span class="more">See it →</span>
+        <p>An inner voice that knocks at random moments and asks who is driving. Experience sampling, an Inner Map of the five koshas, and practices from the Upanishads to the Stoics.</p>
+        <div class="chips"><span>Flutter web</span><span>APK</span></div>
       </a>
-      <a href="work/sursaar.html">
-        <img src="assets/sursaar.png" alt="">
-        <h3>SurSaar</h3>
-        <p>A guitar teacher that listens. Pitch detection on the device, so
-          practice works with no signal.</p>
-        <span class="more">See it →</span>
+      <a class="work glass spot rv" href="chehra/">
+        <div class="top"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="10" r="6"/><path d="M9 9h.01M15 9h.01M9.5 12.5a3.5 3.5 0 0 0 5 0"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <h3>Chehra</h3>
+        <p>Real-time face reading in the browser, on the device. Finds the spot behind the ear lobe and guides a device there live, with voice and beeps. Installs as a PWA.</p>
+        <div class="chips"><span>MediaPipe</span><span>WASM</span><span>PWA</span></div>
       </a>
-      <a href="work/vyuhbhed.html">
-        <img src="assets/vyuhbhed.png" alt="">
+      <a class="work glass spot rv" href="work/vyuhbhed.html">
+        <div class="top"><img src="assets/vyuhbhed.png" alt="" width="48" height="48"><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         <h3>Vyuhbhed</h3>
-        <p>A job hunt run like a campaign: a daily plan for the notice period,
-          scored mock interviews.</p>
-        <span class="more">See it →</span>
+        <p>A job hunt run like a campaign: a daily plan for the notice period and scored mock interviews.</p>
+        <div class="chips"><span>Flutter</span><span>offline</span></div>
       </a>
-      <a href="work/saath.html">
-        <img src="assets/saath.png" alt="">
+      <a class="work glass spot rv" href="work/saath.html">
+        <div class="top"><img src="assets/saath.png" alt="" width="48" height="48"><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         <h3>Saath</h3>
-        <p>A relationship counsellor that runs entirely on the phone, because
-          this should never touch a server.</p>
-        <span class="more">See it →</span>
+        <p>A relationship counsellor that runs entirely on the phone, because this should never touch a server.</p>
+        <div class="chips"><span>Flutter</span><span>private by design</span></div>
       </a>
-      <a href="work/launchkit.html">
-        <img src="assets/kundlisaar.png" alt="" style="opacity:.25">
+      <a class="work glass spot rv span-row" href="work/launchkit.html">
+        <div class="top"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.900-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg></span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         <h3>Launchkit</h3>
-        <p>The forty repetitive steps of shipping to Google Play, done by a
-          machine instead. It published the apps here.</p>
-        <span class="more">See it →</span>
+        <p>The forty repetitive steps of shipping to Google Play, done by a machine instead. It published the apps on this page.</p>
+        <div class="chips"><span>Python</span><span>Play API v3</span></div>
       </a>
     </div>
   </div>
 </section>
 
-<section id="qa">
+<!-- QA -->
+<section class="block" id="qa">
   <div class="wrap">
-    <h2>Testing and QA, as a service on its own</h2>
-    <p class="sub">Plenty of teams can build. Far fewer can tell you, with
-      evidence, whether what they built actually works. I can do this for
-      software I did not write.</p>
-
-    <div class="cols">
-      <div>
-        <h4>A test plan first</h4>
-        <p>Written down before anything is run: what matters, what breaks the
-          release, what we are deliberately not testing and why. You approve
-          it, so nobody argues about scope afterwards.</p>
-      </div>
-      <div>
-        <h4>Automation where it pays</h4>
-        <p>Suites that run on every push and block a bad merge: unit,
-          widget and integration, API contracts, and golden tests for
-          anything visual. Automation is for what runs a hundred times.</p>
-      </div>
-      <div>
-        <h4>Manual where it is the right tool</h4>
-        <p>Exploratory passes, real devices, bad networks, the cheap Android
-          phone your actual users have. Regional language input, right-to-left
-          text, accessibility. A script will not find what a person finds.</p>
-      </div>
-      <div>
-        <h4>Reports you can act on</h4>
-        <p>Not a wall of green ticks. What was covered, what was not, every
-          defect with the exact steps to reproduce it, severity, and a plain
-          recommendation on whether to ship.</p>
-      </div>
-      <div>
-        <h4>Release verification</h4>
-        <p>The pass before a build goes out: smoke on the release candidate,
-          upgrade path from the version already installed, store compliance,
-          permissions and privacy declarations, rollback plan.</p>
-      </div>
-      <div>
-        <h4>Setting it up to last</h4>
-        <p>If you would rather own this yourself, I will set up the harness,
-          write the first suites and the conventions, and hand it to your
-          team working.</p>
-      </div>
+    <div class="sec-head rv">
+      <div><span class="eyebrow">QA as a service</span><h2>Testing and QA, <em>on its own</em></h2></div>
+      <p>Plenty of teams can build. Far fewer can tell you, with evidence, whether what they built actually works. I can do this for software I did not write.</p>
     </div>
-
-    <p class="note">The honest version of this: automated tests catch
-      regressions, not design mistakes, and a hundred percent coverage number
-      tells you almost nothing. I will tell you what the testing does and does
-      not buy you, rather than selling you a number.</p>
-    <a class="btn primary" href="proposal.html">Talk about QA work</a>
+    <div class="cards">
+      <div class="card glass spot rv"><span class="step">STEP 1</span><h3>A test plan first</h3><p>Written down before anything is run: what matters, what breaks the release, what we are deliberately not testing and why. You approve it, so nobody argues about scope afterwards.</p></div>
+      <div class="card glass spot rv"><span class="step">STEP 2</span><h3>Automation where it pays</h3><p>Suites that run on every push and block a bad merge: unit, widget and integration, API contracts, and golden tests for anything visual.</p></div>
+      <div class="card glass spot rv"><span class="step">STEP 3</span><h3>Manual where it is the right tool</h3><p>Exploratory passes, real devices, bad networks, the cheap Android phone your users actually have. Regional language input, right-to-left text, accessibility.</p></div>
+      <div class="card glass spot rv"><span class="step">STEP 4</span><h3>Reports you can act on</h3><p>Not a wall of green ticks. What was covered, what was not, every defect with exact steps to reproduce, severity, and a plain recommendation on whether to ship.</p></div>
+      <div class="card glass spot rv"><span class="step">STEP 5</span><h3>Release verification</h3><p>The pass before a build goes out: smoke on the release candidate, upgrade path from the installed version, store compliance, permissions and privacy declarations, rollback plan.</p></div>
+      <div class="card glass spot rv"><span class="step">STEP 6</span><h3>Setting it up to last</h3><p>If you would rather own this yourself, I set up the harness, write the first suites and the conventions, and hand it to your team working.</p></div>
+    </div>
+    <div class="after rv">
+      <p class="note">Automated tests catch regressions, not design mistakes, and a hundred percent coverage number tells you almost nothing. I will tell you what the testing does and does not buy you, rather than selling you a number.</p>
+      <a class="btn primary magnetic" href="proposal.html">Talk about QA work</a>
+    </div>
   </div>
 </section>
 
-<section id="build" class="alt">
+<!-- BUILD -->
+<section class="block" id="build">
   <div class="wrap">
-    <h2>Need an app built?</h2>
-    <p class="sub">What I am good at, stated plainly so you can tell whether
-      I am the right person.</p>
-    <div class="cols">
-      <div>
-        <h4>Cross-platform apps</h4>
-        <p>Flutter, one codebase, Android and iOS and web. Shipped to the Play
-          Store with CI that builds, tests and releases on a push.</p>
-      </div>
-      <div>
-        <h4>Offline-first and on-device</h4>
-        <p>Apps that keep working with no signal, and that hold private data
-          on the handset instead of on someone's server. This is harder than
-          it sounds and it is most of what I do.</p>
-      </div>
-      <div>
-        <h4>Hard computation</h4>
-        <p>Where the maths is the product: astronomy, signal processing,
-          anything that has to be right and has to be fast on a cheap phone.</p>
-      </div>
-      <div>
-        <h4>Bilingual from the start</h4>
-        <p>Hindi and English as equals, not an afterthought translation. Every
-          app above reads naturally in both.</p>
-      </div>
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Hire me</span><h2>Need an <em>app built?</em></h2></div>
+      <p>What I am good at, stated plainly so you can tell whether I am the right person.</p>
     </div>
-    <p class="note">I work in small, visible steps: you see something running
-      early, and you can check it yourself at every stage. If a thing cannot be
-      done well, I will say so rather than bill for it.</p>
-    <a class="btn primary" href="proposal.html">Send your requirements</a>
+    <div class="cards four">
+      <div class="card glass spot rv"><h3>Cross-platform apps</h3><p>Flutter, one codebase for Android, iOS and web. Shipped to the Play Store with CI that builds, tests and releases on a push.</p></div>
+      <div class="card glass spot rv"><h3>Offline-first and on-device</h3><p>Apps that keep working with no signal and keep private data on the handset. This is harder than it sounds and it is most of what I do.</p></div>
+      <div class="card glass spot rv"><h3>Hard computation</h3><p>Where the maths is the product: astronomy, signal processing, vision, anything that has to be right and fast on a cheap phone.</p></div>
+      <div class="card glass spot rv"><h3>Bilingual from the start</h3><p>Hindi and English as equals, not an afterthought translation. Every app above reads naturally in both.</p></div>
+    </div>
+    <div class="after rv">
+      <p class="note">I work in small, visible steps: you see something running early, and you can check it yourself at every stage. If a thing cannot be done well, I will say so rather than bill for it.</p>
+      <a class="btn primary magnetic" href="proposal.html">Send your requirements</a>
+    </div>
   </div>
 </section>
 
-<section id="kundli">
+<!-- CONSOLE -->
+<section class="block" id="console">
   <div class="wrap">
-    <h2>कुंडली चाहिए?</h2>
-    <p class="sub">जन्मकुंडली, वर्षफल, मिलान और परामर्श — गणना NASA JPL के
-      आँकड़ों से मिलाई गई, और हर बात के साथ उसका कारण।</p>
-    <div class="cols">
-      <div>
-        <h4>मुफ़्त ऐप</h4>
-        <p>पूरी कुंडली, सोलह वर्ग, दशा, पंचांग, मिलान और फलादेश — बिलकुल
-          मुफ़्त, बिना खाते के, बिना इंटरनेट के।</p>
-        <p class="links"><a href="https://pallavsharmaofficial.github.io/KundliSaar/get/">अभी खोलिए</a></p>
-      </div>
-      <div>
-        <h4>विस्तृत रिपोर्ट · ₹299</h4>
-        <p>25 से 40 पन्नों की PDF, हिंदी और अंग्रेज़ी दोनों में: षड्बल,
-          अष्टकवर्ग, सोलह वर्ग कुंडलियाँ, दशा, योग-दोष और उपाय सहित।</p>
-        <p class="links"><a href="assets/sample-kundli.pdf" download>नमूना देखिए · 127 पन्ने</a>
-          <a href="proposal.html">रिपोर्ट बनवाइए</a></p>
-      </div>
-      <div>
-        <h4>पंडित जी से परामर्श</h4>
-        <p>कुंडली पढ़वानी हो, मुहूर्त निकलवाना हो, या सत्यनारायण पूजा, भागवत
-          कथा और राम कथा करवानी हो — सीधे बात कीजिए।</p>
-        <p class="links"><a href="#contact">संपर्क कीजिए</a></p>
-      </div>
-    </div>
-    <p class="note">नमूना बिना पासवर्ड के है, और जन्म विवरण काल्पनिक —
-      किसी असली व्यक्ति की कुंडली यहाँ नहीं रखी गई। ज़्यादातर मुफ़्त ऐप 25 से
-      30 पन्नों की कुंडली देते हैं; यह 127 पन्नों की है और ऐप में मुफ़्त है।</p>
-    <p class="note">यह ऐप मृत्यु, बीमारी, गर्भ, परीक्षा, मुक़दमे और निवेश पर
-      भविष्यवाणी नहीं करता। जो शास्त्र कहता है, वही — कारण के साथ, और डराकर
-      उपाय बेचे बिना।</p>
-  </div>
-</section>
-
-<section id="contact" class="alt">
-  <div class="wrap narrow">
-    <h2>Get in touch · संपर्क</h2>
-    <p class="sub">Whatever is easiest for you. I answer the same day. For a project, the <a href="proposal.html">requirements form</a> asks the questions that make my answer useful.</p>
-
-    <div class="reach">
-      <a class="reach-item wa" id="waLink" href="#">
-        <b>WhatsApp</b><span>सबसे तेज़ · fastest</span>
-      </a>
-      <a class="reach-item" href="mailto:pallavsharmaofficial@gmail.com">
-        <b>Email</b><span>pallavsharmaofficial@gmail.com</span>
-      </a>
-      <a class="reach-item" href="https://github.com/pallavsharmaofficial">
-        <b>GitHub</b><span>pallavsharmaofficial</span>
-      </a>
-    </div>
-
-    <form id="enquiry" class="form" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
-      <!-- Web3Forms: free, no backend. Put the access key here; it is meant
-           to be public and only lets a form post to your own inbox. -->
-      <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
-      <input type="hidden" name="subject" value="New enquiry from your portfolio">
-      <input type="hidden" name="from_name" value="pallavsharmaofficial.github.io">
-      <!-- Bots fill this in; people never see it. -->
-      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
-
-      <div class="row">
-        <label>Name · नाम
-          <input type="text" name="name" required autocomplete="name">
-        </label>
-        <label>Phone or email · फ़ोन या ईमेल
-          <input type="text" name="contact" required>
-        </label>
-      </div>
-
-      <label>What do you need? · आपको क्या चाहिए?
-        <select name="need">
-          <option>An app built</option>
-          <option>A kundli report (₹299)</option>
-          <option>A consultation with the pandit</option>
-          <option>Something else</option>
-        </select>
-      </label>
-
-      <label>Tell me about it · विस्तार से बताइए
-        <textarea name="message" rows="5" required
-          placeholder="For a kundli: name, date of birth, exact time and town.&#10;कुंडली के लिए: नाम, जन्म तिथि, सही समय और शहर।"></textarea>
-      </label>
-
-      <label class="file">Attach a file (optional) · फ़ाइल लगाइए
-        <input type="file" name="attachment">
-        <span class="hint">A document, a photograph of an old janampatri, anything useful.</span>
-      </label>
-
-      <button class="btn primary" type="submit">Send · भेजिए</button>
-      <p class="status" id="formStatus" role="status"></p>
-    </form>
-
-    <div class="pay">
-      <h4>Paying for a report?</h4>
-      <div class="pay-row">
-        <img src="assets/upi-qr.png" alt="UPI QR code" class="qr">
-        <div>
-          <p>UPI · <code>pallavsharma353-1@okaxis</code></p>
-          <p class="hint">₹299 for the full report. Send the payment
-            screenshot with your birth details and it comes back the same day.
-            Comparable reports sell for ₹799 to ₹1,599 elsewhere.</p>
+    <div class="term-wrap">
+      <div class="term-intro glass spot rv">
+        <span class="eyebrow" style="align-self:flex-start">Interactive</span>
+        <h2>Prefer the command line?</h2>
+        <p>This console runs in your browser. Type a command, use <span class="mono" style="color:var(--cyan)">↑ ↓</span> for history and <span class="mono" style="color:var(--cyan)">Tab</span> to complete, or tap one below. <span class="mono" style="color:var(--cyan)">planets</span> runs a small version of the KundliSaar maths, live.</p>
+        <div class="cmds" id="quickCmds">
+          <button type="button" data-cmd="whoami">whoami</button><button type="button" data-cmd="projects">projects</button><button type="button" data-cmd="planets">planets</button><button type="button" data-cmd="skills">skills</button><button type="button" data-cmd="contact">contact</button><button type="button" data-cmd="sudo hire pallav">sudo hire pallav</button>
         </div>
       </div>
+      <div class="term rv" id="term">
+        <div class="top"><i></i><i></i><i></i><span>pallav@portfolio: ~</span></div>
+        <div class="term-out" id="termOut" aria-live="polite"></div>
+        <form class="term-in" id="termForm" autocomplete="off">
+          <label for="termInput">pallav@portfolio:~$</label>
+          <input id="termInput" spellcheck="false" autocapitalize="off" placeholder="type help">
+        </form>
+      </div>
     </div>
   </div>
 </section>
 
-<footer>
+<!-- KUNDLI -->
+<section class="block" id="kundli" lang="hi">
   <div class="wrap">
-    <p>Built by Pallav Sharma. The apps above are open source —
-      <a href="https://github.com/pallavsharmaofficial">read the code</a>.</p>
+    <div class="kundli glass rv">
+      <svg class="chart" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#5ee7ff" stroke-width=".6"><rect x="2" y="2" width="96" height="96"/><path d="M2 2 98 98M98 2 2 98M50 2 98 50 50 98 2 50Z"/></svg>
+      <div class="sec-head">
+        <div><span class="eyebrow">कुंडली · Kundli</span><h2>कुंडली चाहिए?</h2></div>
+        <p>जन्मकुंडली, वर्षफल, मिलान और परामर्श। गणना NASA JPL के आँकड़ों से मिलाई गई, और हर बात के साथ उसका कारण।</p>
+      </div>
+      <div class="cards">
+        <div class="card glass spot"><h3>मुफ़्त ऐप</h3><p>पूरी कुंडली, सोलह वर्ग, दशा, पंचांग, मिलान और फलादेश। बिलकुल मुफ़्त, बिना खाते के, बिना इंटरनेट के।</p><p class="plinks"><a href="https://pallavsharmaofficial.github.io/KundliSaar/get/">अभी खोलिए →</a></p></div>
+        <div class="card glass spot"><h3>विस्तृत रिपोर्ट · <span class="price">₹299</span></h3><p>25 से 40 पन्नों की PDF, हिंदी और अंग्रेज़ी दोनों में: षड्बल, अष्टकवर्ग, सोलह वर्ग कुंडलियाँ, दशा, योग-दोष और उपाय सहित।</p><p class="plinks"><a href="assets/sample-kundli.pdf" download>नमूना देखिए · 127 पन्ने</a> &nbsp; <a href="proposal.html">रिपोर्ट बनवाइए →</a></p></div>
+        <div class="card glass spot"><h3>पंडित जी से परामर्श</h3><p>कुंडली पढ़वानी हो, मुहूर्त निकलवाना हो, या सत्यनारायण पूजा, भागवत कथा और राम कथा करवानी हो, सीधे बात कीजिए।</p><p class="plinks"><a href="#contact">संपर्क कीजिए →</a></p></div>
+      </div>
+      <p class="note">नमूना बिना पासवर्ड के है, और जन्म विवरण काल्पनिक हैं। किसी असली व्यक्ति की कुंडली यहाँ नहीं रखी गई। ज़्यादातर मुफ़्त ऐप 25 से 30 पन्नों की कुंडली देते हैं; यह 127 पन्नों की है और ऐप में मुफ़्त है।</p>
+      <p class="note">यह ऐप मृत्यु, बीमारी, गर्भ, परीक्षा, मुक़दमे और निवेश पर भविष्यवाणी नहीं करता। जो शास्त्र कहता है, वही, कारण के साथ, और डराकर उपाय बेचे बिना।</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="block" id="contact">
+  <div class="wrap">
+    <div class="contact glass spot rv">
+      <div class="left">
+        <span class="eyebrow" style="align-self:flex-start">Contact · <span lang="hi" class="hi">संपर्क</span></span>
+        <h2>Let's build something that <em>keeps working.</em></h2>
+        <p>Whatever is easiest for you. I answer the same day. For a project, the <a href="proposal.html">requirements form</a> asks the questions that make my answer useful.</p>
+        <div class="reach">
+          <a class="reach-item wa" id="waLink" href="#">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.1-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.5.3-.5v-.5l-1-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3 3 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg></span>
+            <div><b>WhatsApp</b><span lang="hi" class="hi">सबसे तेज़ · fastest</span></div><span class="go">→</span>
+          </a>
+          <div class="reach-item">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <a href="mailto:pallavsharmaofficial@gmail.com" style="min-width:0"><b>Email</b><span id="mailAddr">pallavsharmaofficial@gmail.com</span></a>
+            <button type="button" class="copy" id="copyMail">Copy</button>
+          </div>
+          <a class="reach-item" href="https://github.com/pallavsharmaofficial">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></span>
+            <div><b>GitHub</b><span>pallavsharmaofficial</span></div><span class="go">→</span>
+          </a>
+        </div>
+        <div class="pay">
+          <img src="assets/upi-qr.png" alt="UPI QR code for paying for a kundli report" class="qr" width="424" height="424" loading="lazy">
+          <div>
+            <h4>Paying for a report?</h4>
+            <p>UPI · <code>pallavsharma353-1@okaxis</code></p>
+            <p>₹299 for the full report. Send the payment screenshot with your birth details and it comes back the same day. Comparable reports sell for ₹799 to ₹1,599 elsewhere.</p>
+          </div>
+        </div>
+      </div>
+
+      <form id="enquiry" class="form" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
+        <!-- Web3Forms: free, no backend. Put the access key here; it is meant
+             to be public and only lets a form post to your own inbox. -->
+        <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+        <input type="hidden" name="subject" value="New enquiry from your portfolio">
+        <input type="hidden" name="from_name" value="pallavsharmaofficial.github.io">
+        <!-- Bots fill this in; people never see it. -->
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row">
+          <label>Name · <span lang="hi" class="hi">नाम</span>
+            <input type="text" id="fName" name="name" required autocomplete="name"></label>
+          <label>Phone or email · <span lang="hi" class="hi">फ़ोन या ईमेल</span>
+            <input type="text" id="fContact" name="contact" required></label>
+        </div>
+        <label>What do you need? · <span lang="hi" class="hi">आपको क्या चाहिए?</span>
+          <select id="fNeed" name="need">
+            <option>An app built</option>
+            <option>QA or testing work</option>
+            <option>A kundli report (₹299)</option>
+            <option>A consultation with the pandit</option>
+            <option>Something else</option>
+          </select></label>
+        <label>Tell me about it · <span lang="hi" class="hi">विस्तार से बताइए</span>
+          <textarea id="fMsg" name="message" rows="5" required placeholder="For a kundli: name, date of birth, exact time and town.&#10;कुंडली के लिए: नाम, जन्म तिथि, सही समय और शहर।"></textarea></label>
+        <label>Attach a file (optional) · <span lang="hi" class="hi">फ़ाइल लगाइए</span>
+          <input type="file" id="fFile" name="attachment">
+          <span class="hint">A document, a photograph of an old janampatri, anything useful.</span></label>
+        <button class="btn primary magnetic" type="submit">Send · <span lang="hi" class="hi">भेजिए</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button>
+        <p class="status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap row">
+    <p>Built by Pallav Sharma. The apps above are open source. <a href="https://github.com/pallavsharmaofficial">Read the code</a>.</p>
+    <nav aria-label="Footer"><a href="#skills">Skills</a><a href="#work">Work</a><a href="#qa">QA</a><a href="#kundli" lang="hi">कुंडली</a><a href="proposal.html">Start a project</a></nav>
+    <a href="#top" class="totop"><i>↑</i> Back to top</a>
   </div>
 </footer>
 
 <script src="main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>
