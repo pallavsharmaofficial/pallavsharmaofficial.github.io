@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HoopLock — EMI फ़ोन लॉक</title>
+<meta name="description" content="HoopLock: EMI पर बेचे गए फ़ोन सुरक्षित रखें। दुकानदार के लिए पूरी गाइड — समझें, अभ्यास करें, फिर रोज़ इस्तेमाल करें।">
+<meta name="theme-color" content="#FF5A0A">
+<style>
+  :root {
+    --brand: #FF5A0A; --brand-2: #C2272D; --soft: #FFF6F1; --ink: #1C1C1E; --muted: #5F6672;
+    --line: #F1D9CC; --bg: #FFFFFF; --card: #FFFFFF; --ok: #138A36; --warn: #9A6200; --bad: #C4142B;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --soft: #2A1C14; --ink: #F3F4F6; --muted: #A9B0BB; --line: #4A3326; --bg: #141416; --card: #1C1C20; --ok: #4ADE80; --warn: #FBBF24; --bad: #F87171; }
+  }
+  :root[data-theme="dark"] { --soft: #2A1C14; --ink: #F3F4F6; --muted: #A9B0BB; --line: #4A3326; --bg: #141416; --card: #1C1C20; --ok: #4ADE80; --warn: #FBBF24; --bad: #F87171; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; }
+  a { color: var(--brand); overflow-wrap: anywhere; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  header.hero { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; padding: 28px 0 34px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; }
+  .logo svg { width: 36px; height: 36px; }
+  .lang { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 15px; cursor: pointer; }
+  h1 { font-size: clamp(28px, 6vw, 42px); line-height: 1.2; margin: 26px 0 8px; }
+  .hero p { margin: 0 0 20px; font-size: 18px; opacity: .95; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; padding: 13px 20px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+  .btn.white { background: #fff; color: var(--brand); }
+  .btn.ghost { border: 2px solid #fff; color: #fff; }
+  .status { margin-top: 22px; background: rgba(0,0,0,.18); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); overflow-x: auto; white-space: nowrap; }
+  nav.toc a { display: inline-block; padding: 12px 10px; color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 600; }
+  nav.toc a:hover { color: var(--brand); }
+  section { padding: 30px 0 6px; border-bottom: 1px solid var(--line); scroll-margin-top: 48px; }
+  h2 { font-size: 26px; margin: 0 0 12px; display: flex; gap: 10px; align-items: center; }
+  h2 .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 17px; display: grid; place-items: center; }
+  h3 { font-size: 19px; margin: 22px 0 6px; }
+  .card { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 12px 0; }
+  .soft { background: var(--soft); border-color: var(--brand); }
+  .tip { border-left: 5px solid var(--ok); }
+  .warnbox { border-left: 5px solid var(--warn); }
+  .badbox { border-left: 5px solid var(--bad); }
+  ol, ul { padding-left: 22px; } li { margin: 5px 0; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps > li { counter-increment: s; position: relative; padding: 10px 12px 10px 52px; margin: 8px 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 12px; top: 10px; width: 28px; height: 28px; border-radius: 50%; background: var(--soft); color: var(--brand); border: 1.5px solid var(--brand); font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 10px 0; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-size: 14px; text-transform: uppercase; letter-spacing: .03em; }
+  .tbl { overflow-x: auto; }
+  .chip { display: inline-block; padding: 2px 10px; border-radius: 6px; color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .c-ok { background: #16B33F; } .c-warn { background: #F59E0B; } .c-res { background: #DC6803; } .c-lock { background: #E5112B; } .c-brand { background: var(--brand); }
+  kbd { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; font-family: inherit; font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 8px 0; }
+  summary { font-weight: 700; cursor: pointer; }
+  footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
+  [data-l="en"] { display: none; }
+  html[data-lang="en"] [data-l="en"] { display: revert; }
+  html[data-lang="en"] [data-l="hi"] { display: none; }
+  @media print { nav.toc, .lang, .cta { display: none; } header.hero { color: #000; background: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <div class="logo">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/><path fill="#FF5A0A" d="M17 21v-4a7 7 0 0 1 14 0v4h1.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5h-17a1.5 1.5 0 0 1-1.5-1.5v-12a1.5 1.5 0 0 1 1.5-1.5zM20 21h8v-4a4 4 0 0 0-8 0zM22.5 27.5v4h3v-4z"/></svg>
+        HoopLock
+      </div>
+      <button class="lang" id="lang" type="button">English</button>
+    </div>
+    <h1>
+      <span data-l="hi">EMI पर फ़ोन बेचिए, बेफ़िक्र रहिए</span>
+      <span data-l="en">Sell phones on EMI without the worry</span>
+    </h1>
+    <p>
+      <span data-l="hi">ग्राहक EMI न भरे तो फ़ोन को दुकान से ही रोकें या लॉक करें, और भुगतान होते ही खोल दें। Android और iPhone दोनों के लिए। मोबाइल और कंप्यूटर दोनों से चलाएँ।</span>
+      <span data-l="en">If an EMI is not paid, restrict or lock the phone from your shop, and unlock it the moment the customer pays. Android and iPhone. Works from your phone and your computer.</span>
+    </p>
+    <div class="cta">
+      <a class="btn white" href="app/"><span data-l="hi">ऐप खोलें (अभ्यास)</span><span data-l="en">Open the app (practice)</span></a>
+      <a class="btn ghost" href="#guide"><span data-l="hi">गाइड पढ़ें</span><span data-l="en">Read the guide</span></a>
+    </div>
+    <div class="status">
+      <span data-l="hi">🟡 <b>अभी:</b> ऐप <b>अभ्यास मोड</b> में है — एक नमूना दुकान के साथ, ताकि आप हर बटन आराम से सीख सकें। इसमें कोई असली फ़ोन लॉक नहीं होता। असली काम सर्वर चालू होने के बाद शुरू होगा (पल्लव जी बताएँगे)।</span>
+      <span data-l="en">🟡 <b>Right now:</b> the app is in <b>practice mode</b> with a sample shop, so you can learn every button safely. No real phone is locked. Real use starts once the server is switched on (Pallav will tell you).</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <div class="wrap">
+    <a href="#what"><span data-l="hi">यह क्या है</span><span data-l="en">What it is</span></a>
+    <a href="#open"><span data-l="hi">ऐप खोलें</span><span data-l="en">Open</span></a>
+    <a href="#guide"><span data-l="hi">अभ्यास</span><span data-l="en">Practice</span></a>
+    <a href="#sell"><span data-l="hi">नई बिक्री</span><span data-l="en">New sale</span></a>
+    <a href="#daily"><span data-l="hi">रोज़ का काम</span><span data-l="en">Daily</span></a>
+    <a href="#unpaid"><span data-l="hi">EMI नहीं आई</span><span data-l="en">Unpaid EMI</span></a>
+    <a href="#rules"><span data-l="hi">नियम</span><span data-l="en">Rules</span></a>
+    <a href="#faq"><span data-l="hi">सवाल-जवाब</span><span data-l="en">FAQ</span></a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="what">
+  <h2><span class="n">1</span><span data-l="hi">HoopLock क्या करता है</span><span data-l="en">What HoopLock does</span></h2>
+  <div data-l="hi">
+    <p>बिक्री के समय ग्राहक के नए फ़ोन पर QR स्कैन करके HoopLock लगाया जाता है। उसके बाद जब तक सारी EMI नहीं भर जातीं:</p>
+    <ul>
+      <li>फ़ोन <b>फ़ैक्टरी रीसेट नहीं</b> हो सकता, HoopLock हटाया नहीं जा सकता।</li>
+      <li>EMI देर होने पर आप दुकान से <span class="chip c-warn">चेतावनी</span>, <span class="chip c-res">ऐप रोकें</span> या <span class="chip c-lock">लॉक</span> कर सकते हैं।</li>
+      <li>लॉक फ़ोन पर ग्राहक <b>सिर्फ़ आपकी दुकान का नंबर</b> और <b>इमरजेंसी नंबर (112)</b> मिला सकता है। आने वाली कॉल बजती रहती हैं। स्क्रीन पर बकाया राशि और UPI QR दिखता है।</li>
+      <li>फ़ोन चोरी हो या SIM बदला जाए, तो <b>फ़ोन की लोकेशन</b> देख सकते हैं।</li>
+      <li>पैसा जमा करते ही फ़ोन <b>अपने आप खुल जाता है</b>। आख़िरी EMI के बाद HoopLock पूरी तरह हट जाता है।</li>
+      <li>इंटरनेट न हो तो भी <b>SMS कोड</b> से लॉक/अनलॉक होता है।</li>
+    </ul>
+    <p>हर फ़ोन लगाने पर <b>एक "की" (key)</b> लगती है। कितनी की बची हैं, होम स्क्रीन पर दिखता है।</p>
+  </div>
+  <div data-l="en">
+    <p>At the sale, HoopLock is put on the customer's new phone by scanning a QR code. Until every EMI is paid:</p>
+    <ul>
+      <li>The phone <b>cannot be factory reset</b> and HoopLock cannot be removed.</li>
+      <li>If an EMI is late you can send a <span class="chip c-warn">Warning</span>, <span class="chip c-res">Restrict apps</span> or <span class="chip c-lock">Lock</span> from the shop.</li>
+      <li>A locked phone can call <b>only your shop number</b> and <b>emergency numbers (112)</b>. Incoming calls still ring. The screen shows the amount due and a UPI QR.</li>
+      <li>If the phone is stolen or the SIM is changed, you can see the <b>phone's location</b>.</li>
+      <li>When the customer pays, the phone <b>unlocks by itself</b>. After the last EMI, HoopLock removes itself completely.</li>
+      <li>Without internet, you can still lock/unlock with an <b>SMS code</b>.</li>
+    </ul>
+    <p>Each phone you set up uses <b>one key</b>. The home screen shows how many keys are left.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="open">
+  <h2><span class="n">2</span><span data-l="hi">ऐप खोलें और फ़ोन पर लगाएँ</span><span data-l="en">Open the app and add it to your phone</span></h2>
+  <ol class="steps" data-l="hi">
+    <li>फ़ोन में Chrome खोलें और यह पता खोलें: <a href="app/"><b>pallavsharmaofficial.github.io/hooplock/app</b></a></li>
+    <li>ऊपर दाएँ <kbd>⋮</kbd> दबाएँ → <b>"होम स्क्रीन पर जोड़ें" (Add to Home screen)</b>। अब HoopLock एक ऐप की तरह खुलेगा।</li>
+    <li>कंप्यूटर पर भी यही पता खोलें — बड़ी स्क्रीन पर काम आसान है।</li>
+    <li>नीचे <b>हिन्दी</b> दबाकर भाषा बदल सकते हैं।</li>
+  </ol>
+  <ol class="steps" data-l="en">
+    <li>Open Chrome on your phone and go to <a href="app/"><b>pallavsharmaofficial.github.io/hooplock/app</b></a></li>
+    <li>Tap <kbd>⋮</kbd> at the top right → <b>Add to Home screen</b>. HoopLock now opens like an app.</li>
+    <li>Open the same address on a computer too; a big screen makes daily work easier.</li>
+    <li>Tap <b>हिन्दी</b> at the bottom of the sign-in screen to switch language.</li>
+  </ol>
+</section>
+
+<!-- 3 -->
+<section id="guide">
+  <h2><span class="n">3</span><span data-l="hi">अभ्यास करें (टेस्ट) — 15 मिनट</span><span data-l="en">Practise (test) — 15 minutes</span></h2>
+  <div class="card soft">
+    <span data-l="hi">अभ्यास मोड में एक नमूना दुकान "Brand Hoop Neem Ka Thana" है, जिसमें 8 ग्राहक हैं। जो चाहें दबाइए — कुछ बिगड़ेगा नहीं। सब शुरू से करना हो तो लॉगिन स्क्रीन पर <b>Reset sample shop</b> दबाएँ।</span>
+    <span data-l="en">Practice mode has a sample shop, "Brand Hoop Neem Ka Thana", with 8 customers. Press anything — nothing can break. To start over, tap <b>Reset sample shop</b> on the sign-in screen.</span>
+  </div>
+
+  <h3><span data-l="hi">लॉगिन</span><span data-l="en">Sign in</span></h3>
+  <div class="tbl"><table>
+    <tr><th><span data-l="hi">कौन</span><span data-l="en">Who</span></th><th><span data-l="hi">मोबाइल</span><span data-l="en">Mobile</span></th><th><span data-l="hi">पासवर्ड</span><span data-l="en">Password</span></th><th><span data-l="hi">क्या कर सकते हैं</span><span data-l="en">Can do</span></th></tr>
+    <tr><td><span data-l="hi">मालिक</span><span data-l="en">Owner</span></td><td>9000000001</td><td>demo1234</td><td><span data-l="hi">सब कुछ, सेटिंग, स्टाफ़</span><span data-l="en">Everything, settings, staff</span></td></tr>
+    <tr><td><span data-l="hi">स्टाफ़</span><span data-l="en">Staff</span></td><td>9000000003</td><td>demo1234</td><td><span data-l="hi">बिक्री, EMI जमा, लॉक/अनलॉक</span><span data-l="en">Sales, collect EMI, lock/unlock</span></td></tr>
+  </table></div>
+  <p class="card tip"><span data-l="hi">लॉगिन स्क्रीन पर <b>Owner / मालिक</b> बटन दबाने से नंबर और पासवर्ड अपने आप भर जाते हैं।</span><span data-l="en">On the sign-in screen, tapping <b>Owner / मालिक</b> fills in the number and password for you.</span></p>
+
+  <h3><span data-l="hi">होम स्क्रीन को समझें</span><span data-l="en">Understand the home screen</span></h3>
+  <div class="tbl"><table>
+    <tr><td><b>+ Android</b></td><td><span data-l="hi">नया Android फ़ोन EMI पर बेचें</span><span data-l="en">Sell a new Android phone on EMI</span></td></tr>
+    <tr><td><b>+ iPhone</b></td><td><span data-l="hi">नया iPhone EMI पर बेचें</span><span data-l="en">Sell a new iPhone on EMI</span></td></tr>
+    <tr><td><b>Collect EMI</b></td><td><span data-l="hi">इस हफ़्ते किसकी EMI है, और पैसा जमा करें</span><span data-l="en">Whose EMI is due this week, and record payments</span></td></tr>
+    <tr><td><b>Total / Active / Inactive</b></td><td><span data-l="hi">कुल फ़ोन / चालू / 3 दिन से संपर्क नहीं</span><span data-l="en">All phones / working / no contact for 3 days</span></td></tr>
+    <tr><td><b>Uninstall / Lock</b></td><td><span data-l="hi">जिन फ़ोन से HoopLock हट गया / अभी लॉक फ़ोन</span><span data-l="en">Phones where HoopLock is gone / phones locked now</span></td></tr>
+    <tr><td><b>Key Balance</b></td><td><span data-l="hi">बची हुई की: Android / iPhone</span><span data-l="en">Keys left: Android / iPhone</span></td></tr>
+  </table></div>
+  <p><span data-l="hi">किसी भी डिब्बे को दबाने पर वही ग्राहक दिखते हैं।</span><span data-l="en">Tap any tile to see those customers.</span></p>
+
+  <h3><span data-l="hi">यह 8 काम करके देखें</span><span data-l="en">Try these 8 things</span></h3>
+  <ol class="steps" data-l="hi">
+    <li><b>Lock Device</b> डिब्बा दबाएँ → <b>Kana Malangar</b> खोलें। ऊपर फ़ोन, IMEI, SIM; नीचे कुल कीमत, EMI, बकाया दिखेगा।</li>
+    <li>नीचे जाकर <b>Collect EMI</b> दबाएँ → राशि वही रहने दें → <b>Save</b>। फ़ोन अपने आप <b>अनलॉक</b> हो जाएगा।</li>
+    <li>वापस आकर <b>Customers</b> → ऊपर <b>NEXT EMI</b> (इस हफ़्ते जिनकी EMI है) और <b>HIGH RISK</b> (जिनकी EMI बकाया है या फ़ोन बंद है) देखें।</li>
+    <li><b>Vikesh Kumar</b> खोलें (EMI बकाया) → <b>Lock Device</b> → कारण "EMI overdue" → संदेश लिखें → <b>Confirm</b>।</li>
+    <li><b>OFFLINE</b> टैब दबाकर <b>Unlock</b> करें — एक SMS कोड बनेगा। असली में यह SMS ग्राहक के नंबर पर भेजते हैं, जब उसके फ़ोन में इंटरनेट न हो।</li>
+    <li><b>LOCATION</b> टैब में लॉक फ़ोन की जगह नक्शे पर देखें। <b>HISTORY</b> में कब किसने क्या किया, सब लिखा है।</li>
+    <li>होम पर <b>+ Android</b> → ग्राहक का नाम, मोबाइल → फ़ोन ब्रांड → कीमत, डाउन पेमेंट, EMI की संख्या → <b>Save &amp; show QR</b>। फिर <b>Practice: pretend the phone scanned this QR</b> दबाएँ — ग्राहक "Active" हो जाएगा।</li>
+    <li>सारी EMI भरने के बाद <b>Release</b> दबाएँ — फ़ोन हमेशा के लिए आज़ाद।</li>
+  </ol>
+  <ol class="steps" data-l="en">
+    <li>Tap the <b>Lock Device</b> tile → open <b>Kana Malangar</b>. Top: phone, IMEI, SIM. Below: price, EMI, amount overdue.</li>
+    <li>Scroll down, tap <b>Collect EMI</b> → keep the amount → <b>Save</b>. The phone <b>unlocks by itself</b>.</li>
+    <li>Go back to <b>Customers</b> → look at <b>NEXT EMI</b> (due this week) and <b>HIGH RISK</b> (overdue or phone not seen).</li>
+    <li>Open <b>Vikesh Kumar</b> (overdue) → <b>Lock Device</b> → reason "EMI overdue" → type a message → <b>Confirm</b>.</li>
+    <li>Switch to <b>OFFLINE</b> and tap <b>Unlock</b> — you get an SMS code. In real use you send it to the customer's number when their phone has no internet.</li>
+    <li>Open <b>LOCATION</b> to see the locked phone on a map. <b>HISTORY</b> shows who did what and when.</li>
+    <li>On home, <b>+ Android</b> → customer name and mobile → phone brand → price, down payment, number of EMIs → <b>Save &amp; show QR</b>. Then tap <b>Practice: pretend the phone scanned this QR</b> — the customer becomes Active.</li>
+    <li>After all EMIs are paid, tap <b>Release</b> — the phone is free for good.</li>
+  </ol>
+
+  <h3><span data-l="hi">बटन किसलिए हैं</span><span data-l="en">What each button does</span></h3>
+  <div class="tbl"><table>
+    <tr><th><span data-l="hi">बटन</span><span data-l="en">Button</span></th><th><span data-l="hi">ग्राहक के फ़ोन पर क्या होता है</span><span data-l="en">What happens on the customer's phone</span></th></tr>
+    <tr><td><span class="chip c-warn">Warning</span></td><td><span data-l="hi">पूरी स्क्रीन पर "EMI बकाया" का संदेश, जिसे ग्राहक बंद कर सकता है। सबसे पहला कदम।</span><span data-l="en">A full-screen "EMI overdue" notice the customer can close. The first step.</span></td></tr>
+    <tr><td><span class="chip c-res">Restrict Apps</span></td><td><span data-l="hi">WhatsApp, YouTube जैसे ऐप रुक जाते हैं। कॉल और SMS चलते रहते हैं।</span><span data-l="en">Apps like WhatsApp and YouTube pause. Calls and SMS keep working.</span></td></tr>
+    <tr><td><span class="chip c-lock">Lock Device</span></td><td><span data-l="hi">सिर्फ़ लॉक स्क्रीन: बकाया, UPI QR, "दुकान को कॉल", "इमरजेंसी कॉल"। बाक़ी किसी नंबर पर कॉल नहीं।</span><span data-l="en">Only the lock screen: amount due, UPI QR, "Call shop", "Emergency call". No other outgoing calls.</span></td></tr>
+    <tr><td><span class="chip c-ok">Unlock Device</span></td><td><span data-l="hi">सब पहले जैसा।</span><span data-l="en">Back to normal.</span></td></tr>
+    <tr><td><b>Collect EMI</b></td><td><span data-l="hi">पैसा दर्ज करें। बकाया ख़त्म तो फ़ोन अपने आप खुलता है।</span><span data-l="en">Record a payment. If nothing is overdue any more, the phone unlocks by itself.</span></td></tr>
+    <tr><td><b>Send Reminder</b></td><td><span data-l="hi">ग्राहक के फ़ोन पर EMI की याद (SMS भी, जब चालू हो)।</span><span data-l="en">An EMI reminder on the customer's phone (and SMS once set up).</span></td></tr>
+    <tr><td><b>Message</b></td><td><span data-l="hi">लॉक/चेतावनी स्क्रीन पर आपका संदेश।</span><span data-l="en">Your message on the lock/warning screen.</span></td></tr>
+    <tr><td><b>Locate</b></td><td><span data-l="hi">फ़ोन की लोकेशन मँगाएँ। कारण लिखना ज़रूरी है (चोरी, ग्राहक ग़ायब)।</span><span data-l="en">Ask for the phone's location. A reason is required (theft, customer missing).</span></td></tr>
+    <tr><td><b>Release</b></td><td><span data-l="hi">लोन पूरा होने पर HoopLock हटाएँ।</span><span data-l="en">Remove HoopLock when the loan is finished.</span></td></tr>
+  </table></div>
+</section>
+
+<!-- 4 -->
+<section id="sell">
+  <h2><span class="n">4</span><span data-l="hi">असली बिक्री: नया फ़ोन EMI पर (लाइव होने के बाद)</span><span data-l="en">A real sale: new phone on EMI (once live)</span></h2>
+  <div class="card warnbox"><span data-l="hi">पहले 2–3 अपने पुराने फ़ोन पर टेस्ट करें। फिर ग्राहकों को दें।</span><span data-l="en">First test on 2–3 of your own spare phones. Then use it with customers.</span></div>
+  <ol class="steps" data-l="hi">
+    <li><b>ग्राहक से बात:</b> उसे साफ़ बताइए कि EMI न भरने पर फ़ोन रुक/लॉक हो सकता है। <b>EMI अनुबंध</b> पर हस्ताक्षर कराइए (आधार की कॉपी साथ रखें)।</li>
+    <li><b>ऐप में:</b> होम → <b>+ Android</b> → ग्राहक का नाम, मोबाइल (जो SIM इस फ़ोन में लगेगा), पता, आईडी के आख़िरी 4 अंक, ग्राहक की फ़ोटो → फ़ोन का ब्रांड और मॉडल → कीमत, डाउन पेमेंट, EMI की संख्या, पहली EMI की तारीख़ → <b>Save &amp; show QR</b>।</li>
+    <li><b>नया फ़ोन:</b> डिब्बे से निकालकर चालू करें। (पुराना या चालू फ़ोन हो तो पहले <b>फ़ैक्टरी रीसेट</b> करें।)</li>
+    <li>पहली <b>"Welcome / नमस्ते"</b> स्क्रीन पर एक ही जगह <b>6 बार टैप</b> करें। QR स्कैनर खुलेगा।</li>
+    <li>Wi-Fi से जोड़ें (दुकान का Wi-Fi या आपका हॉटस्पॉट) और ऐप में दिख रहा <b>QR स्कैन</b> करें।</li>
+    <li>फ़ोन 2–3 मिनट में HoopLock लगा लेगा। फिर फ़ोन <b>ग्राहक को दें</b>: वह अनुबंध पढ़कर <b>"मैं सहमत हूँ"</b> दबाए।</li>
+    <li>बाक़ी सेटअप (Google खाता, फ़ोटो आदि) ग्राहक अपना करे। ऐप में ग्राहक <span class="chip c-ok">Active</span> दिखेगा और एक की लगेगी।</li>
+  </ol>
+  <ol class="steps" data-l="en">
+    <li><b>Talk to the customer:</b> tell them clearly that the phone may be restricted/locked if EMIs are not paid. Get the <b>EMI agreement</b> signed (keep an Aadhaar copy).</li>
+    <li><b>In the app:</b> Home → <b>+ Android</b> → customer name, mobile (the SIM going into this phone), address, last 4 digits of ID, customer photo → phone brand and model → price, down payment, number of EMIs, first EMI date → <b>Save &amp; show QR</b>.</li>
+    <li><b>New phone:</b> take it out of the box and turn it on. (An old or used phone must be <b>factory reset</b> first.)</li>
+    <li>On the first <b>"Welcome"</b> screen, <b>tap the same spot 6 times</b>. A QR scanner opens.</li>
+    <li>Connect to Wi-Fi (shop Wi-Fi or your hotspot) and <b>scan the QR</b> shown in the app.</li>
+    <li>The phone installs HoopLock in 2–3 minutes. Then <b>hand it to the customer</b>: they read the agreement and tap <b>"I agree"</b>.</li>
+    <li>The customer finishes setup (Google account, photos, etc.). The app shows the customer as <span class="chip c-ok">Active</span> and one key is used.</li>
+  </ol>
+  <div class="card tip"><span data-l="hi"><b>QR स्कैनर नहीं खुला?</b> फ़ोन पहले से सेटअप हो चुका है। Settings → System → Reset → "Erase all data" करें और फिर से 6 बार टैप करें।</span><span data-l="en"><b>Scanner didn't open?</b> The phone was already set up. Do Settings → System → Reset → "Erase all data", then tap 6 times again.</span></div>
+  <h3>iPhone</h3>
+  <p><span data-l="hi">iPhone में तरीका अलग है: बिक्री में iPhone का <b>सीरियल नंबर</b> भरें (Settings → General → About)। iPhone का लॉक तभी चलेगा जब पल्लव जी Apple Business Manager चालू कर देंगे। तब तक iPhone सिर्फ़ EMI हिसाब और रिमाइंडर के लिए दर्ज होगा।</span><span data-l="en">iPhone works differently: enter the iPhone's <b>serial number</b> in the sale (Settings → General → About). iPhone locking works only after Pallav sets up Apple Business Manager. Until then an iPhone is recorded for EMI tracking and reminders only.</span></p>
+</section>
+
+<!-- 5 -->
+<section id="daily">
+  <h2><span class="n">5</span><span data-l="hi">रोज़ का काम (5 मिनट सुबह)</span><span data-l="en">Daily routine (5 minutes each morning)</span></h2>
+  <div class="grid2">
+    <div class="card"><b data-l="hi">1. NEXT EMI देखें</b><b data-l="en">1. Check NEXT EMI</b><br><span data-l="hi">जिनकी EMI इस हफ़्ते है, उन्हें <b>Send Reminder</b> या फ़ोन करें।</span><span data-l="en">Remind customers due this week with <b>Send Reminder</b> or a call.</span></div>
+    <div class="card"><b data-l="hi">2. HIGH RISK देखें</b><b data-l="en">2. Check HIGH RISK</b><br><span data-l="hi">बकाया, SIM बदला, या 3 दिन से फ़ोन बंद — इन पर ध्यान दें।</span><span data-l="en">Overdue, SIM changed, or phone off for 3 days — follow these up.</span></div>
+    <div class="card"><b data-l="hi">3. पैसा आते ही दर्ज करें</b><b data-l="en">3. Record payments at once</b><br><span data-l="hi">ग्राहक खोलें → <b>Collect EMI</b>। लॉक फ़ोन तुरंत खुल जाएगा।</span><span data-l="en">Open the customer → <b>Collect EMI</b>. A locked phone opens right away.</span></div>
+    <div class="card"><b data-l="hi">4. की बैलेंस देखें</b><b data-l="en">4. Watch the key balance</b><br><span data-l="hi">5 से कम हो तो पल्लव जी से और की मँगाएँ।</span><span data-l="en">Below 5? Ask Pallav for more keys.</span></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="unpaid">
+  <h2><span class="n">6</span><span data-l="hi">EMI नहीं आई तो क्या करें</span><span data-l="en">When an EMI is not paid</span></h2>
+  <p><span data-l="hi">एकदम से लॉक न करें। ऐप अपने आप भी यही क्रम चलाता है (सेटिंग में दिन बदल सकते हैं):</span><span data-l="en">Don't lock straight away. The app also follows these steps by itself (days can be changed in settings):</span></p>
+  <div class="tbl"><table>
+    <tr><th><span data-l="hi">कब</span><span data-l="en">When</span></th><th><span data-l="hi">क्या</span><span data-l="en">What</span></th></tr>
+    <tr><td><span data-l="hi">तारीख़ से 3 दिन पहले, और उसी दिन</span><span data-l="en">3 days before the date, and on the day</span></td><td><span data-l="hi">अपने आप रिमाइंडर</span><span data-l="en">Automatic reminder</span></td></tr>
+    <tr><td><span data-l="hi">3 दिन बकाया</span><span data-l="en">3 days overdue</span></td><td><span class="chip c-warn">Warning</span> <span data-l="hi">+ ग्राहक को फ़ोन करें</span><span data-l="en">+ call the customer</span></td></tr>
+    <tr><td><span data-l="hi">30 दिन बकाया</span><span data-l="en">30 days overdue</span></td><td><span class="chip c-res">Restrict Apps</span> <span data-l="hi">(अपने आप)</span><span data-l="en">(automatic)</span></td></tr>
+    <tr><td><span data-l="hi">उसके बाद, बात न बने तो</span><span data-l="en">After that, if nothing works</span></td><td><span class="chip c-lock">Lock Device</span> <span data-l="hi">(आप स्वयं)</span><span data-l="en">(by you)</span></td></tr>
+    <tr><td><span data-l="hi">पैसा जमा</span><span data-l="en">Payment made</span></td><td><span data-l="hi"><b>Collect EMI</b> → फ़ोन अपने आप खुलता है</span><span data-l="en"><b>Collect EMI</b> → phone unlocks by itself</span></td></tr>
+  </table></div>
+  <div class="card"><span data-l="hi"><b>चोरी या छेड़छाड़:</b> लॉक करते समय कारण "Theft" या "Tampering" चुनें — तब EMI बकाया न होने पर भी लॉक होगा, और पैसा जमा होने पर भी अपने आप नहीं खुलेगा। <b>Locate</b> से जगह देखें और पुलिस में IMEI के साथ शिकायत करें।</span><span data-l="en"><b>Theft or tampering:</b> when locking, choose the reason "Theft" or "Tampering". The lock then works even without an overdue EMI, and a payment does not unlock it by itself. Use <b>Locate</b> and file a police complaint with the IMEI.</span></div>
+  <div class="card"><span data-l="hi"><b>ग्राहक के फ़ोन में इंटरनेट नहीं?</b> ग्राहक खोलें → <b>OFFLINE</b> → लॉक/अनलॉक दबाएँ → <b>Open SMS app</b> → ग्राहक के नंबर पर भेजें। फ़ोन SMS से ही मान जाएगा। हर कोड एक बार ही चलता है। अगर फ़ोन 15 दिन तक बिल्कुल संपर्क में न आए और EMI बकाया हो, तो वह अपने आप ऐप रोक देता है।</span><span data-l="en"><b>Customer's phone has no internet?</b> Open the customer → <b>OFFLINE</b> → tap lock/unlock → <b>Open SMS app</b> → send to the customer's number. The phone acts on the SMS. Each code works once. If a phone stays out of contact for 15 days with an EMI overdue, it restricts its apps by itself.</span></div>
+</section>
+
+<!-- 7 -->
+<section id="rules">
+  <h2><span class="n">7</span><span data-l="hi">ज़रूरी नियम (कानून और भरोसा)</span><span data-l="en">Important rules (law and trust)</span></h2>
+  <div class="card badbox">
+    <ul data-l="hi">
+      <li>सिर्फ़ <b>उसी फ़ोन</b> को लॉक करें जो EMI पर बिका है — किसी और कर्ज़ के लिए नहीं।</li>
+      <li>बिक्री से पहले ग्राहक की <b>लिखित सहमति</b> (अनुबंध) और फ़ोन पर "मैं सहमत हूँ" ज़रूरी है।</li>
+      <li>पहले रिमाइंडर और चेतावनी, फिर रोक, आख़िर में लॉक। इमरजेंसी कॉल कभी बंद नहीं होती।</li>
+      <li>ग्राहक के मैसेज, फ़ोटो, कॉन्टैक्ट HoopLock कभी नहीं देखता। लोकेशन सिर्फ़ लॉक/चोरी में और कारण लिखकर।</li>
+      <li>पैसा आते ही अनलॉक करें, और आख़िरी EMI पर <b>Release</b> ज़रूर करें।</li>
+      <li>हर लॉक/अनलॉक HISTORY में दर्ज रहता है — विवाद में यही सबूत है।</li>
+    </ul>
+    <ul data-l="en">
+      <li>Lock <b>only the phone sold on EMI</b> — never for any other debt.</li>
+      <li>Before the sale, the customer's <b>written consent</b> (agreement) and "I agree" on the phone are required.</li>
+      <li>Reminders and warning first, then restriction, lock last. Emergency calls are never blocked.</li>
+      <li>HoopLock never reads the customer's messages, photos or contacts. Location only when locked/stolen, with a written reason.</li>
+      <li>Unlock as soon as payment arrives, and always <b>Release</b> at the last EMI.</li>
+      <li>Every lock/unlock is kept in HISTORY — your proof if there is a dispute.</li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:15px"><span data-l="hi">RBI के 1 जनवरी 2027 से लागू नियम बैंक/NBFC के लिए हैं; HoopLock उन्हीं के अनुसार बना है। अनुबंध का लिखित मसौदा वकील से बनवाएँ।</span><span data-l="en">The RBI rules effective 1 January 2027 apply to banks/NBFCs; HoopLock follows them anyway. Have a lawyer draft the agreement.</span></p>
+</section>
+
+<!-- 8 -->
+<section id="faq">
+  <h2><span class="n">8</span><span data-l="hi">सवाल-जवाब और समस्या</span><span data-l="en">FAQ and troubleshooting</span></h2>
+  <details><summary><span data-l="hi">लॉक दबाया पर फ़ोन लॉक नहीं हुआ</span><span data-l="en">I pressed Lock but the phone did not lock</span></summary>
+    <p><span data-l="hi">फ़ोन में इंटरनेट नहीं है। ग्राहक की स्क्रीन पर "(sending…)" दिखेगा। फ़ोन इंटरनेट से जुड़ते ही लॉक होगा, या <b>OFFLINE</b> से SMS कोड भेजें।</span><span data-l="en">The phone has no internet; the customer screen shows "(sending…)". It locks as soon as it connects, or send the <b>OFFLINE</b> SMS code.</span></p></details>
+  <details><summary><span data-l="hi">ग्राहक "Inactive" दिख रहा है</span><span data-l="en">A customer shows "Inactive"</span></summary>
+    <p><span data-l="hi">3 दिन से फ़ोन ने संपर्क नहीं किया — बंद है, इंटरनेट नहीं, या कहीं बाहर। ग्राहक को फ़ोन करें। EMI बकाया रहते 15 दिन संपर्क न हो तो फ़ोन ख़ुद ऐप रोक देता है।</span><span data-l="en">The phone hasn't checked in for 3 days — off, no internet, or away. Call the customer. If it stays out of contact for 15 days with EMI overdue, it restricts itself.</span></p></details>
+  <details><summary><span data-l="hi">"SIM changed" दिखा</span><span data-l="en">"SIM changed" appeared</span></summary>
+    <p><span data-l="hi">ग्राहक ने SIM बदला या निकाला। HISTORY और LOCATION देखें, ग्राहक से बात करें। शक हो तो "Tampering" कारण से लॉक करें।</span><span data-l="en">The SIM was changed or removed. Check HISTORY and LOCATION and talk to the customer. If suspicious, lock with the reason "Tampering".</span></p></details>
+  <details><summary><span data-l="hi">ग्राहक कहता है फ़ोन रीसेट कर दूँगा</span><span data-l="en">The customer says they will reset the phone</span></summary>
+    <p><span data-l="hi">Settings से रीसेट और सेफ़ मोड बंद रहते हैं। ज़बरदस्ती फ़्लैश करने पर भी फ़ोन दुकान के Google खाते के बिना चालू नहीं होगा (यह सेटिंग पल्लव जी चालू करेंगे)।</span><span data-l="en">Reset from Settings and safe mode are blocked. Even if flashed by force, the phone won't start without the shop's Google account (Pallav will switch this on).</span></p></details>
+  <details><summary><span data-l="hi">की ख़त्म हो गई</span><span data-l="en">Keys ran out</span></summary>
+    <p><span data-l="hi">नई बिक्री नहीं होगी। पल्लव जी से की जुड़वाएँ — वे एडमिन से तुरंत जोड़ सकते हैं।</span><span data-l="en">New sales stop. Ask Pallav to add keys — he can add them instantly from admin.</span></p></details>
+  <details><summary><span data-l="hi">स्टाफ़ को कैसे जोड़ें</span><span data-l="en">How do I add staff?</span></summary>
+    <p><span data-l="hi">मालिक के लॉगिन से: होम → <b>Staff</b> → <b>Add</b> → नाम, मोबाइल, पासवर्ड। किसी को हटाना हो तो स्विच बंद करें। <b>Shop settings</b> में "Only the owner can fully lock" चालू करें तो स्टाफ़ सिर्फ़ चेतावनी/रोक दे पाएगा।</span><span data-l="en">From the owner's login: Home → <b>Staff</b> → <b>Add</b> → name, mobile, password. To remove someone, turn their switch off. In <b>Shop settings</b>, turn on "Only the owner can fully lock" so staff can only warn/restrict.</span></p></details>
+  <details><summary><span data-l="hi">लॉक फ़ोन से कौन-से नंबर लगते हैं?</span><span data-l="en">Which numbers can a locked phone call?</span></summary>
+    <p><span data-l="hi">दुकान का मोबाइल नंबर (Shop settings में), वहाँ जोड़े गए 3 और नंबर, और इमरजेंसी नंबर (112, 100, 101, 102, 108…)।</span><span data-l="en">The shop owner mobile (in Shop settings), up to 3 more numbers added there, and emergency numbers (112, 100, 101, 102, 108…).</span></p></details>
+  <details><summary><span data-l="hi">पहली बार सेटअप (मालिक के लिए)</span><span data-l="en">First-time setup (owner)</span></summary>
+    <ol><li data-l="hi">लॉगिन → <b>Profile</b> → अपना मोबाइल और नया पासवर्ड डालें।</li><li data-l="en">Sign in → <b>Profile</b> → set your mobile and a new password.</li>
+    <li data-l="hi"><b>Shop settings</b> → दुकान का नाम, अपना मोबाइल, UPI ID (लॉक स्क्रीन पर QR के लिए), और जो नंबर लॉक फ़ोन से लगें।</li><li data-l="en"><b>Shop settings</b> → shop name, your mobile, UPI ID (for the QR on the lock screen), and the numbers a locked phone may call.</li>
+    <li data-l="hi"><b>Staff</b> → स्टाफ़ जोड़ें।</li><li data-l="en"><b>Staff</b> → add your staff.</li></ol></details>
+</section>
+
+<section style="border-bottom:0">
+  <h2><span class="n">✓</span><span data-l="hi">अभ्यास से असली काम तक</span><span data-l="en">From practice to real use</span></h2>
+  <ol class="steps" data-l="hi">
+    <li>ऊपर का अभ्यास (भाग 3) पूरा करें।</li>
+    <li>पल्लव जी सर्वर चालू करेंगे और आपको असली लॉगिन देंगे। यही पेज और यही ऐप रहेगा, सिर्फ़ "अभ्यास मोड" हट जाएगा।</li>
+    <li>अपने 2–3 पुराने फ़ोन पर पूरी जाँच करें: लॉक, दुकान को कॉल, दूसरे नंबर पर कॉल न लगना, 112, रीस्टार्ट, SMS अनलॉक, EMI जमा, Release।</li>
+    <li>सब ठीक हो तो ग्राहकों के लिए शुरू करें, और पुराने लॉक सर्विस से नई बिक्री धीरे-धीरे बंद करें।</li>
+  </ol>
+  <ol class="steps" data-l="en">
+    <li>Finish the practice above (part 3).</li>
+    <li>Pallav switches on the server and gives you your real login. The page and app stay the same; only "practice mode" goes away.</li>
+    <li>Fully test 2–3 of your spare phones: lock, call shop, other numbers blocked, 112, restart, SMS unlock, collect EMI, Release.</li>
+    <li>If all is well, start with customers and move new sales off your old lock service step by step.</li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-l="hi">HoopLock · Brand Hoop Mobile Point, नीम का थाना के लिए बनाया गया। मदद के लिए पल्लव शर्मा से संपर्क करें।</span>
+    <span data-l="en">HoopLock · built for Brand Hoop Mobile Point, Neem Ka Thana. For help, contact Pallav Sharma.</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('lang');
+    function set(l) {
+      root.setAttribute('data-lang', l); root.lang = l;
+      btn.textContent = l === 'hi' ? 'English' : 'हिन्दी';
+      try { localStorage.setItem('hooplock-guide-lang', l); } catch (e) {}
+    }
+    var saved = 'hi';
+    try { saved = localStorage.getItem('hooplock-guide-lang') || 'hi'; } catch (e) {}
+    set(saved);
+    btn.addEventListener('click', function () { set(root.getAttribute('data-lang') === 'hi' ? 'en' : 'hi'); });
+  })();
+</script>
+</body>
+</html>
