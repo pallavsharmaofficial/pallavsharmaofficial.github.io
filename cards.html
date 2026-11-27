@@ -55,6 +55,17 @@
 .icon-btn[aria-pressed="true"]{color:var(--gold);border-color:rgba(255,207,112,.5);background:rgba(255,207,112,.08)}
 .badge{font:500 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:3px 7px;border-radius:6px}
 
+.chosen{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;padding:24px;margin-top:26px;border-color:rgba(47,211,180,.45)}
+.chosen .cc{display:grid;gap:12px;min-width:0}
+.chosen .cc .box{aspect-ratio:89/51;border-radius:2.2%/3.8%;overflow:hidden;box-shadow:0 18px 40px -18px #000}
+.chosen .ct{display:grid;gap:12px;align-content:center;min-width:0}
+.chosen h2{font-size:26px;font-weight:600}
+.chosen p{color:var(--muted);font-size:15px}
+.chosen p b{color:var(--fg)}
+.chosen .small{font-size:13.5px}
+.chosen .small a{color:var(--cyan)}
+.chosen .dl{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:860px){.chosen{grid-template-columns:1fr;padding:18px}}
 /* ===== card + flip ===== */
 .card3d{perspective:1200px;cursor:pointer;width:100%;max-width:100%}
 .card3d .inner{position:relative;width:100%;aspect-ratio:89/51;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -344,6 +355,16 @@
 .t-geo h1{font-size:2.5em}
 .t-geo .txt p{color:var(--ac);font-weight:600;margin-top:.35em;font-size:1.1em}
 .t-geo.back{padding:2em;display:flex;align-items:flex-end}
+.t-geo .tagl{position:absolute;left:2em;top:1.8em;right:8.5em}
+.t-geo .tagl h3{font:700 1.6em/1.1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;color:var(--fg)}
+.t-geo .tagl p{margin-top:.45em;color:var(--ac);font-weight:600;font-size:.95em;letter-spacing:.02em}
+/* bleed print: page is trim + 3 mm each side; em stays tied to the 89 mm trim */
+.bleed{width:95mm;height:57mm;container-type:normal}
+.bleed .face{font-size:calc(89mm / 35)}
+.bleed .t-geo .txt,.bleed .t-geo .tagl{left:calc(2em + 3mm)}
+.bleed .t-geo .tagl{top:calc(1.8em + 3mm);right:calc(8.5em + 3mm)}
+.bleed .t-geo.back{padding:calc(2em + 3mm)}
+.bleed .face .qr.qc{right:calc(1.8em + 3mm);bottom:calc(1.8em + 3mm)}
 
 /* monotype */
 .t-monotype{font-family:"JetBrains Mono",monospace;padding:1.8em 2em}
@@ -387,6 +408,22 @@ dialog.view::backdrop{background:rgba(2,6,9,.8);backdrop-filter:blur(6px)}
     <h1>50 business cards, <em>front and back</em></h1>
     <p>Standard Indian size, 3.5 × 2 in (89 × 51 mm). Tap a card to flip it, ★ to shortlist it, and open it to see both sides large and get a print-ready PDF. Every back carries a QR code that saves both numbers, email and website straight into the scanner's contacts.</p>
   </header>
+
+  <section class="chosen glass" id="chosen">
+    <div class="cc"><div class="box"></div><div class="box"></div></div>
+    <div class="ct">
+      <span class="eyebrow" style="justify-self:start;margin:0">Your choice · print files</span>
+      <h2>#46 Geometric · Charcoal &amp; teal</h2>
+      <p>Back tagline: <b>“If it’s technical, I can build it.”</b> with <b>Mobile apps expert · 9+ years</b>. The QR saves both numbers, email and website.</p>
+      <div class="dl">
+        <a class="btn primary" href="assets/cards/pallav-sharma-card-46-bleed.pdf" download>PDF with 3 mm bleed</a>
+        <a class="btn" href="assets/cards/pallav-sharma-card-46-trim.pdf" download>PDF at trim size</a>
+        <a class="btn" href="assets/cards/pallav-sharma-card-46-front-300dpi.png" download>Front PNG</a>
+        <a class="btn" href="assets/cards/pallav-sharma-card-46-back-300dpi.png" download>Back PNG</a>
+      </div>
+      <p class="small">Send the printer the <b>bleed PDF</b>: 95 × 57 mm pages, trimmed to 89 × 51 mm, fonts embedded. Same files in the navy and coral version: <a href="assets/cards/pallav-sharma-card-45-bleed.pdf" download>#45 bleed PDF</a> · <a href="assets/cards/pallav-sharma-card-45-trim.pdf" download>trim PDF</a>.</p>
+    </div>
+  </section>
 
   <section class="reco glass">
     <div class="left">
@@ -456,6 +493,7 @@ dialog.view::backdrop{background:rgba(2,6,9,.8);backdrop-filter:blur(6px)}
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function label(d) { return '#' + pad(d.n) + ' ' + C.names[d.t] + ' · ' + d.v; }
 
+  C.reco[46] = 'Your choice';
   // grid
   $('#grid').innerHTML = C.list.map(function (d) {
     var rec = C.reco[d.n];
@@ -468,7 +506,10 @@ dialog.view::backdrop{background:rgba(2,6,9,.8);backdrop-filter:blur(6px)}
       '<button class="icon-btn open" aria-label="Open ' + label(d) + '">⤢</button></div></div></article>';
   }).join('');
 
-  // picks
+  // chosen card
+  (function () { var d = C.list[45], el = document.querySelectorAll('#chosen .cc .box'); el[0].innerHTML = C.face(d, 'front'); el[1].innerHTML = C.face(d, 'back'); })();
+
+    // picks
   $('#picks').innerHTML = [1, 3, 5, 13].map(function (n) {
     var d = C.list[n - 1];
     var why = { 1: 'Matches your website. Dark, technical, memorable.', 3: 'Your card as Flutter code. Developers will keep it.', 5: 'Plain and formal. Works for every audience and every printer.', 13: 'Hindi first, for kundli and pandit-ji clients.' }[n];

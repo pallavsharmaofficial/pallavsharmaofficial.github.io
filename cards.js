@@ -210,7 +210,7 @@
     geo: {
       cat: 'Bold',
       f: function () { return '<span class="tri t1"></span><span class="tri t2"></span><span class="tri t3"></span><div class="txt"><h1>' + D.name + '</h1><p>' + D.title + '</p></div>'; },
-      b: function () { return '<span class="tri t1 sm"></span>' + contacts({ split: true, li: true }) + qr('vcard', '#000', 'qc'); }
+      b: function () { return '<span class="tri t1 sm"></span><div class="tagl"><h3>If it\u2019s technical, I can build it.</h3><p>Mobile apps expert · 9+ years</p></div>' + contacts({ split: true, li: true }) + qr('vcard', '#000', 'qc'); }
     },
     monotype: {
       cat: 'Minimal',
