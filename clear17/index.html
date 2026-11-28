@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clear in 17</title>
+<meta name="description" content="A 17-day program to stop cigarettes, beedis and joints with daily lessons, guided self-hypnosis and a craving SOS.">
+<meta name="theme-color" content="#0D7765">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: one calm column (max 760px), sticky top bar, day pages read like short lessons; the hypnosis session takes over the screen in night colours. */
+:root{
+  --bg:#F1F5F3; --surface:#FFFFFF; --ink:#13231F; --muted:#566A64; --line:#D5E0DB;
+  --air:#0D7765; --air-soft:#DCEFE9; --ember:#BF4E27; --ember-soft:#F8E4DA;
+  --night:#0B1715; --night-ink:#DCEBE6; --night-dim:#7F9A92;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-ui:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C1412; --surface:#121D1A; --ink:#E3EEEA; --muted:#93A79F; --line:#22332F;
+  --air:#52C3AA; --air-soft:#14302A; --ember:#F08B5E; --ember-soft:#3A2117; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1412; --surface:#121D1A; --ink:#E3EEEA; --muted:#93A79F; --line:#22332F;
+  --air:#52C3AA; --air-soft:#14302A; --ember:#F08B5E; --ember-soft:#3A2117; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+img{max-width:100%}
+html.in-app .only-web{display:none!important}
+html:not(.in-app) .only-app{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;text-wrap:balance;margin:0;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,5vw,2.6rem)} h2{font-size:1.45rem} h3{font-size:1.08rem}
+p{margin:0}
+a{color:var(--air)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--air);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--air-soft),var(--air));display:inline-block}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap}
+nav.tabs a{padding:6px 11px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.92rem}
+nav.tabs a[aria-current="page"]{background:var(--air-soft);color:var(--air)}
+nav.tabs a.sos{color:var(--ember)} nav.tabs a.sos[aria-current="page"]{background:var(--ember-soft)}
+main{padding-block:24px 110px;display:grid;gap:28px}
+.eyebrow{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.stack{display:grid;gap:12px} .stack-l{display:grid;gap:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:600}
+.btn.primary{background:var(--air);border-color:var(--air);color:var(--bg)}
+.btn.ember{background:var(--ember);border-color:var(--ember);color:var(--bg)}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5;cursor:default}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.stat b{display:block;font-family:var(--f-display);font-size:1.6rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:.82rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--air-soft);color:var(--air)}
+.pill.ember{background:var(--ember-soft);color:var(--ember)}
+.pill.plain{background:transparent;border:1px solid var(--line);color:var(--muted)}
+/* journey */
+.phase{display:grid;gap:10px}
+.phase-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.daygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.daytile{display:grid;gap:4px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;min-width:0}
+.daytile .n{font-family:var(--f-display);font-weight:700;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.daytile .t{font-size:.86rem;line-height:1.3}
+.daytile.today{border-color:var(--air);box-shadow:0 0 0 1px var(--air)}
+.daytile.done .n::after{content:" ✓";color:var(--air);font-size:1rem}
+.daytile.quit{background:var(--air-soft)}
+.dots{display:flex;gap:4px} .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)} .dots i.on{background:var(--air)}
+/* reading */
+.article{font-family:var(--f-read);font-size:1.12rem;line-height:1.7;display:grid;gap:14px;max-width:65ch}
+.insight{font-family:var(--f-read);font-size:1.25rem;line-height:1.45;border-left:3px solid var(--air);padding-left:16px;max-width:60ch}
+.checks{display:grid;gap:8px;list-style:none;padding:0;margin:0}
+.checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--air);flex:none}
+textarea,input[type=text],input[type=number],input[type=date],select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:110px;resize:vertical}
+label.f{display:grid;gap:6px;font-weight:500;font-size:.92rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:7px 13px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:500}
+.chip input:checked + span{background:var(--air);color:var(--bg);border-color:var(--air)}
+.chip input:focus-visible + span{outline:2px solid var(--air);outline-offset:2px}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.timeline li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.timeline li b{font-variant-numeric:tabular-nums;font-weight:600}
+.timeline li.reached b{color:var(--air)}
+.timeline li.reached b::before{content:"● "}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.warn{background:var(--ember-soft);border:1px solid color-mix(in srgb,var(--ember) 30%,transparent);border-radius:var(--r);padding:16px}
+.fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--ember);color:var(--bg);border:none;border-radius:999px;padding:14px 20px;font-weight:700;box-shadow:0 6px 24px color-mix(in srgb,var(--ember) 40%,transparent);text-decoration:none}
+.chart svg{width:100%;height:auto;display:block}
+.range{display:flex;gap:10px;align-items:center} .range input{flex:1;accent-color:var(--ember)}
+.big-timer{font-family:var(--f-display);font-size:3.2rem;font-variant-numeric:tabular-nums;text-align:center}
+/* breathing orb (used in SOS and session) */
+.orbbox{display:grid;place-items:center;padding:20px 0}
+.orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--air-soft),var(--air) 70%);transform:scale(.6);transition:transform 4s ease-in-out}
+.orb.in{transform:scale(1)}
+.orblabel{margin-top:12px;font-weight:600;color:var(--muted);text-align:center}
+/* session overlay: always night */
+.session{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 30%,#14302A 0%,var(--night) 70%);color:var(--night-ink);display:grid;grid-template-rows:auto 1fr auto;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.session .top .btn{white-space:nowrap}
+.session .top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:760px;width:100%;margin:0 auto}
+.session .mid{display:grid;place-items:center;align-content:center;gap:28px;text-align:center;max-width:640px;margin:0 auto;width:100%}
+.session .caption{font-family:var(--f-read);font-size:clamp(1.15rem,3.6vw,1.5rem);line-height:1.55;min-height:6.5em;transition:opacity .6s;color:var(--night-ink)}
+.session .sorb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#9FE3D2,#1E8C76 70%);opacity:.85;animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.62)}40%{transform:scale(1)}}
+.session .bottom{display:grid;gap:12px;max-width:640px;width:100%;margin:0 auto}
+.session .prog{height:4px;border-radius:4px;background:#24403A;overflow:hidden}
+.session .prog i{display:block;height:100%;width:0;background:#52C3AA;transition:width .4s}
+.session .btn{background:transparent;color:var(--night-ink);border-color:#2E4A44}
+.session .btn.primary{background:#52C3AA;border-color:#52C3AA;color:var(--night)}
+.session select{background:#10211E;color:var(--night-ink);border-color:#2E4A44;width:auto;max-width:100%}
+.session .phase-l{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--night-dim)}
+@media (prefers-reduced-motion: reduce){.orb,.session .sorb{transition:none;animation:none}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;z-index:30}
+hr{border:none;border-top:1px solid var(--line);margin:0}
+.toc{display:flex;gap:8px;flex-wrap:wrap}
+.hero{display:grid;gap:14px}
+.hero p.lede{font-family:var(--f-read);font-size:1.2rem;max-width:58ch}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#home"><i aria-hidden="true"></i>Clear in 17</a>
+  <nav class="tabs" aria-label="Main">
+    <a href="#home" data-nav="home">Today</a>
+    <a href="#journey" data-nav="journey">Journey</a>
+    <a href="#progress" data-nav="progress">Progress</a>
+    <a href="#science" data-nav="science">Science</a>
+    <a href="#profile" data-nav="profile">You</a>
+    <a href="#sos" data-nav="sos" class="sos">Craving SOS</a>
+  </nav>
+</div></header>
+
+<main class="wrap" id="view" aria-live="polite"></main>
+<a class="fab" href="#sos" id="fab">Craving? Tap here</a>
+<div class="toast" id="toast" hidden></div>
+
+<div class="session" id="session" hidden role="dialog" aria-modal="true" aria-label="Self-hypnosis session">
+  <div class="top">
+    <span class="phase-l" id="s-phase">Settling in</span>
+    <button class="btn" id="s-close">End session</button>
+  </div>
+  <div class="mid">
+    <div class="sorb" aria-hidden="true"></div>
+    <p class="caption" id="s-caption">Find a comfortable seat or lie down. Press play when you are ready.</p>
+  </div>
+  <div class="bottom">
+    <div class="prog"><i id="s-prog"></i></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn primary" id="s-play">Play</button>
+      <button class="btn" id="s-back">Back</button>
+      <button class="btn" id="s-next">Skip</button>
+    </div>
+    <div class="row" style="justify-content:center;font-size:.85rem">
+      <label for="s-mode">Mode</label>
+      <select id="s-mode"><option value="voice">Spoken voice</option><option value="read">Read silently</option></select>
+      <label for="s-voice">Voice</label>
+      <select id="s-voice"></select>
+      <label for="s-rate">Pace</label>
+      <select id="s-rate"><option value="0.78">Slow</option><option value="0.88" selected>Calm</option><option value="1">Normal</option></select>
+    </div>
+  </div>
+</div>
+
+<script>
+const APP = window.Clear17Android || null;
+if (APP) document.documentElement.classList.add("in-app");
+const APK_URL = "https://github.com/pallavsharmaofficial/pallavsharmaofficial.github.io/releases/download/clear17-android/clear17.apk";
+
+/* ------------------------------------------------------------------
+   CONTENT: the 17-day program
+   Phase 1 Prepare (1-2) · Quit Day 3 · Phase 2 Break (3-7) ·
+   Phase 3 Rewire (8-12) · Phase 4 Become (13-17)
+------------------------------------------------------------------- */
+const PHASES = [
+  {id:"prepare", name:"Prepare", days:[1,2], blurb:"Watch the habit honestly, clear your space, install your calm anchor. You still smoke on these two days, on purpose."},
+  {id:"break", name:"Break free", days:[3,4,5,6,7], blurb:"Day 3 is Quit Day. Not one puff from here. Withdrawal peaks and starts to fall. You learn to ride cravings instead of obeying them."},
+  {id:"rewire", name:"Rewire", days:[8,9,10,11,12], blurb:"The body is recovering. Now you rebuild the cues: tea, meals, friends, stress, boredom. Each one gets a new response."},
+  {id:"become", name:"Become", days:[13,14,15,16,17], blurb:"You stop being someone who is quitting and become someone who does not smoke. You leave with a written plan for the hard days."}
+];
+
+const DAYS = [
+{n:1, title:"See the trap clearly", anchor:"observe",
+ insight:"The relief you feel from a smoke is mostly relief from the craving the last smoke created.",
+ article:[
+  `Nicotine reaches your brain within about ten to twenty seconds of a puff. It releases dopamine and, over months, your brain adds more nicotine receptors to cope. When the level drops, those receptors call out. That call is the restlessness, the irritation, the "I need one". The next cigarette or beedi quiets it, and it feels like pleasure. Mostly it is the end of a discomfort that smoking itself caused.`,
+  `Cannabis works through a different door. THC presses on your CB1 receptors so often that the brain turns them down. Without a joint, normal life feels flat, sleep feels hard, and you feel edgy. Brain-imaging studies show those receptors start recovering within days of stopping and are close to normal after about four weeks. Your brain is built to come back.`,
+  `If you roll tobacco into your joints, you are dealing with both systems at once. That is fine. This program treats every form the same way: cigarettes, beedis, joints, spliffs, vapes.`,
+  `Today you do not quit. Today you watch. Smoke as you normally would, but log each one: the time, what was happening, and how much you actually enjoyed it on a scale of 1 to 10. Most people are surprised how many score a 2 or 3.`],
+ tasks:["Smoke normally today, but log every single one in the journal below: time, trigger, enjoyment 1–10","Fill in your profile: what you use, how much, what it costs, and three reasons to stop","Do tonight's self-hypnosis session before sleep"],
+ journal:"Which smoke today did you enjoy least? What was really going on just before it?",
+ affirm:"I am curious about this habit. I can see it clearly now.",
+ suggest:[
+  `Today you became an observer. Like a scientist watching something interesting, you noticed each smoke with calm curiosity. [p4]`,
+  `And as you rest here, you can notice that the part of you that watches is separate from the habit. The habit is a program running. You are the one who sees it. [p5]`,
+  `Every time you notice the urge from now on, that noticing creates a small space. A gap between the trigger and the action. [p3] And in that gap, you have a choice. [p5]`,
+  `Your deeper mind already knows the truth: the relief was only ever relief from the last one. And knowing that, something begins to loosen. [p6]`]},
+{n:2, title:"Map your triggers, clear your space", anchor:"calm-touch",
+ insight:"A plan written as \"If this happens, then I will do that\" is far more likely to be followed than good intentions.",
+ article:[
+  `Every habit runs in a loop: a cue, a routine, a reward. The cue might be chai, finishing a meal, a phone call, a friend lighting up, stress at work, or sitting alone at night. Look at yesterday's log. Most of your smokes came from five or six cues.`,
+  `Psychologists call the fix an "implementation intention": a specific if-then plan. Across many studies, people who write plans like "If I finish lunch, then I walk for ten minutes" follow through far more often than people who just decide to try harder. Write one if-then plan for each of your top cues today.`,
+  `Then clear your space, tonight, before sleep. Throw away every cigarette, beedi, joint, roach, rolling paper, grinder, lighter and ashtray, at home, in the car, in bags and jacket pockets. Keep nothing "for emergencies". A stash is a plan to fail.`,
+  `Stock up on support instead: a water bottle, sugar-free gum, saunf, cloves or elaichi, carrot sticks, a stress ball. If you smoke more than about ten a day, ask a doctor or pharmacist about nicotine replacement (gum, lozenge or patch). It roughly doubles your chances alongside a program like this, and it is not "cheating".`,
+  `Tonight's session installs your calm anchor: pressing your thumb and first finger together. You will use it every day from tomorrow.`],
+ tasks:["Write if-then plans for your top 5 triggers (journal below)","Tell one person you trust: \"I'm stopping completely on [Day 3 date]\"","Tonight: throw away everything — cigarettes, beedis, stash, papers, grinder, lighters, ashtrays","Buy supports: water bottle, gum, saunf or cloves; consider asking a pharmacist about nicotine gum or patches","Do tonight's session. It installs your calm anchor"],
+ journal:"Your top 5 triggers, each with an if-then plan. Example: If I finish dinner, then I brush my teeth and step outside for a 10-minute walk.",
+ affirm:"Tomorrow I wake up as someone who does not smoke.",
+ suggest:[
+  `Now, gently, press your thumb and first finger together on one hand. [p3] And as you hold them together, let the calm you feel right now grow stronger. Notice how heavy and easy your body feels. [p6]`,
+  `This touch is now linked with this calm. Every time you press your thumb and finger together, this same peaceful feeling returns, a little faster and a little stronger each time. [p6]`,
+  `Release your fingers now. [p3] And press them together once more, and notice the calm flowing back in. [p6] Good. Release.`,
+  `Tonight you are clearing your home of every cigarette, every beedi, every joint. And as each one goes into the bin, a quiet part of you feels lighter. You are making room. [p5]`,
+  `Tomorrow morning you wake up free. The last one has already been smoked. There is nothing left to decide. [p6]`]},
+{n:3, title:"Quit Day: the first free day", anchor:"i-dont-smoke", quit:true,
+ insight:"Say \"I don't smoke\", not \"I can't smoke\". One is a rule someone gave you; the other is who you are.",
+ article:[
+  `Today you do not smoke. Not a cigarette, not a beedi, not a puff of a joint, not "just one drag". The rule from today is simple: not one puff.`,
+  `Twelve hours after your last cigarette, the carbon monoxide in your blood has already dropped to normal and your blood carries more oxygen. Your body started repairing itself while you slept.`,
+  `You will probably feel withdrawal today: irritability, restlessness, hunger, trouble focusing, maybe a headache. These are signs of your brain readjusting. For nicotine they are usually strongest in the first few days and fade over two to four weeks. A single craving rises and falls within a few minutes. You do not have to beat it. You only have to outlast it.`,
+  `Language matters. In one study, people who told themselves "I don't" stuck with their goal far more often than people who said "I can't". "I can't" is a rule that invites arguing. "I don't" is an identity. When someone offers, say "No thanks, I don't smoke."`,
+  `Use the Craving SOS button every time an urge hits. Every craving you ride out is one less your brain will send.`],
+ tasks:["Not one puff, all day","Every craving: open Craving SOS, breathe, press your calm anchor, wait 10 minutes","Drink a glass of water each time you would have smoked","Walk for 10 minutes after each meal","Evening session before sleep"],
+ journal:"What was the strongest craving today, and what got you through it?",
+ affirm:"I don't smoke. I am free today.",
+ suggest:[
+  `Today was your first free day. And whatever it felt like, you did it. That deserves to be recognised, deep inside. [p5]`,
+  `You are a non-smoker now. Not someone trying to stop. Someone who does not smoke. [p4] Let that settle into every part of you. [p6]`,
+  `Smoke means nothing to you now. The smell of it, the sight of others lighting up, these are simply things happening in the world, like rain or traffic. They have nothing to do with you. [p6]`,
+  `When an urge comes, you breathe, you press your thumb and finger together, and calm returns. The urge rises, and then it falls, and you remain. [p6]`,
+  `With each free hour, your body heals. Your blood is cleaner already. Your breath is already deeper. [p6]`]},
+{n:4, title:"Riding the wave", anchor:"wave",
+ insight:"A craving is a wave. It builds, peaks and breaks, usually within minutes, whether you smoke or not.",
+ article:[
+  `Today and tomorrow are often the hardest days for nicotine. If you used cannabis, withdrawal usually begins one to three days after stopping and peaks over the first week: irritability, poor sleep, low appetite, strange dreams, sometimes sweating. All of it passes, mostly within one to two weeks.`,
+  `Urge surfing is a technique researched in addiction treatment. Instead of fighting the craving, you watch it. Where in the body is it? Chest, throat, hands, mouth? Is it tight, buzzing, hot? Breathe into that spot. Rate it 1 to 10. Watch the number. It rises, then it plateaus, then it drops.`,
+  `Fighting a craving makes it louder. Watching it makes it smaller. Each time you surf one without acting, the link between cue and smoking gets weaker. This is called extinction, and it is how the habit actually dies.`,
+  `Log every craving in the SOS screen with its intensity. In a few days you will see the line going down.`],
+ tasks:["Surf at least one craving fully: locate it, breathe into it, rate it until it drops","Log every craving in Craving SOS","Avoid alcohol this week. It is the most common relapse trigger","Evening session"],
+ journal:"Describe one craving in the body: where it was, how it felt, how long until it dropped.",
+ affirm:"Cravings rise and fall. I stay.",
+ suggest:[
+  `Imagine standing on a calm beach. Out at sea, a wave begins to form. [p4] It grows taller, and taller. [p3] It reaches its peak. [p3] And then it curls over, breaks, and spreads out gently across the sand, and is gone. [p6]`,
+  `Every craving is a wave like this. You stand on the shore and watch it come. You do not need to run, and you do not need to fight. [p5]`,
+  `Feel your feet steady on the sand. The wave reaches you, washes softly around your ankles, and slides away. You are still standing. [p6]`,
+  `Each wave is a little smaller than the last. And there are fewer of them each day. [p6]`]},
+{n:5, title:"Sleep, dreams and caffeine", anchor:"sleep",
+ insight:"After stopping smoking, the same cup of chai or coffee can hit roughly twice as hard. Cut caffeine in half for now.",
+ article:[
+  `Poor sleep is common in the first week. Nicotine was a stimulant you were dosing all day. Cannabis was likely part of how you fell asleep. Without it, your brain takes back REM sleep it was missing, and dreams become vivid, sometimes about smoking. These dreams are normal, and they mean the brain is recalibrating.`,
+  `One hidden cause of jitteriness: smoking makes your liver clear caffeine much faster. After you stop, the same amount of chai, coffee or cola can leave about twice as much caffeine in your blood, which feels like anxiety and keeps you up. Halve your caffeine this week and have none after 2 pm.`,
+  `Build a wind-down: screens off 30 minutes before bed, a warm shower, a dim room, the same sleep and wake time each day. If you wake at night, do tonight's session again instead of reaching for your phone.`],
+ tasks:["Cut chai/coffee to half; none after 2 pm","Screens off 30 minutes before bed","Same bedtime and wake time","Evening session as you fall asleep"],
+ journal:"How did you sleep? Did you dream about smoking? What did you notice?",
+ affirm:"My body knows how to rest. Sleep comes easily.",
+ suggest:[
+  `With every breath now, your body sinks a little deeper into rest. [p5] Your muscles have done their work for the day. They can let go completely. [p6]`,
+  `Tonight, as you sleep, your body repairs itself. Your lungs clear. Your blood carries fresh oxygen to every cell. [p6]`,
+  `If you dream of smoke, you simply notice it and let it drift away, like a cloud, and you sleep on peacefully. [p6]`,
+  `And you will wake up refreshed, clear and steady, another day free. [p6]`]},
+{n:6, title:"The feeling underneath", anchor:"halt",
+ insight:"People who quit report less anxiety, depression and stress than people who keep smoking, on average about as much improvement as antidepressants give.",
+ article:[
+  `Most smoking is not about the smoke. It is about a feeling: stress, boredom, loneliness, anger, tiredness, or wanting a break. The cigarette or joint was a five-minute exit from that feeling.`,
+  `Many people fear that without it they will feel worse forever. The research says the opposite. A large review of studies found that people who stop smoking end up with lower anxiety, depression and stress than people who carry on. Smoking was relieving the stress it created.`,
+  `When a craving hits, run a HALT check. Am I Hungry, Angry, Lonely or Tired? If yes, solve that instead: eat something, say the angry thing to a journal, message a friend, rest for ten minutes. The craving was a signal for a need. Meet the need.`],
+ tasks:["Run a HALT check at every craving today","Name the feeling under each craving in your journal","Message or call one person just to talk","Evening session"],
+ journal:"Which feeling showed up most under your cravings today: hunger, anger, loneliness, tiredness, stress, or boredom?",
+ affirm:"I can feel any feeling without smoke. Feelings pass through me.",
+ suggest:[
+  `Bring your attention to the centre of your chest. Imagine a soft, steady light there. This is your calm centre. It has always been there. [p6]`,
+  `Feelings come and go around it like weather. Stress, boredom, irritation, sadness. They pass across the sky, and the sky itself stays clear. [p6]`,
+  `You never needed smoke to handle a feeling. You only needed a pause, a breath, and kindness towards yourself. And you can give yourself that any time. [p6]`]},
+{n:7, title:"One week: your body is changing", anchor:"proud",
+ insight:"Taste and smell start returning within days. A temporary cough often means your lungs are cleaning themselves.",
+ article:[
+  `One week. The hardest stretch of withdrawal is behind most people now. Nerve endings for taste and smell are recovering, so food may taste stronger. Your breathing may feel easier on stairs.`,
+  `Some people cough more in week one or two. The tiny hairs in your airways, called cilia, are waking up and pushing out mucus that has collected. It is cleaning, not damage. If it is severe or does not settle, see a doctor.`,
+  `Count what you have gained: check the Progress page for the money saved and smokes not smoked. Spend some of that money on something that marks this week. A real reward makes the brain want to repeat the behaviour.`],
+ tasks:["Check your Progress page","Spend part of the money saved on a real reward","Tell your support person: one week done","Evening session"],
+ journal:"What has changed in one week: in your body, your mood, your days?",
+ affirm:"I kept a promise to myself for seven days. I can trust myself.",
+ suggest:[
+  `Look back over this week as if watching a film. [p3] See yourself on Quit Day. See the cravings that came, and see yourself breathing through them. [p6]`,
+  `Feel the pride of that. Not loud. A quiet, solid strength in your chest. [p6]`,
+  `You are someone who keeps promises to themselves. That strength stays with you, and grows a little more every day. [p6]`]},
+{n:8, title:"Rewire the routines", anchor:"new-routine",
+ insight:"The cue does not disappear right away. What changes is what you do the moment it fires.",
+ article:[
+  `Your brain linked smoking to certain moments thousands of times: tea, after meals, the toilet, the car, the phone, the break at work. Those cues still fire for a while, and they bring a flicker of craving.`,
+  `The fix is a replacement routine done at the exact moment of the cue, every time, until it becomes automatic. Chai, now with saunf or a walk round the block. After meals: brush your teeth right away. In the car: a podcast and gum. Work break: step outside and do three slow breaths, then come back.`,
+  `It helps to change the setting itself for a few weeks: drink tea in a different chair, take a different route, move the furniture where you used to smoke.`],
+ tasks:["Pick a replacement for your top 3 cues and use it every time","Change one smoking location: a new chair, a new route, a new break spot","Evening session"],
+ journal:"Your three cues and their new routines. Which felt most natural?",
+ affirm:"Every old cue now leads me somewhere new.",
+ suggest:[
+  `Picture a moment when you used to smoke: a cup of tea, the end of a meal. [p4] Now see yourself in that moment, doing something new. A breath of clean air. A walk. A glass of water. [p6]`,
+  `See it clearly. Make the picture bright. [p3] This new action is now connected to that moment, as simply and automatically as switching on a light. [p6]`,
+  `Every time the old cue appears, your body moves into the new routine without effort. [p6]`]},
+{n:9, title:"Friends, parties and saying no", anchor:"no-thanks",
+ insight:"\"No thanks, I don't smoke\" works better than any explanation. A reason gives people something to argue with.",
+ article:[
+  `Joints and cigarettes are often social. Someone passes it to you. Friends step out together. At weddings and parties it is offered without thinking. These moments cause many relapses.`,
+  `Prepare your words in advance and keep them short: "No thanks, I don't smoke." If pushed: "I've stopped, I feel great." Then change the subject or step away. You do not owe anyone a reason.`,
+  `For the first few weeks, protect yourself. Meet friends somewhere smoking is not the point. Leave early. Skip sessions where people mainly gather to smoke. Alcohol lowers your guard, so go easy or avoid it this month.`],
+ tasks:["Practise your refusal line out loud 5 times","Plan how you'll handle your next social event","Evening session"],
+ journal:"Who are the people or places that make it hardest? What is your plan for each?",
+ affirm:"Saying no is easy for me. I don't smoke.",
+ suggest:[
+  `Imagine yourself with friends. Someone offers you a cigarette, or passes a joint. [p4] See yourself smile, relaxed, and hear your own voice say: no thanks, I don't smoke. [p6]`,
+  `Notice how easy it is. No struggle, no explanation. You simply don't, the way you don't eat food you dislike. [p6]`,
+  `You enjoy your friends more now, fully present, clear-headed, laughing freely. [p6]`]},
+{n:10, title:"Stress without smoke", anchor:"sigh",
+ insight:"A double inhale through the nose and a long slow exhale is one of the fastest ways to calm your body. It is called the physiological sigh.",
+ article:[
+  `Stress is the most common reason people give for going back. So today you build a faster tool than any cigarette.`,
+  `The physiological sigh: breathe in through your nose, then take a second short sip of air on top, then let it all out slowly through your mouth. Do it two or three times. In a study at Stanford, five minutes a day of this kind of breathing improved mood and lowered anxiety more than mindfulness meditation did.`,
+  `Notice what a cigarette actually gave you in stress: a deep, slow breath and a five-minute break. You can have both without the smoke. Take the break. Take the breath.`],
+ tasks:["Practise 5 minutes of physiological sighs today","Use it the next time you feel stress, then rate stress before and after","Evening session"],
+ journal:"Rate a stressful moment before and after three sighs. What changed?",
+ affirm:"With each slow exhale, stress leaves my body.",
+ suggest:[
+  `Breathe in through the nose, [p2] and a little more, [p2] and slowly let it all go. [p5] Again. In, [p2] a little more, [p2] and release. [p6]`,
+  `With each long exhale, your shoulders drop. Your jaw softens. Your hands relax. [p6]`,
+  `Whenever stress arrives, your body now remembers this. The breath comes on its own, and the calm comes with it. You already have everything you need. [p6]`]},
+{n:11, title:"The \"just one\" trap", anchor:"just-one",
+ insight:"Almost every relapse begins with \"just one\". A slip is not the end, unless you decide it is.",
+ article:[
+  `Around now a quiet voice may say: "You've done so well. One won't hurt." That voice is the old receptors asking to be fed. One puff can wake them back up, and "just one" quickly becomes "just today".`,
+  `Relapse researchers describe what happens after a slip: people think "I've blown it, I might as well keep going." This is called the abstinence violation effect, and it turns one cigarette into a relapse.`,
+  `Decide now what you'll do if you slip: put it out, throw the rest away, tell your support person, write down what triggered it, and carry on with the next day of the program. A slip is information. It does not cancel the days you have already earned.`],
+ tasks:["Write your slip plan in the journal (what you'll do in the first 10 minutes)","When the \"just one\" voice appears, say: \"That's the old program talking\"","Evening session"],
+ journal:"Your slip plan: if I ever have a puff, then in the next 10 minutes I will...",
+ affirm:"There is no such thing as just one for me. I don't smoke.",
+ suggest:[
+  `Sometimes an old voice may whisper: just one. [p3] And now you recognise it instantly. It is an old recording, playing out of habit. [p5]`,
+  `You can let it play, and smile at it, and turn the volume down, [p3] down, [p3] down, until it is just a faint sound in the distance. [p6]`,
+  `You know the truth: for you there is no just one. And that truth makes you completely free. [p6]`]},
+{n:12, title:"Boredom and the reward menu", anchor:"pleasure",
+ insight:"If life feels a bit flat, that is your reward system recalibrating. It recovers, and exercise speeds it up.",
+ article:[
+  `Many people notice a dip around now: things feel a bit dull, motivation is low. Your dopamine system was used to frequent hits from nicotine or THC, and it is resetting to normal levels. This is temporary.`,
+  `Speed it up with movement. Even a 10-minute brisk walk reduces cravings and lifts mood for a while afterwards. Sunlight in the morning helps too.`,
+  `Build a reward menu: ten small things you enjoy that take 5 to 30 minutes. A favourite song, a call with a friend, a cold drink, a short game, a stretch, cooking something. When boredom hits, pick one instead of reaching for smoke.`],
+ tasks:["Write your reward menu of 10 small pleasures","Move for at least 20 minutes","Evening session"],
+ journal:"Your 10-item reward menu.",
+ affirm:"Simple pleasures feel richer every day.",
+ suggest:[
+  `Remember a moment of simple joy: the taste of good food, laughter with someone you love, cool air on your face. [p5] Let that feeling fill you now. [p6]`,
+  `Your senses are waking up. Colours seem brighter, food tastes better, music sounds fuller. [p6]`,
+  `Every day you find more pleasure in ordinary moments, and none of it needs smoke. [p6]`]},
+{n:13, title:"Who you are now", anchor:"identity",
+ insight:"Lasting change sticks best when it becomes part of how you describe yourself.",
+ article:[
+  `There's a difference between "I'm trying to quit" and "I'm a non-smoker." The first keeps smoking at the centre of your life. The second puts it in the past.`,
+  `Start using the new description out loud. When someone asks, say "I don't smoke." Notice how it feels to say it and mean it.`,
+  `Look at your journal from Day 1. Read what you wrote. Notice how far the person writing today has come from the person who wrote that.`],
+ tasks:["Re-read your Day 1 journal entry","Say \"I'm a non-smoker\" out loud to someone today","Evening session"],
+ journal:"Write a short description of yourself as a non-smoker, as if introducing yourself.",
+ affirm:"I am a non-smoker. This is who I am.",
+ suggest:[
+  `Imagine a version of you, one year from now, walking towards you. [p4] This person has not smoked for a year. Notice how they stand, how they breathe, the brightness in their eyes. [p6]`,
+  `They smile at you, grateful for what you are doing right now. [p4] Step forward, and step into them. Feel their strength, their ease, their freedom, as your own. [p6]`,
+  `This is who you are now. [p6]`]},
+{n:14, title:"Two weeks: breath and circulation", anchor:"lungs",
+ insight:"Between two and twelve weeks after quitting, circulation improves and lung function begins to increase.",
+ article:[
+  `Two weeks. According to public-health bodies like the WHO, between two and twelve weeks after quitting, your circulation improves and your lungs work better. Walking, climbing stairs and exercise get easier.`,
+  `If you used cannabis, your CB1 receptors are well on their way back. Sleep is usually settling, and your memory and focus are often noticeably sharper.`,
+  `Test it: walk the same route you walked in week one, at the same pace, and notice your breathing.`],
+ tasks:["Repeat a walk or climb from week one and compare your breathing","Update your support person: two weeks","Evening session"],
+ journal:"What can you do more easily now than two weeks ago?",
+ affirm:"Every breath I take is clean and full.",
+ suggest:[
+  `Breathe in slowly and imagine clean, cool air filling your lungs, all the way to the bottom. [p6]`,
+  `See your lungs becoming clearer and brighter with each breath, pink and healthy, every tiny airway open. [p6]`,
+  `Your body thanks you with every breath. Energy flows easily. You are getting stronger every day. [p6]`]},
+{n:15, title:"Your plan for the hard days", anchor:"rehearse",
+ insight:"Mentally rehearsing a hard moment, step by step, makes you more likely to handle it well when it comes.",
+ article:[
+  `Cravings can still show up weeks or months later: a wedding, a breakup, a stressful deadline, a trip with old friends. They are usually brief and weaker, but they can surprise you.`,
+  `Write a plan today. List your three highest-risk situations. For each: what you will do before (prepare), during (your tools), and after (who you'll tell). Add your support person's number and the free helplines on the Science page.`,
+  `Tonight's session rehearses those situations in your mind. Athletes use this method because the brain uses many of the same pathways for imagining an action as for doing it.`],
+ tasks:["Write your 3 highest-risk situations with a before/during/after plan","Save your support person's number and the helplines","Evening session (rehearsal)"],
+ journal:"Your 3 hardest future situations and your plan for each.",
+ affirm:"I am ready for anything. I have a plan.",
+ suggest:[
+  `Bring to mind the first of your hard situations. [p4] See where you are, who is there. Feel the old pull begin. [p4] And now watch yourself breathe, press your thumb and finger together, and stay calm. [p6]`,
+  `See yourself getting through it, easily. Feel the satisfaction afterwards. [p5]`,
+  `Now the second situation. [p4] Again you breathe, you anchor, you choose freedom. [p6] And the third. [p4] Calm, clear, free. [p6]`,
+  `Your mind has now practised winning. When those moments come, you will already know what to do. [p6]`]},
+{n:16, title:"The people around you", anchor:"gratitude",
+ insight:"Your quitting also protects the people you live with from second-hand smoke.",
+ article:[
+  `Second-hand smoke harms children, partners and parents, especially their lungs and hearts. By stopping, you have also cleaned the air in your home.`,
+  `Think about who supported you, who you did this for, and who might be inspired by watching you. Thank one person today, specifically.`,
+  `If someone close to you smokes, do not lecture them. Your example says more. If they ask, tell them how you did it.`],
+ tasks:["Thank one person specifically for their support","Write down who benefits from you not smoking","Evening session"],
+ journal:"Who are you doing this for, besides yourself? What would you tell them?",
+ affirm:"My freedom is a gift to me and to the people I love.",
+ suggest:[
+  `Picture the people you love most. [p4] See them breathing clean air around you. See their faces as they notice you are healthier, calmer, more present. [p6]`,
+  `Feel the warmth of that, spreading through your chest. [p6]`,
+  `Your choice ripples outwards, and comes back to you as love and pride. [p6]`]},
+{n:17, title:"Free: day seventeen", anchor:"free",
+ insight:"Every smoke-free day makes the next one easier. You have trained your brain for two weeks; keep the tools close.",
+ article:[
+  `Seventeen days. Fifteen of them completely smoke-free. You have come through the peak of withdrawal, rebuilt your routines, practised saying no and rehearsed the hard moments.`,
+  `The road ahead: occasional cravings are normal for a few months. They are shorter and weaker, and you know exactly what to do. Keep the Craving SOS on your phone's home screen. Repeat any session that helped, three times a week for the next month.`,
+  `If you ever slip, follow your Day 11 plan and restart from Day 3 without shame. Many people need more than one attempt. Each one teaches you something.`,
+  `You did this. Write yourself a letter for the future, to read if a hard day ever comes.`],
+ tasks:["Write a letter to your future self, to read on a hard day","Pick 2–3 favourite sessions to repeat 3 times a week for a month","Celebrate with your support person","Final integration session"],
+ journal:"Your letter to your future self.",
+ affirm:"I am free. I breathe freely. I live freely.",
+ suggest:[
+  `Let your mind travel back over these seventeen days. [p3] Day one, watching. Day three, choosing freedom. The waves of craving, rising and falling. The new routines. The clear mornings. [p6]`,
+  `Everything you have learned is now part of you. Deep in your mind, these changes are settled, permanent, natural. [p6]`,
+  `You are a non-smoker. You breathe freely. You handle every feeling. You enjoy every pleasure fully. [p6]`,
+  `Whenever you need it, your calm is a breath away, a touch of thumb and finger. And the strength you found here is yours, always. [p6]`]}
+];
+
+/* Shared session structure: induction → deepener → day suggestion → anchor → future pacing → emergence */
+const INDUCTION = [
+ `Find a comfortable position, sitting or lying down. Make sure you won't be disturbed for about twelve minutes. Never listen while driving. [p4]`,
+ `When you're ready, let your eyes close. [p4]`,
+ `Take a slow breath in through your nose, [p3] and let it out slowly through your mouth. [p5]`,
+ `Again, breathe in, [p3] and as you breathe out, let your shoulders drop. [p5]`,
+ `Once more, in, [p3] and out, letting the day fall away. [p6]`,
+ `Now let your breathing find its own easy rhythm. You don't need to do anything. [p5]`,
+ `Bring your attention to your forehead. Let it soften. Let the small muscles around your eyes relax. [p5]`,
+ `Let that softness move down into your jaw. Let your teeth part slightly. Let your tongue rest. [p5]`,
+ `Feel it flowing down through your neck and shoulders, heavy and warm. [p5]`,
+ `Down through your arms, into your hands, all the way to your fingertips. [p5]`,
+ `Your chest rises and falls slowly. Your stomach is soft. [p5]`,
+ `The relaxation flows down through your hips, your legs, all the way into your feet. [p6]`
+];
+const DEEPENER = [
+ `Now imagine you are standing at the top of a gentle staircase with ten steps. At the bottom is a place of deep calm. [p4]`,
+ `With each number I count, you take one step down and go twice as deep. [p3]`,
+ `Ten. [p3] Nine, deeper. [p3] Eight. [p3] Seven, letting go. [p3] Six. [p3] Five, halfway, twice as relaxed. [p3] Four. [p3] Three, deeper still. [p3] Two. [p3] One. [p4]`,
+ `You are now deeply relaxed. Your mind is open, calm and focused. Whatever you hear now settles deep into your mind and stays with you. [p6]`
+];
+const ANCHOR = [
+ `Now press your thumb and first finger together. [p3] Feel the calm of this moment flow into that touch. [p5] Whenever you press them together, this calm returns. [p4] And release. [p4]`
+];
+const FUTURE = [
+ `Imagine tomorrow. See yourself waking up clear and rested. Watch yourself moving through the day, calm and free, without smoke, enjoying it. [p6]`,
+ `Each day this gets easier and more natural, until you hardly think about smoking at all. [p6]`
+];
+const EMERGE = [
+ `In a moment I will count from one to five. With each number you become more awake, bringing all of these changes with you. [p4]`,
+ `One, [p3] feeling the surface beneath you. [p3] Two, [p3] energy returning to your arms and legs. [p3] Three, [p3] breathing a little deeper. [p3] Four, [p3] almost awake, feeling wonderful. [p3] Five. [p2] Open your eyes, wide awake, clear, and free. [p3]`
+];
+const SLEEP_EMERGE = [`If you are going to sleep now, you don't need to wake up. Just let these words fade, and drift into deep, healing sleep, carrying everything with you. [p6]`];
+
+function buildSession(day, forSleep){
+  const segs=[];
+  const add=(arr,label)=>arr.forEach(t=>segs.push({t,label}));
+  add(INDUCTION,"Settling in");
+  add(DEEPENER,"Going deeper");
+  segs.push({t:`Today's words: ${day.affirm} [p5]`,label:`Day ${day.n} · ${day.title}`});
+  add(day.suggest,`Day ${day.n} · ${day.title}`);
+  if(day.n>=2) add(ANCHOR,"Calm anchor");
+  add(FUTURE,"Future you");
+  segs.push({t:`${day.affirm} [p3] ${day.affirm} [p6]`,label:"Affirmation"});
+  add(forSleep?SLEEP_EMERGE:EMERGE, forSleep?"Drifting to sleep":"Returning");
+  // split into spoken chunks with pause lengths (seconds)
+  const out=[];
+  segs.forEach(s=>{
+    const parts=s.t.split(/\[p(\d+)\]/);
+    for(let i=0;i<parts.length;i+=2){
+      const text=parts[i].trim(); const pause=parts[i+1]?+parts[i+1]:1;
+      if(text) out.push({text,pause,label:s.label});
+      else if(out.length) out[out.length-1].pause+=pause;
+    }
+  });
+  return out;
+}
+
+/* Health timeline (WHO / US Surgeon General / CDC) */
+const HEALTH = [
+  {h:0.33, label:"20 minutes", text:"Heart rate and blood pressure drop."},
+  {h:12, label:"12 hours", text:"Carbon monoxide in your blood drops to normal."},
+  {h:48, label:"2 days", text:"Nerve endings for taste and smell begin recovering."},
+  {h:72, label:"3 days", text:"Nicotine is out of your body. Withdrawal is usually at its peak, then begins to ease."},
+  {h:24*14, label:"2 weeks", text:"Circulation improves, lung function starts to increase (2–12 weeks)."},
+  {h:24*28, label:"4 weeks", text:"Cannabis CB1 receptors close to normal in imaging studies."},
+  {h:24*30*3, label:"1–9 months", text:"Coughing and shortness of breath decrease; cilia regain normal function."},
+  {h:24*365, label:"1 year", text:"Risk of coronary heart disease is about half that of a smoker."},
+  {h:24*365*5, label:"5–15 years", text:"Stroke risk falls to that of a non-smoker."},
+  {h:24*365*10, label:"10 years", text:"Lung cancer death risk about half that of a smoker."}
+];
+
+/* ------------------------------------------------------------------
+   STATE (localStorage, per device)
+------------------------------------------------------------------- */
+const KEY="clear17.v1";
+const todayISO=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+const DEFAULT={setup:{name:"",substances:["cigarettes"],perDay:10,costPerDay:150,startDate:todayISO(),reasons:["","",""],support:""},days:{},cravings:[],slips:[],example:true};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+if(!S) S=JSON.parse(JSON.stringify(DEFAULT));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function dayState(n){return S.days[n]||(S.days[n]={read:false,session:false,tasks:[],journal:""})}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2200)}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function startDate(){return new Date(S.setup.startDate+"T00:00:00")}
+function quitDate(){const d=startDate();d.setDate(d.getDate()+2);return d}
+function currentDay(){const diff=Math.floor((new Date()-startDate())/86400000)+1;return Math.max(1,Math.min(17,diff))}
+function daysElapsedRaw(){return Math.floor((new Date()-startDate())/86400000)+1}
+function fmtDate(d){return d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})}
+function dateForDay(n){const d=startDate();d.setDate(d.getDate()+n-1);return d}
+function smokeFreeHours(){const q=quitDate();const h=(new Date()-q)/3600000;return h>0?h:0}
+function dayComplete(n){const st=S.days[n];if(!st)return false;const day=DAYS[n-1];return st.read&&st.session&&day.tasks.every((_,i)=>st.tasks[i])}
+function dayProgress(n){const st=S.days[n]||{};const day=DAYS[n-1];return [!!st.read,!!st.session,day.tasks.every((_,i)=>(st.tasks||[])[i])]}
+const SUBS={cigarettes:"Cigarettes",beedi:"Beedi",joints:"Joints / cannabis",spliff:"Spliffs (tobacco + cannabis)",vape:"Vape",chewing:"Gutka / chewing tobacco"};
+function money(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
+function lastSlip(){return S.slips.length?new Date(S.slips[S.slips.length-1].t):null}
+
+/* ------------------------------------------------------------------
+   VIEWS
+------------------------------------------------------------------- */
+const V = document.getElementById("view");
+function exampleNote(){return S.example?`<p class="warn" style="padding:12px 14px">These figures use example settings. <a href="#profile">Set your start date, habits and cost</a> to make them yours.</p>`:""}
+
+function viewHome(){
+  const cd=currentDay(), d=DAYS[cd-1], raw=daysElapsedRaw();
+  const sf=smokeFreeHours(); const sfDays=Math.floor(sf/24);
+  const saved=(sf/24)*S.setup.costPerDay; const notSmoked=(sf/24)*S.setup.perDay;
+  const phase=PHASES.find(p=>p.days.includes(cd));
+  const prog=dayProgress(cd);
+  let status;
+  if(raw<1) status=`Your journey starts on ${fmtDate(startDate())}. You can preview every day now.`;
+  else if(raw<3) status=`Quit Day is ${fmtDate(quitDate())}. Until then you smoke as usual and prepare.`;
+  else if(raw>17) status=`You have finished the 17 days. Keep your tools close and repeat favourite sessions.`;
+  else status=`Smoke-free for ${sfDays} day${sfDays===1?"":"s"} and ${Math.floor(sf%24)} hours.`;
+  V.innerHTML=`
+  <section class="hero">
+    <span class="eyebrow">${phase.name} · Day ${cd} of 17 · ${fmtDate(dateForDay(cd))}</span>
+    <h1>${esc(d.title)}</h1>
+    <p class="lede">${esc(d.insight)}</p>
+    <p class="muted">${status}</p>
+    <div class="row">
+      <a class="btn primary" href="#day-${cd}" style="text-decoration:none">Open today's lesson</a>
+      <button class="btn" data-session="${cd}">Start tonight's session</button>
+    </div>
+  </section>
+  ${exampleNote()}
+  <section class="stats" aria-label="Your numbers">
+    <div class="stat"><b>${sfDays}</b><span>days smoke-free</span></div>
+    <div class="stat"><b>${Math.round(notSmoked)}</b><span>smokes not smoked</span></div>
+    <div class="stat"><b>${money(saved)}</b><span>money kept</span></div>
+    <div class="stat"><b>${Object.keys(S.days).filter(n=>dayComplete(+n)).length}/17</b><span>days completed</span></div>
+  </section>
+  <section class="card stack">
+    <div class="phase-head"><h3>Today's three steps</h3><span class="pill plain">${prog.filter(Boolean).length} of 3 done</span></div>
+    <ol class="checks" style="list-style:none">
+      <li>${prog[0]?"✓":"○"} Read the lesson (3 minutes)</li>
+      <li>${prog[2]?"✓":"○"} Do today's tasks</li>
+      <li>${prog[1]?"✓":"○"} Self-hypnosis session (about 12 minutes, best before sleep)</li>
+    </ol>
+    <p class="muted">Today's affirmation: <em>${esc(d.affirm)}</em></p>
+  </section>
+  <section class="card stack only-web"><h3>Get the Android app</h3>
+    <p class="muted">Same program with daily reminders and a natural phone voice for sessions. Your progress in the app is kept separately from this browser.</p>
+    <div class="row"><a class="btn primary" style="text-decoration:none" href="${APK_URL}">Download APK</a><a class="btn" style="text-decoration:none" href="#profile">Reminders</a></div></section>
+  <section class="stack">
+    <h3>How the 17 days work</h3>
+    <div class="daygrid">${PHASES.map(p=>`<div class="card stack" style="padding:14px"><span class="eyebrow">Days ${p.days[0]}–${p.days[p.days.length-1]}</span><strong>${p.name}</strong><span class="muted" style="font-size:.88rem">${p.blurb}</span></div>`).join("")}</div>
+  </section>`;
+}
+
+function viewJourney(){
+  const cd=currentDay();
+  V.innerHTML=`<section class="hero"><span class="eyebrow">The full program</span><h1>Your 17-day journey</h1>
+  <p class="muted">Every day has a short lesson, practical tasks and a guided self-hypnosis session. Future days are open to preview. Quit Day is Day 3 (${fmtDate(quitDate())}).</p></section>
+  ${PHASES.map(p=>`<section class="phase"><div class="phase-head"><h2>${p.name}</h2><span class="muted">Days ${p.days[0]}–${p.days[p.days.length-1]}</span></div>
+  <p class="muted">${p.blurb}</p>
+  <div class="daygrid">${p.days.map(n=>{const d=DAYS[n-1];const pr=dayProgress(n);return `<a class="daytile ${n===cd?"today":""} ${dayComplete(n)?"done":""} ${d.quit?"quit":""}" href="#day-${n}">
+    <span class="eyebrow">${fmtDate(dateForDay(n))}${d.quit?" · Quit Day":""}${n===cd?" · Today":""}</span>
+    <span class="n">Day ${n}</span><span class="t">${esc(d.title)}</span>
+    <span class="dots" aria-label="${pr.filter(Boolean).length} of 3 steps">${pr.map(x=>`<i class="${x?"on":""}"></i>`).join("")}</span></a>`}).join("")}</div></section>`).join("")}`;
+}
+
+function viewDay(n){
+  const d=DAYS[n-1]; if(!d) return viewJourney();
+  const st=dayState(n); const cd=currentDay();
+  const phase=PHASES.find(p=>p.days.includes(n));
+  V.innerHTML=`
+  <section class="hero">
+    <span class="eyebrow">${phase.name} · Day ${n} of 17 · ${fmtDate(dateForDay(n))}${n>cd?" · Preview":""}</span>
+    <h1>${esc(d.title)}</h1>
+    ${d.quit?`<span class="pill ember">Quit Day: not one puff from today</span>`:""}
+    <p class="insight">${esc(d.insight)}</p>
+  </section>
+  <section class="stack-l">
+    <div class="article">${d.article.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+    <div><button class="btn ${st.read?"":"primary"}" id="mark-read">${st.read?"✓ Lesson read":"Mark lesson as read"}</button></div>
+  </section>
+  <hr>
+  <section class="card stack">
+    <h2>Today's tasks</h2>
+    <ul class="checks">${d.tasks.map((t,i)=>`<li><label><input type="checkbox" id="task-${n}-${i}" data-task="${i}" ${st.tasks[i]?"checked":""}><span>${esc(t)}</span></label></li>`).join("")}</ul>
+  </section>
+  <section class="card stack" style="background:var(--night);color:var(--night-ink);border-color:var(--night)">
+    <span class="eyebrow" style="color:var(--night-dim)">Self-hypnosis · about 12 minutes</span>
+    <h2>Tonight's session</h2>
+    <p style="color:var(--night-dim)">Relaxation, a staircase deepener, today's suggestions${n>=2?", your calm anchor":""} and future pacing. Use headphones. Best done lying down before sleep. Never while driving.</p>
+    <div class="row">
+      <button class="btn primary" style="background:#52C3AA;border-color:#52C3AA;color:var(--night)" data-session="${n}">${st.session?"Play again":"Begin session"}</button>
+      <button class="btn" style="background:transparent;color:var(--night-ink);border-color:#2E4A44" data-session="${n}" data-sleep="1">Sleep version (no wake-up)</button>
+      <button class="btn" style="background:transparent;color:var(--night-ink);border-color:#2E4A44" id="toggle-script">Read the script</button>
+    </div>
+    ${st.session?`<span class="pill">✓ Session done</span>`:""}
+    <div id="script" hidden class="stack" style="font-family:var(--f-read);color:var(--night-ink);font-size:1rem"></div>
+  </section>
+  <section class="stack">
+    <h2>Journal</h2>
+    <label class="f" for="journal-${n}">${esc(d.journal)}</label>
+    <textarea id="journal-${n}">${esc(st.journal)}</textarea>
+    <span class="muted" style="font-size:.85rem">Saved on this device as you type.</span>
+  </section>
+  <nav class="row" style="justify-content:space-between">
+    ${n>1?`<a class="btn" style="text-decoration:none" href="#day-${n-1}">← Day ${n-1}</a>`:"<span></span>"}
+    ${n<17?`<a class="btn" style="text-decoration:none" href="#day-${n+1}">Day ${n+1} →</a>`:`<a class="btn" style="text-decoration:none" href="#progress">See your progress →</a>`}
+  </nav>`;
+  document.getElementById("mark-read").onclick=()=>{st.read=!st.read;save();viewDay(n);if(st.read)toast("Lesson marked as read")};
+  V.querySelectorAll("[data-task]").forEach(cb=>cb.onchange=()=>{st.tasks[+cb.dataset.task]=cb.checked;save();if(dayComplete(n))toast(`Day ${n} complete`)});
+  const ta=document.getElementById("journal-"+n); ta.oninput=()=>{st.journal=ta.value;save()};
+  document.getElementById("toggle-script").onclick=()=>{const s=document.getElementById("script");s.hidden=!s.hidden;if(!s.hidden&&!s.innerHTML)s.innerHTML=buildSession(d,false).map(x=>`<p>${esc(x.text)}</p>`).join("")};
+}
+
+let sosTimer=null, breathTimer=null;
+function viewSOS(){
+  const reasons=S.setup.reasons.filter(r=>r.trim());
+  V.innerHTML=`
+  <section class="hero"><span class="eyebrow" style="color:var(--ember)">Craving SOS</span><h1>This will pass in a few minutes.</h1>
+  <p class="lede">You do not have to fight it. Breathe with the circle, press your thumb and finger together, and wait it out.</p></section>
+  <section class="card stack">
+    <div class="orbbox"><div class="orb" id="orb"></div><div class="orblabel" id="orblabel">Press start and breathe with the circle</div></div>
+    <div class="big-timer" id="sos-time">10:00</div>
+    <div class="row" style="justify-content:center"><button class="btn ember" id="sos-start">Start 10-minute wave</button></div>
+    <p class="muted" style="text-align:center;font-size:.88rem">In for 4, out for 6. Slow exhales calm the nervous system. Most cravings peak and fade before the timer ends.</p>
+  </section>
+  <section class="grid2">
+    <div class="card stack"><h3>Surf it</h3><ol style="margin:0;padding-left:18px;display:grid;gap:6px">
+      <li>Where is the craving in your body?</li><li>What does it feel like: tight, hot, buzzing?</li><li>Breathe into that spot.</li><li>Rate it 1–10. Watch the number fall.</li></ol></div>
+    <div class="card stack"><h3>HALT check</h3><p>Are you <b>H</b>ungry, <b>A</b>ngry, <b>L</b>onely or <b>T</b>ired? Fix that need instead: eat, write, call someone, rest.</p></div>
+    <div class="card stack"><h3>Play the tape forward</h3><p>Picture the smoke, then 10 minutes later: the smell on your hands, the reset to Day 3, the old voice winning. Now picture tomorrow morning, waking up free.</p></div>
+    <div class="card stack"><h3>Your reasons</h3>${reasons.length?`<ul style="margin:0;padding-left:18px">${reasons.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:`<p class="muted">Add three reasons in <a href="#profile">your profile</a>. They'll show here when you need them.</p>`}
+    ${S.setup.support?`<p>Support person: <b>${esc(S.setup.support)}</b></p>`:""}</div>
+  </section>
+  <section class="card stack">
+    <h3>Log this craving</h3>
+    <div class="range"><label for="crave-int">Intensity</label><input type="range" id="crave-int" min="1" max="10" value="6"><b id="crave-val">6</b></div>
+    <div class="row"><button class="btn primary" id="crave-beat">I rode it out</button><button class="btn ghost" id="crave-slip">I slipped</button></div>
+    <p class="muted" style="font-size:.88rem">Logged cravings appear on your Progress page. Watch them get weaker and rarer.</p>
+    <div id="slip-box" hidden class="warn stack"><b>A slip is not a relapse.</b><p>Put it out. Throw away anything left. Tell your support person. Write down what triggered it in today's journal. Then carry on with today's lesson. Your smoke-free counter restarts from now; your completed days still count.</p><div class="row"><button class="btn ember" id="slip-confirm">Log the slip and carry on</button></div></div>
+  </section>
+  <section class="card stack"><h3>Free help in India</h3>
+    <p>National Tobacco Quit Line: <a href="tel:18001122356"><b>1800-11-2356</b></a> (toll-free)<br>mCessation: give a missed call to <a href="tel:01122901701"><b>011-22901701</b></a><br>Tele-MANAS mental-health line: <a href="tel:14416"><b>14416</b></a><br>Emergency: <a href="tel:112"><b>112</b></a></p></section>`;
+  const orb=document.getElementById("orb"), lab=document.getElementById("orblabel"), tm=document.getElementById("sos-time");
+  document.getElementById("sos-start").onclick=e=>{
+    clearInterval(sosTimer);clearTimeout(breathTimer);let left=600;e.target.textContent="Restart";
+    const cycle=()=>{orb.classList.add("in");lab.textContent="Breathe in… 4";breathTimer=setTimeout(()=>{orb.classList.remove("in");lab.textContent="Breathe out slowly… 6";breathTimer=setTimeout(cycle,6000)},4000)};
+    orb.style.transitionDuration="4s";cycle();
+    sosTimer=setInterval(()=>{left--;tm.textContent=`${String(Math.floor(left/60)).padStart(2,"0")}:${String(left%60).padStart(2,"0")}`;if(left<=0){clearInterval(sosTimer);clearTimeout(breathTimer);lab.textContent="Wave passed. Log it below.";orb.classList.remove("in")}},1000);
+  };
+  const ci=document.getElementById("crave-int"), cv=document.getElementById("crave-val"); ci.oninput=()=>cv.textContent=ci.value;
+  document.getElementById("crave-beat").onclick=()=>{S.cravings.push({t:Date.now(),i:+ci.value,beat:true});save();toast("Craving logged. You rode it out.")};
+  document.getElementById("crave-slip").onclick=()=>{document.getElementById("slip-box").hidden=false};
+  document.getElementById("slip-confirm").onclick=()=>{S.cravings.push({t:Date.now(),i:+ci.value,beat:false});S.slips.push({t:Date.now()});save();toast("Logged. Keep going: today's lesson is waiting.");location.hash="#day-"+currentDay()};
+}
+
+function cravingChart(){
+  // last 17 calendar days from start date
+  const start=startDate(); const days=[];
+  for(let i=0;i<17;i++){const d=new Date(start);d.setDate(d.getDate()+i);days.push({d,count:0,sum:0})}
+  S.cravings.forEach(c=>{const idx=Math.floor((c.t-start.getTime())/86400000);if(idx>=0&&idx<17){days[idx].count++;days[idx].sum+=c.i}});
+  const W=640,H=200,pl=34,pb=26,pt=12; const max=Math.max(4,...days.map(x=>x.count));
+  const bw=(W-pl-10)/17;
+  const y=v=>pt+(H-pt-pb)*(1-v/max);
+  const ticks=[0,Math.round(max/2),max];
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cravings logged per day over the 17 days">
+   ${ticks.map(t=>`<line x1="${pl}" x2="${W-6}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-width="1"/><text x="${pl-8}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${t}</text>`).join("")}
+   ${days.map((x,i)=>{const h=(H-pt-pb)*(x.count/max);const avg=x.count?x.sum/x.count:0;return `<rect x="${pl+i*bw+3}" y="${y(x.count)}" width="${bw-6}" height="${h}" rx="3" fill="${avg>=7?"var(--ember)":"var(--air)"}"><title>Day ${i+1}: ${x.count} cravings${x.count?`, average intensity ${avg.toFixed(1)}`:""}</title></rect>${(i%2===0)?`<text x="${pl+i*bw+bw/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--muted)">${i+1}</text>`:""}`}).join("")}
+  </svg>`;
+}
+
+function viewProgress(){
+  const sinceQuit=smokeFreeHours();
+  const ls=lastSlip(); const sinceSlip=ls&&ls>quitDate()?(Date.now()-ls)/3600000:sinceQuit;
+  const h=sinceSlip; const d=h/24;
+  const beat=S.cravings.filter(c=>c.beat).length;
+  V.innerHTML=`<section class="hero"><span class="eyebrow">Progress</span><h1>${h>0?`${Math.floor(d)} days, ${Math.floor(h%24)} hours free`:"Quit Day is coming"}</h1>
+  <p class="muted">${h>0?`Counting from ${ls&&ls>quitDate()?"your last slip":"Quit Day, "+fmtDate(quitDate())}.`:`Your smoke-free clock starts on ${fmtDate(quitDate())}.`}</p></section>
+  ${exampleNote()}
+  <section class="stats">
+    <div class="stat"><b>${money(d*S.setup.costPerDay)}</b><span>money kept</span></div>
+    <div class="stat"><b>${Math.round(d*S.setup.perDay)}</b><span>smokes not smoked</span></div>
+    <div class="stat"><b>${beat}</b><span>cravings ridden out</span></div>
+    <div class="stat"><b>${money(365*S.setup.costPerDay)}</b><span>kept per year</span></div>
+  </section>
+  <section class="card stack chart"><div class="phase-head"><h3>Cravings per day</h3><span class="muted" style="font-size:.85rem"><span style="color:var(--air)">■</span> average under 7 &nbsp; <span style="color:var(--ember)">■</span> 7 or stronger</span></div>
+    ${S.cravings.length?cravingChart():`<p class="muted">No cravings logged yet. Each time you use Craving SOS, log it; this chart shows them fading over the days.</p>`}</section>
+  <section class="stack"><h2>What your body is doing</h2>
+    <ul class="timeline">${HEALTH.map(x=>`<li class="${h>=x.h?"reached":""}"><b>${x.label}</b><span>${x.text}</span></li>`).join("")}</ul>
+    <p class="muted" style="font-size:.85rem">Sources: WHO, US Surgeon General, CDC; cannabis receptor recovery from PET imaging (Hirvonen et al., 2012).</p></section>`;
+}
+
+function viewScience(){
+  V.innerHTML=`<section class="hero"><span class="eyebrow">How and why it works</span><h1>The science behind the 17 days</h1>
+  <p class="lede">This program combines self-hypnosis with the methods that have the strongest evidence for quitting. Here is what is known, and what isn't.</p></section>
+  <section class="warn stack"><h3>Read this first</h3>
+  <p>Self-hypnosis is a relaxation and focus tool. On its own, the research is mixed: a 2019 Cochrane review of 14 trials found not enough good evidence that hypnotherapy beats other quitting methods. That is why this program does not rely on hypnosis alone. Each day pairs it with techniques that do have strong evidence.</p>
+  <p>No program can promise 100% success. What raises your odds most is combining behavioural support (like this) with stop-smoking medicine and a helpline. Talk to a doctor if you are pregnant, have heart disease, epilepsy, a history of psychosis, or use cannabis heavily every day with anxiety or low mood.</p></section>
+  <section class="stack"><h2>What each part does</h2><div class="tablewrap"><table>
+   <thead><tr><th>Component</th><th>Where in the app</th><th>Evidence</th></tr></thead><tbody>
+   <tr><td>Nicotine replacement / stop-smoking medicine</td><td>Day 2 advice</td><td>Strong. Roughly doubles quit rates (Cochrane reviews).</td></tr>
+   <tr><td>Behavioural support and helplines</td><td>Daily lessons, helplines</td><td>Strong. Adds to medication; quitlines raise success.</td></tr>
+   <tr><td>If-then plans (implementation intentions)</td><td>Day 2, 8, 15</td><td>Good. Consistent effect on following through on goals (Gollwitzer & Sheeran).</td></tr>
+   <tr><td>Fixed quit date, remove all supplies</td><td>Day 2–3</td><td>Good. Abrupt quitting on a set day works at least as well as cutting down.</td></tr>
+   <tr><td>Urge surfing / mindfulness</td><td>Day 4, Craving SOS</td><td>Moderate. Weakens the link between craving and smoking (Bowen & Marlatt; Brewer).</td></tr>
+   <tr><td>Slow-exhale and sigh breathing</td><td>Day 10, Craving SOS</td><td>Moderate. Improves mood and lowers anxiety (Balban et al., 2023).</td></tr>
+   <tr><td>Relapse prevention, slip plans</td><td>Day 11, 15</td><td>Good. Marlatt's model; planning for slips reduces full relapse.</td></tr>
+   <tr><td>Identity language ("I don't")</td><td>Day 3, 13</td><td>Early. Small studies (Patrick & Hagtvedt, 2012).</td></tr>
+   <tr><td>Self-hypnosis and mental rehearsal</td><td>Nightly sessions</td><td>Mixed for quitting on its own; helps relaxation, sleep and rehearsal.</td></tr>
+  </tbody></table></div></section>
+  <section class="grid2">
+   <div class="card stack"><h3>Nicotine withdrawal</h3><p>Starts within hours, usually strongest over the first few days, then fades over two to four weeks. Single cravings last a few minutes. Symptoms: irritability, restlessness, hunger, poor focus, low mood, poor sleep.</p></div>
+   <div class="card stack"><h3>Cannabis withdrawal</h3><p>Begins one to three days after stopping, peaks within the first week, mostly resolves within one to two weeks. Sleep problems and vivid dreams can last longer. CB1 receptors recover to near normal in about four weeks.</p></div>
+   <div class="card stack"><h3>Beedis</h3><p>Not a safer option. Beedis deliver as much or more nicotine, tar and carbon monoxide as cigarettes because they need harder, more frequent puffs.</p></div>
+   <div class="card stack"><h3>Why Day 3?</h3><p>Two days to observe and prepare make the quit deliberate, not impulsive. Then the strongest withdrawal (days 3–7) is met with daily support, and the remaining ten days rebuild habits and identity.</p></div>
+  </section>
+  <section class="card stack"><h3>Free help in India</h3>
+    <p>National Tobacco Quit Line: <a href="tel:18001122356"><b>1800-11-2356</b></a> · mCessation missed call: <a href="tel:01122901701"><b>011-22901701</b></a> · Tele-MANAS: <a href="tel:14416"><b>14416</b></a> · Emergency: <a href="tel:112"><b>112</b></a></p>
+    <p class="muted" style="font-size:.88rem">Outside India, search for your national quitline or ask your doctor.</p></section>`;
+}
+
+function viewProfile(){
+  const s=S.setup;
+  V.innerHTML=`<section class="hero"><span class="eyebrow">You</span><h1>Set up your journey</h1>
+  <p class="muted">Everything stays on this device. Nothing is sent anywhere.</p></section>
+  <form class="card stack-l" id="pform">
+    <label class="f" for="p-name">Your first name (optional)<input type="text" id="p-name" value="${esc(s.name)}"></label>
+    <fieldset style="border:none;padding:0;margin:0" class="stack"><legend class="f" style="font-weight:500;margin-bottom:6px">What do you use?</legend>
+      <div class="chips">${Object.entries(SUBS).map(([k,v])=>`<label class="chip"><input type="checkbox" id="sub-${k}" value="${k}" ${s.substances.includes(k)?"checked":""}><span>${v}</span></label>`).join("")}</div></fieldset>
+    <div class="grid2">
+      <label class="f" for="p-per">Smokes per day (all types together)<input type="number" min="0" id="p-per" value="${s.perDay}"></label>
+      <label class="f" for="p-cost">Money spent per day (₹)<input type="number" min="0" id="p-cost" value="${s.costPerDay}"></label>
+      <label class="f" for="p-start">Day 1 date<input type="date" id="p-start" value="${s.startDate}"></label>
+      <label class="f" for="p-support">Support person (name and number)<input type="text" id="p-support" value="${esc(s.support)}"></label>
+    </div>
+    <div class="stack"><span class="f" style="font-weight:500">Three reasons to stop</span>
+      ${[0,1,2].map(i=>`<input type="text" id="p-r${i}" aria-label="Reason ${i+1}" placeholder="${["e.g. To breathe easily playing with my kids","e.g. To stop wasting ₹4,500 a month","e.g. To wake up clear-headed"][i]}" value="${esc(s.reasons[i]||"")}">`).join("")}</div>
+    <p class="muted" id="p-quit">Quit Day will be ${fmtDate(quitDate())}.</p>
+    <div class="row"><button class="btn primary" type="submit">Save</button></div>
+  </form>
+  <section class="card stack"><h3>Daily reminders</h3>
+    <p class="muted">A morning nudge to read the day's lesson and an evening one for the session.</p>
+    <div class="grid2 only-app">
+      <label class="f" for="r-morning">Morning lesson<input type="time" id="r-morning" value="${esc(S.rem?.m||"08:00")}"></label>
+      <label class="f" for="r-evening">Evening session<input type="time" id="r-evening" value="${esc(S.rem?.e||"21:30")}"></label>
+    </div>
+    <div class="row only-app"><button class="btn primary" id="r-on" type="button">${S.rem?.on?"Update reminders":"Turn on reminders"}</button><button class="btn" id="r-off" type="button" ${S.rem?.on?"":"hidden"}>Turn off</button></div>
+    <p class="only-app muted" id="r-status">${S.rem?.on?`On: ${esc(S.rem.m)} and ${esc(S.rem.e)} every day.`:"Off."}</p>
+    <p class="only-web">Reminders work in the Android app. <a href="${APK_URL}">Download the APK</a>.</p></section>
+  <section class="card stack"><h3>Start over</h3><p class="muted">Clears all progress, journals and cravings on this device.</p>
+    <div class="row"><button class="btn" id="reset1">Reset everything</button><button class="btn ember" id="reset2" hidden>Yes, erase it all</button></div></section>`;
+  const f=document.getElementById("pform");
+  document.getElementById("p-start").onchange=e=>{const d=new Date(e.target.value+"T00:00:00");d.setDate(d.getDate()+2);document.getElementById("p-quit").textContent="Quit Day will be "+fmtDate(d)+"."};
+  f.onsubmit=e=>{e.preventDefault();
+    s.name=document.getElementById("p-name").value.trim();
+    s.substances=Object.keys(SUBS).filter(k=>document.getElementById("sub-"+k).checked);
+    s.perDay=+document.getElementById("p-per").value||0; s.costPerDay=+document.getElementById("p-cost").value||0;
+    s.startDate=document.getElementById("p-start").value||todayISO(); s.support=document.getElementById("p-support").value.trim();
+    s.reasons=[0,1,2].map(i=>document.getElementById("p-r"+i).value.trim()); S.example=false; save(); if(APP&&S.rem?.on){try{APP.setReminders(S.rem.m,S.rem.e,s.startDate)}catch(e){}} toast("Saved"); location.hash="#home"};
+  if(APP){
+    const st=document.getElementById("r-status");
+    document.getElementById("r-on").onclick=()=>{const m=document.getElementById("r-morning").value||"08:00",e=document.getElementById("r-evening").value||"21:30";
+      try{APP.setReminders(m,e,S.setup.startDate);S.rem={on:true,m,e};save();st.textContent=`On: ${m} and ${e} every day.`;document.getElementById("r-off").hidden=false;toast("Reminders on")}catch(err){st.textContent="Could not set reminders on this phone."}};
+    document.getElementById("r-off").onclick=()=>{try{APP.cancelReminders()}catch(err){}S.rem={...(S.rem||{}),on:false};save();st.textContent="Off.";document.getElementById("r-off").hidden=true;toast("Reminders off")};
+  }
+  document.getElementById("reset1").onclick=()=>{document.getElementById("reset2").hidden=false};
+  document.getElementById("reset2").onclick=()=>{S=JSON.parse(JSON.stringify(DEFAULT));S.setup.startDate=todayISO();save();toast("Everything cleared");location.hash="#home";route()};
+}
+
+/* ------------------------------------------------------------------
+   SESSION PLAYER (speech synthesis with silent read fallback)
+------------------------------------------------------------------- */
+const P={segs:[],i:0,playing:false,day:null,timer:null,sleep:false,wake:null};
+const el=id=>document.getElementById(id);
+const hasTTS=!!APP || ("speechSynthesis" in window);
+function loadVoices(){
+  if(APP){const sel=el("s-voice");sel.innerHTML="<option>Phone voice</option>";sel.disabled=true;return}
+  const sel=el("s-voice"); if(!hasTTS){sel.innerHTML="<option>Not available</option>";sel.disabled=true;el("s-mode").value="read";return}
+  const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  const pref=v=>(/en-IN/i.test(v.lang)?0:/en-GB/i.test(v.lang)?1:2)+(/female|samantha|serena|veena|google uk english female|natural/i.test(v.name)?-0.5:0);
+  vs.sort((a,b)=>pref(a)-pref(b));
+  sel.innerHTML=vs.map((v,i)=>`<option value="${i}">${esc(v.name)} (${v.lang})</option>`).join("")||"<option>Default</option>";
+  P.voices=vs;
+}
+if(!APP&&"speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}else loadVoices();
+
+function openSession(n,sleep){
+  P.day=DAYS[n-1]; P.sleep=!!sleep; P.segs=buildSession(P.day,P.sleep); P.i=0; P.playing=false;
+  el("session").hidden=false; el("s-phase").textContent=`Day ${n} · ${P.day.title}`;
+  el("s-caption").textContent="Find a comfortable position. Use headphones if you can. Press play when you are ready."; el("s-prog").style.width="0%"; el("s-play").textContent="Play";
+  document.body.style.overflow="hidden";
+}
+function closeSession(completed){
+  stopSpeech(); P.playing=false; el("session").hidden=true; document.body.style.overflow="";
+  try{P.wake&&P.wake.release()}catch(e){} P.wake=null; if(APP)try{APP.keepAwake(false)}catch(e){}
+  if(completed){dayState(P.day.n).session=true;save();toast("Session complete");}
+  route();
+}
+function stopSpeech(){clearTimeout(P.timer); P.uttId=null; if(APP){try{APP.stop()}catch(e){}} else if(hasTTS) speechSynthesis.cancel()}
+window.__ttsDone=id=>{if(id===P.uttId&&P.onDone){const f=P.onDone;P.onDone=null;f()}};
+function showSeg(){
+  const s=P.segs[P.i]; const c=el("s-caption");
+  c.style.opacity=0; setTimeout(()=>{c.textContent=s.text;c.style.opacity=1},250);
+  el("s-phase").textContent=s.label; el("s-prog").style.width=((P.i)/P.segs.length*100)+"%";
+}
+function playSeg(){
+  if(!P.playing) return;
+  if(P.i>=P.segs.length){el("s-prog").style.width="100%";el("s-caption").textContent=P.sleep?"Sleep well.":"Session complete. Well done.";P.playing=false;el("s-play").textContent="Done";dayState(P.day.n).session=true;save();return}
+  showSeg(); const s=P.segs[P.i];
+  const next=()=>{if(!P.playing)return; P.timer=setTimeout(()=>{P.i++;playSeg()}, s.pause*1000)};
+  if(el("s-mode").value==="voice"&&APP){
+    P.uttId="u"+Date.now()+"_"+P.i; P.onDone=next;
+    APP.speak(s.text, +el("s-rate").value, P.uttId);
+  } else if(el("s-mode").value==="voice"&&hasTTS){
+    const u=new SpeechSynthesisUtterance(s.text);
+    const v=P.voices&&P.voices[+el("s-voice").value]; if(v){u.voice=v;u.lang=v.lang}
+    u.rate=+el("s-rate").value; u.pitch=0.95; u.volume=1;
+    u.onend=next; u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled") P.timer=setTimeout(()=>{P.i++;playSeg()}, readMs(s))};
+    speechSynthesis.speak(u);
+  } else {
+    P.timer=setTimeout(()=>{if(!P.playing)return;P.i++;playSeg()}, readMs(s));
+  }
+}
+function readMs(s){const words=s.text.split(/\s+/).length;return (words/(110*(+el("s-rate").value))*60+s.pause)*1000}
+el("s-play").onclick=async()=>{
+  if(el("s-play").textContent==="Done") return closeSession(true);
+  if(P.playing){P.playing=false;stopSpeech();el("s-play").textContent="Resume";return}
+  P.playing=true;el("s-play").textContent="Pause";
+  if(APP){try{APP.keepAwake(true)}catch(e){}} else {try{if(navigator.wakeLock) P.wake=await navigator.wakeLock.request("screen")}catch(e){}}
+  playSeg();
+};
+el("s-next").onclick=()=>{stopSpeech();P.i=Math.min(P.segs.length-1,P.i+1);if(P.playing)playSeg();else showSeg()};
+el("s-back").onclick=()=>{stopSpeech();P.i=Math.max(0,P.i-1);if(P.playing)playSeg();else showSeg()};
+el("s-close").onclick=()=>closeSession(P.i>=P.segs.length-1);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!el("session").hidden)closeSession(false)});
+window.clear17Back=()=>{if(!el("session").hidden){closeSession(false);return true}return false};
+
+/* ------------------------------------------------------------------
+   ROUTER
+------------------------------------------------------------------- */
+function route(){
+  clearInterval(sosTimer);clearTimeout(breathTimer);
+  const h=(location.hash||"#home").slice(1);
+  let key=h, m=h.match(/^day-(\d+)$/);
+  if(m) {key="journey"; viewDay(+m[1]);}
+  else if(h==="journey") viewJourney();
+  else if(h==="sos") viewSOS();
+  else if(h==="progress") viewProgress();
+  else if(h==="science") viewScience();
+  else if(h==="profile") viewProfile();
+  else {key="home"; viewHome();}
+  document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===key)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  el("fab").hidden = (h==="sos");
+  V.querySelectorAll("[data-session]").forEach(b=>b.onclick=()=>openSession(+b.dataset.session,!!b.dataset.sleep));
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+route();
+</script>
+</body>
+</html>

@@ -3,3 +3,9 @@ assets/*.psd
 
 # Chehra: clean source is private; only the obfuscated bundle (chehra/app.min.js) ships
 chehra/src/
+
+# Android builds
+apps/*/local.properties
+apps/*/.gradle/
+apps/*/build/
+apps/*/app/build/

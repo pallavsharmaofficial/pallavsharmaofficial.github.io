@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+
+def code = (project.findProperty('versionCode') ?: '1') as int
+
+android {
+    namespace 'com.ezymind.clear17'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.ezymind.clear17'
+        minSdk 26
+        targetSdk 34
+        versionCode code
+        versionName "1.0.${code}"
+    }
+    // Test signing so sideloaded builds update in place. Play Store builds use an upload key from secrets.
+    signingConfigs {
+        test {
+            storeFile file('../clear17-test.jks')
+            storePassword 'clear17-test'
+            keyAlias 'clear17'
+            keyPassword 'clear17-test'
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.test } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

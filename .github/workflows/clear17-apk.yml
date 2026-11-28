@@ -1,0 +1,44 @@
+name: Clear in 17 Android APK
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/clear17-android/**', '.github/workflows/clear17-apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clear17-apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build
+        # The app loads the live site, so lesson and session changes ship without a new APK; this only runs when the wrapper changes.
+        working-directory: apps/clear17-android
+        run: gradle assembleRelease --no-daemon -PversionCode=${{ github.run_number }}
+
+      - name: Publish to the clear17-android release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp apps/clear17-android/app/build/outputs/apk/release/app-release.apk clear17.apk
+          gh release delete clear17-android --yes --cleanup-tag || true
+          gh release create clear17-android clear17.apk --target "${{ github.sha }}" \
+            --title "Clear in 17 for Android (build ${{ github.run_number }})" \
+            --notes "Sideload build, test-signed. Open on the phone, allow installing from this source, then launch Clear in 17. The app loads https://pallavsharmaofficial.github.io/clear17/ and needs internet on first launch."
