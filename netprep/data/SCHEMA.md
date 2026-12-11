@@ -7,7 +7,7 @@ Every file in `data/` is a plain script that adds to one global object. No build
 ```js
 window.NETDATA = window.NETDATA || { units: [], questions: [] };
 
-NETDATA.units.push({
+window.NETDATA.units.push({
   id: 'g1',                       // g1..g10 = Paper 2 Geography units, p1..p10 = Paper 1 units
   paper: 2,                       // 1 or 2
   code: 'Unit I',
@@ -35,7 +35,7 @@ NETDATA.units.push({
   ]
 });
 
-NETDATA.questions.push({
+window.NETDATA.questions.push({
   id: 'g1-q1', unit: 'g1', topic: 'g1-t1',
   kind: 'pyq',          // 'pyq' = written in the style/pattern NTA has used; 'practice' = concept check
   q: { en: '…', hi: '…' },                       // may use <br> for List-I/List-II or Assertion/Reason layouts
