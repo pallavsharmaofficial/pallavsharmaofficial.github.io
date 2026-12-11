@@ -11,6 +11,8 @@
   const U = {}, T = {}, QU = {}, QT = {}, QID = {};
   D.units.forEach(u => { U[u.id] = u; u.topics.forEach((t, i) => { T[t.id] = Object.assign(t, { unit: u.id, idx: i }); }); });
   D.questions.forEach(q => { QID[q.id] = q; (QU[q.unit] = QU[q.unit] || []).push(q); if (q.topic) (QT[q.topic] = QT[q.topic] || []).push(q); });
+  const X = D.extra || {}, QL = D.qlevel || {};
+  Object.keys(X).forEach(id => { if (T[id]) T[id].x = X[id]; });
   const GEO = D.units.filter(u => u.paper === 2).map(u => u.id);
   const GP1 = D.units.filter(u => u.paper === 1).map(u => u.id);
 
@@ -60,6 +62,7 @@
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
   const tierPill = u => `<span class="pill t${u.tier}">${u.tier === 1 ? 'Top priority' : u.tier === 2 ? 'High yield' : 'Fast scan'}</span>`;
+  const wt = w => !w ? '' : typeof w === 'string' ? w : (S.lang === 'hi' ? (w.hi || w.en) : w.en);
   const paperName = u => u.paper === 1 ? 'NET Paper 1' : 'Geography';
 
   // ---------- track helpers ----------
@@ -176,11 +179,12 @@
     sel.innerHTML = opts.map(([v, n]) => `<option value="${v}" ${v === S.track ? 'selected' : ''}>${esc(n)}</option>`).join('');
     sel.hidden = opts.length < 2;
     $('#langBtn').textContent = S.lang === 'en' ? 'English' : S.lang === 'hi' ? 'हिन्दी' : 'EN + हिं';
-    const map = { topic: 'learn', unit: 'learn', quiz: 'practice', write: 'practice', mock: 'practice', setup: 'more' };
+    const map = { topic: 'learn', unit: 'learn', quiz: 'practice', write: 'practice', mock: 'practice', setup: 'more', help: 'more' };
     const active = map[r] || r;
     $$('#dock a').forEach(a => { if (a.dataset.r === active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $$('[data-ui]').forEach(s => { s.textContent = ui(s.dataset.ui); });
     document.documentElement.dataset.theme = S.theme || '';
+    document.documentElement.dataset.size = S.size || 'm';
     document.documentElement.lang = S.lang === 'hi' ? 'hi' : 'en';
   }
   $('#trackSel').addEventListener('change', e => { S.track = e.target.value; save(); route(); toast('Showing: ' + e.target.selectedOptions[0].textContent); });
@@ -347,9 +351,10 @@
         <h1>${p.name ? 'Hi ' + esc(p.name.split(' ')[0]) + ' 👋' : 'Your day'}</h1>
       </div>
       <div class="row">${evs.length ? evs.map(e => { const n = P.diffDays(today, e.date); return `<div class="count ${e.track}"><span class="tiny muted">${esc(e.name)}</span><b>${n === 0 ? 'Today' : n + (n === 1 ? ' day' : ' days')}</b><span class="tiny muted">${fmtDate(e.date)}${e.time ? ' · ' + esc(e.time) : ''}</span></div>`; }).join('') : '<div class="banner">No upcoming exam dates in this plan. <a href="#/setup">Add dates</a>.</div>'}</div>
-      ${pl.notes.map(n => `<div class="banner small">${L(n)}</div>`).join('')}
       ${missed.length ? `<div class="banner row between"><span class="small"><b>${missed.length} task${missed.length > 1 ? 's' : ''}</b> from earlier days are not ticked. Rebuild the plan from today so nothing is lost?</span><button class="btn sm" id="replan">Replan</button></div>` : ''}
-      ${next ? `<a class="card row" href="#/topic/${next.id}" style="text-decoration:none;color:inherit;border-color:var(--brand)"><div class="grow"><div class="eyebrow">Continue studying</div><b>${L1(next.title)}</b><div class="small muted">${esc(U[next.unit].code)} · ${L1(U[next.unit].title)}</div></div><span class="btn sm">Start</span></a>` : ''}
+      ${next ? `<a class="card row" href="#/topic/${next.id}" style="text-decoration:none;color:inherit;border-color:var(--brand)"><div class="grow"><div class="eyebrow">▶ Continue studying</div><b>${L1(next.title)}</b><div class="small muted">${esc(U[next.unit].code)} · ${L1(U[next.unit].title)}</div></div><span class="btn sm">Start</span></a>` : ''}
+      ${pl.notes.map(n => `<details class="banner small"><summary style="cursor:pointer"><b>⚡ Short on time</b> — the plan focuses on high-priority units. <span class="linkish">Why?</span></summary><div style="margin-top:6px">${L(n)}</div></details>`).join('')}
+      ${!S.guideSeen ? `<section class="card stack" style="border-color:var(--brand)"><div class="row between"><h3>👋 New here? How Saathi works</h3><button class="linkish small" id="gclose">Got it ✕</button></div>${guideList()}</section>` : ''}
       <section class="card">
         <div class="row between"><h2>Today's plan</h2><span class="small muted">${nTasks ? doneCount + '/' + nTasks + ' done · ' + fmtMin(dayMin) : ''}</span></div>
         ${day && day.tasks.length ? `<div style="margin-top:6px">${day.tasks.map((t, i) => taskRow(t, slots[i])).join('')}</div>` : '<p class="empty">Nothing scheduled today. Use the time for revision or a practice set.</p>'}
@@ -370,6 +375,7 @@
   routes.today.after = () => {
     bindTicks(view);
     const r = $('#replan'); if (r) r.addEventListener('click', () => { buildPlan(S.track, true); toast('Plan rebuilt from today'); route(); });
+    const g = $('#gclose'); if (g) g.addEventListener('click', () => { S.guideSeen = 1; save(); rerender(); });
   };
   function examDayTips() {
     return `<div class="box asked small" style="margin-top:10px"><b>Exam day checklist</b><ul>
@@ -402,7 +408,7 @@
         <div class="bar-p"><i style="width:${pct(done, total.length)}%"></i></div>
         <div class="row"><button class="btn sm" id="replan">Replan from today</button><a class="btn sm ghost" href="#/setup">Change dates / hours</a><button class="btn sm ghost" onclick="print()">Print</button></div>
       </div>
-      ${pl.notes.map(n => `<div class="banner small">${L(n)}</div>`).join('')}
+      ${pl.notes.map(n => `<details class="banner small"><summary style="cursor:pointer"><b>⚡ Short on time</b> — tap to see how the plan handles it</summary><div style="margin-top:6px">${L(n)}</div></details>`).join('')}
       ${S.track === 'both' ? '<div class="banner info small">Combined plan: the exam that comes first gets the days before it. A topic learnt for one exam is not repeated for the other — it comes back in revision. Switch to one exam from the menu at the top.</div>' : ''}
       ${pl.days.map(d => {
         const isT = d.date === today, past = d.date < today;
@@ -436,7 +442,7 @@
       <div class="list">${list.map(id => {
         const u = U[id], n = u.topics.filter(t => S.done[t.id]).length;
         return `<a class="item ${n === u.topics.length ? 'done' : ''}" href="#/unit/${id}"><span class="n">${esc(u.code.replace('Unit ', ''))}</span>
-          <span class="grow"><b>${L1(u.title)}</b><span class="row small muted" style="margin-top:3px">${tierPill(u)} ${L1(u.weight)} · ${n}/${u.topics.length} topics</span>
+          <span class="grow"><b>${L1(u.title)}</b><span class="row small muted" style="margin-top:3px">${tierPill(u)} ${wt(u.weight)} · ${n}/${u.topics.length} topics</span>
           <span class="bar-p" style="margin-top:6px;display:block"><i style="width:${pct(n, u.topics.length)}%"></i></span></span></a>`;
       }).join('') || '<p class="empty">Content is loading or missing.</p>'}</div>
       <section class="card stack"><h3>Where to study from</h3>
@@ -463,18 +469,30 @@
     });
   };
 
+  // ---------- levels ----------
+  const LV = { 1: ['Basic', 'बुनियादी', 'lv1'], 2: ['Core', 'मुख्य', 'lv2'], 3: ['Advanced', 'उन्नत', 'lv3'] };
+  const lvName = n => LV[n] ? (S.lang === 'hi' ? LV[n][1] : LV[n][0]) : '';
+  const lvPill = n => LV[n] ? `<span class="pill ${LV[n][2]}">${'●'.repeat(n)}${'○'.repeat(3 - n)} ${lvName(n)}</span>` : '';
+  const topicLevel = t => (t.x && t.x.level) || 2;
+  const topicMin = t => (t.x && t.x.minutes) || Math.round((U[t.unit].hours || 3) * 60 / U[t.unit].topics.length);
+
   routes.unit = ([id]) => {
     const u = U[id]; if (!u) return '<p class="empty">Unit not found.</p>';
     const n = u.topics.filter(t => S.done[t.id]).length;
     const qn = (QU[id] || []).length;
+    const groups = [1, 2, 3].map(l => [l, u.topics.filter(t => topicLevel(t) === l)]).filter(g => g[1].length);
+    const hint = { 1: ['Start here — the foundation', 'यहाँ से शुरू करें — आधार'], 2: ['Core — most exam questions come from here', 'मुख्य — अधिकतर प्रश्न यहीं से'], 3: ['Advanced — depth and tricky points', 'उन्नत — गहराई और कठिन बिंदु'] };
     return `
       <div class="stack"><a href="#/learn?p=${u.paper}" class="small">← ${paperName(u)} units</a>
         <span class="eyebrow">${esc(u.code)} · ${paperName(u)}</span><h1>${L1(u.title)}</h1>
-        <div class="row small">${tierPill(u)} <span class="muted">${L1(u.weight)} · about ${u.hours} h · ${n}/${u.topics.length} done</span></div>
+        <div class="row small">${tierPill(u)} <span class="muted">${wt(u.weight)} · about ${u.hours} h · ${n}/${u.topics.length} done</span></div>
+        <div class="bar-p"><i style="width:${pct(n, u.topics.length)}%"></i></div>
       </div>
-      <section class="card stack"><div>${L(u.overview)}</div>
-        ${u.sources && u.sources.length ? `<div class="small muted"><b>Read more in:</b> ${u.sources.map(esc).join(' · ')}</div>` : ''}</section>
-      <div class="list">${u.topics.map((t, i) => `<a class="item ${S.done[t.id] ? 'done' : ''}" href="#/topic/${t.id}"><span class="n">${S.done[t.id] ? '✓' : i + 1}</span><span class="grow"><b>${L1(t.title)}</b></span>${S.bm[t.id] ? '<span style="color:#E3A008">★</span>' : ''}</a>`).join('')}</div>
+      <details class="card"><summary style="cursor:pointer"><b>ℹ️ About this unit & books</b></summary><div class="stack" style="margin-top:8px"><div>${L(u.overview)}</div>
+        ${u.sources && u.sources.length ? `<div class="small muted"><b>Read more in:</b> ${u.sources.map(esc).join(' · ')}</div>` : ''}</div></details>
+      <div class="banner info small">📘 Go level by level: finish <b>Basic</b> topics first, then <b>Core</b>, then <b>Advanced</b>. Each topic is a short lesson: Understand → Diagrams → Remember → Check.</div>
+      ${groups.map(([l, ts]) => `<section class="stack"><div class="row between"><h3>${lvPill(l)}</h3><span class="small muted">${S.lang === 'hi' ? hint[l][1] : hint[l][0]}</span></div>
+        <div class="list">${ts.map(t => `<a class="item ${S.done[t.id] ? 'done' : ''}" href="#/topic/${t.id}"><span class="n">${S.done[t.id] ? '✓' : t.idx + 1}</span><span class="grow"><b>${L1(t.title)}</b><span class="small muted" style="display:block;margin-top:2px">⏱ ${topicMin(t)} min${t.x && t.x.diagrams ? ' · 🖼 ' + t.x.diagrams.length + ' diagram' + (t.x.diagrams.length > 1 ? 's' : '') : ''}${(QT[t.id] || []).length ? ' · ✎ ' + QT[t.id].length + ' MCQs' : ''}</span></span>${S.bm[t.id] ? '<span style="color:#E3A008">★</span>' : ''}</a>`).join('')}</div></section>`).join('')}
       <div class="row">
         ${qn ? `<a class="btn" href="#/quiz?unit=${id}">Practice ${qn} MCQs</a>` : ''}
         ${u.descriptive && u.descriptive.length ? `<a class="btn ghost" href="#/write?unit=${id}">Long-answer questions</a>` : ''}
@@ -491,39 +509,80 @@
     if (!tb || !tb.rows) return '';
     return `${tb.title ? `<div class="small"><b>${esc(tb.title)}</b></div>` : ''}<div class="scrollx"><table>${tb.head ? '<thead><tr>' + tb.head.map(h => `<th>${esc(h)}</th>`).join('') + '</tr></thead>' : ''}<tbody>${tb.rows.map(r => '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('')}</tbody></table></div>`;
   }
-  routes.topic = ([id]) => {
+  function figure(d, n, tid) {
+    return `<figure class="fig card"><figcaption class="row between"><b>Diagram ${n}: ${L1(d.title)}</b><button class="chip" data-zoom="${tid}|${n - 1}" aria-label="Enlarge">⤢ Zoom</button></figcaption>
+      <div class="fig-svg" data-zoom="${tid}|${n - 1}">${d.svg}</div>
+      ${d.caption ? `<div class="small fig-cap">${L(d.caption)}</div>` : ''}</figure>`;
+  }
+  function openZoom(key) {
+    const [tid, k] = key.split('|'); const d = T[tid] && T[tid].x && T[tid].x.diagrams[Number(k)]; if (!d) return;
+    const o = document.createElement('div'); o.className = 'zoom'; o.innerHTML = `<div class="zoom-bar"><b class="grow">${L1(d.title)}</b><button class="chip" data-z="-">−</button><button class="chip" data-z="+">+</button><button class="chip" data-z="x">✕ Close</button></div><div class="zoom-body"><div class="zoom-in" style="width:100%">${d.svg}</div><div class="small fig-cap" style="padding:12px">${L(d.caption)}</div></div>`;
+    document.body.appendChild(o); document.body.style.overflow = 'hidden';
+    let w = 100; const inner = $('.zoom-in', o);
+    o.addEventListener('click', e => { const z = e.target.dataset && e.target.dataset.z; if (!z) return; if (z === 'x') { o.remove(); document.body.style.overflow = ''; return; } w = Math.max(100, Math.min(400, w + (z === '+' ? 50 : -50))); inner.style.width = w + '%'; });
+  }
+
+  const STEPS = [['learn', '📖', 'Understand', 'समझें'], ['see', '🖼', 'Diagrams', 'चित्र'], ['remember', '🧠', 'Remember', 'याद करें'], ['check', '✅', 'Check', 'जाँचें'], ['write', '✍️', 'Write', 'लिखें']];
+  routes.topic = ([id], q) => {
     const t = T[id]; if (!t) return '<p class="empty">Topic not found.</p>';
-    const u = U[t.unit];
+    const u = U[t.unit], x = t.x || {};
     const prev = u.topics[t.idx - 1], next = u.topics[t.idx + 1];
     const qn = (QT[id] || []).length;
+    const steps = STEPS.filter(([k]) => k !== 'see' || (x.diagrams && x.diagrams.length)).filter(([k]) => k !== 'write' || (t.answer && showMsc()));
+    const cur = steps.find(s => s[0] === q.s) ? q.s : 'learn';
+    const ci = steps.findIndex(s => s[0] === cur);
     S.last = id; save();
+    const go = k => `#/topic/${id}?s=${k}`;
+    let body = '';
+    if (cur === 'learn') {
+      body = `${x.before ? `<div class="box asked"><b>👋 ${S.lang === 'hi' ? 'शुरू करने से पहले' : 'Before you start'}</b><div>${L(x.before)}</div></div>` : ''}
+        ${x.goals && x.goals.length ? `<section class="card"><h3>🎯 ${S.lang === 'hi' ? 'इस पाठ के बाद आप…' : 'After this lesson you will be able to…'}</h3><ul class="kp">${x.goals.map(g => `<li>${L(g)}</li>`).join('')}</ul></section>` : ''}
+        ${x.steps && x.steps.length ? x.steps.map((s, i) => `<section class="card lstep"><div class="row" style="gap:10px;align-items:flex-start"><span class="stepno">${i + 1}</span><div class="grow"><h3>${L1(s.title)}</h3><div class="lbody">${L(s.body)}</div></div></div></section>`).join('')
+          : `<section class="card"><h3>📖 ${ui('concept')}</h3><div>${L(t.concept)}</div></section>`}
+        ${x.steps && x.steps.length ? `<details class="card"><summary style="cursor:pointer"><b>📄 Short notes (summary)</b></summary><div style="margin-top:8px">${L(t.concept)}</div></details>` : ''}
+        ${t.example ? `<section class="box ex"><h3>🌍 ${ui('example')}</h3><div>${L(t.example)}</div></section>` : ''}`;
+    }
+    if (cur === 'see') body = `<p class="small muted">Tap ⤢ Zoom to enlarge. Practise drawing each one in your notebook — diagrams fetch marks in descriptive answers.</p>` + x.diagrams.map((d, i) => figure(d, i + 1, id)).join('');
+    if (cur === 'remember') {
+      body = `${t.keyPoints && t.keyPoints.length ? `<section class="card"><h3>✅ ${ui('kp')}</h3><ul class="kp">${t.keyPoints.map(k => `<li>${L(k)}</li>`).join('')}</ul></section>` : ''}
+        ${t.table ? `<section class="card"><h3>📊 ${ui('table')}</h3>${table(t.table)}</section>` : ''}
+        ${t.trick ? `<section class="box trick"><h3>💡 ${ui('trick')}</h3><div>${L(t.trick)}</div></section>` : ''}
+        ${x.mistakes && x.mistakes.length ? `<section class="box bad-box"><h3>⚠️ ${S.lang === 'hi' ? 'आम गलतियाँ' : 'Common mistakes'}</h3><ul class="kp">${x.mistakes.map(m => `<li>${L(m)}</li>`).join('')}</ul></section>` : ''}
+        ${t.mindmap ? `<section class="card"><h3>🧠 ${ui('mind')}</h3>${mindmap(t.mindmap)}</section>` : ''}`;
+    }
+    if (cur === 'check') {
+      body = `${x.check && x.check.length ? `<section class="card stack"><h3>🃏 ${S.lang === 'hi' ? 'खुद को जाँचें' : 'Quick self-check'}</h3><p class="small muted">Answer in your head, then tap to see the answer.</p>
+          ${x.check.map((c, i) => `<details class="flash"><summary><b>Q${i + 1}.</b> ${L(c.q)}</summary><div class="flash-a">${L(c.a)}</div></details>`).join('')}</section>` : ''}
+        ${t.asked && showNet() ? `<section class="box asked"><h3>🎯 ${ui('asked')}</h3><div>${L(t.asked)}</div></section>` : ''}
+        ${qn ? `<a class="btn full" href="#/quiz?topic=${id}">✎ Practice ${qn} MCQs on this topic</a>` : ''}
+        <section class="card stack"><h3>📝 ${ui('notes')}</h3><textarea id="note" placeholder="Your own points, doubts, page numbers…">${esc(S.notes[id] || '')}</textarea></section>
+        <button class="btn full ${S.done[id] ? '' : 'ghost'}" id="doneBtn" style="${S.done[id] ? 'background:var(--ok);border-color:var(--ok)' : ''}">${S.done[id] ? '✓ Topic done — tap to undo' : 'I understood this — mark topic done'}</button>`;
+    }
+    if (cur === 'write') body = `<section class="box ans"><h3>✍️ ${ui('answer')}</h3><div>${L(t.answer)}</div></section>
+        ${x.diagrams && x.diagrams.length ? `<p class="small muted">Draw Diagram 1${x.diagrams.length > 1 ? ' or 2' : ''} from the Diagrams step in your answer.</p>` : ''}
+        <a class="btn ghost full" href="#/write?unit=${u.id}">More long-answer questions for this unit</a>`;
+    const nextStep = steps[ci + 1];
     return `<article class="stack-l lesson">
       <div class="stack"><a href="#/unit/${u.id}" class="small">← ${esc(u.code)} · ${L1(u.title)}</a>
         <div class="row between" style="align-items:flex-start"><h1 class="grow">${L1(t.title)}</h1><button class="bm" id="bm" aria-pressed="${!!S.bm[id]}" aria-label="Bookmark">${S.bm[id] ? '★' : '☆'}</button></div>
-        <div class="row small"><span class="muted">Topic ${t.idx + 1} of ${u.topics.length}</span>
-          <span class="seg" id="langSeg">${[['en', 'EN'], ['hi', 'हिं'], ['both', 'Both']].map(([v, n]) => `<button aria-pressed="${S.lang === v}" data-l="${v}">${n}</button>`).join('')}</span></div>
+        <div class="row small">${lvPill(topicLevel(t))}<span class="muted">⏱ ${topicMin(t)} min · Topic ${t.idx + 1} of ${u.topics.length}</span>${S.done[id] ? '<span class="pill ok">✓ Done</span>' : ''}
+          <span class="seg" id="langSeg" style="margin-left:auto">${[['en', 'EN'], ['hi', 'हिं'], ['both', 'Both']].map(([v, n]) => `<button aria-pressed="${S.lang === v}" data-l="${v}">${n}</button>`).join('')}</span></div>
       </div>
-      <section class="card"><h3>📖 ${ui('concept')}</h3><div>${L(t.concept)}</div></section>
-      ${t.example ? `<section class="box ex"><h3>🌍 ${ui('example')}</h3><div>${L(t.example)}</div></section>` : ''}
-      ${t.keyPoints && t.keyPoints.length ? `<section class="card"><h3>✅ ${ui('kp')}</h3><ul class="kp">${t.keyPoints.map(k => `<li>${L(k)}</li>`).join('')}</ul></section>` : ''}
-      ${t.table ? `<section class="card"><h3>📊 ${ui('table')}</h3>${table(t.table)}</section>` : ''}
-      ${t.trick ? `<section class="box trick"><h3>💡 ${ui('trick')}</h3><div>${L(t.trick)}</div></section>` : ''}
-      ${t.mindmap ? `<section class="card"><h3>🧠 ${ui('mind')}</h3>${mindmap(t.mindmap)}</section>` : ''}
-      ${t.asked && showNet() ? `<section class="box asked"><h3>🎯 ${ui('asked')}</h3><div>${L(t.asked)}</div></section>` : ''}
-      ${t.answer && showMsc() ? `<section class="box ans"><h3>✍️ ${ui('answer')}</h3><div>${L(t.answer)}</div></section>` : ''}
-      <section class="card stack"><h3>📝 ${ui('notes')}</h3><textarea id="note" placeholder="Your own points, doubts, page numbers…">${esc(S.notes[id] || '')}</textarea></section>
+      <nav class="steps" aria-label="Lesson steps">${steps.map(([k, ic, en, hi], i) => `<a href="${go(k)}" class="${k === cur ? 'on' : ''} ${i < ci ? 'past' : ''}" ${k === cur ? 'aria-current="step"' : ''}><b>${ic}</b><span>${S.lang === 'hi' ? hi : en}</span></a>`).join('')}</nav>
+      ${body}
       <div class="stack">
-        <button class="btn full" id="doneBtn" style="${S.done[id] ? 'background:var(--ok);border-color:var(--ok)' : ''}">${S.done[id] ? '✓ Done — tap to undo' : 'Mark this topic done'}</button>
-        ${qn ? `<a class="btn ghost full" href="#/quiz?topic=${id}">Practice ${qn} MCQs on this topic</a>` : ''}
-        <div class="row between">${prev ? `<a class="btn sm ghost" href="#/topic/${prev.id}">← Previous</a>` : '<span></span>'}${next ? `<a class="btn sm ghost" href="#/topic/${next.id}">Next →</a>` : `<a class="btn sm ghost" href="#/quiz?unit=${u.id}">Unit MCQs →</a>`}</div>
+        ${nextStep ? `<a class="btn full" href="${go(nextStep[0])}">Next: ${nextStep[1]} ${S.lang === 'hi' ? nextStep[3] : nextStep[2]} →</a>` : (next ? `<a class="btn full" href="#/topic/${next.id}">Next topic: ${L1(next.title).replace(/<span[^>]*>.*<\/span>/, '')} →</a>` : `<a class="btn full" href="#/quiz?unit=${u.id}">Unit MCQs →</a>`)}
+        <div class="row between">${prev ? `<a class="btn sm ghost" href="#/topic/${prev.id}">← Previous topic</a>` : '<span></span>'}${next && nextStep ? `<a class="btn sm ghost" href="#/topic/${next.id}">Skip to next topic →</a>` : ''}</div>
       </div></article>`;
   };
   routes.topic.after = ([id]) => {
     $('#bm').addEventListener('click', e => { if (S.bm[id]) delete S.bm[id]; else S.bm[id] = 1; save(); e.currentTarget.setAttribute('aria-pressed', !!S.bm[id]); e.currentTarget.textContent = S.bm[id] ? '★' : '☆'; toast(S.bm[id] ? 'Bookmarked' : 'Bookmark removed'); });
-    $('#doneBtn').addEventListener('click', () => { if (S.done[id]) delete S.done[id]; else { S.done[id] = 1; markActive(); } save(); toast(S.done[id] ? 'Topic done ✓' : 'Marked not done'); rerender(); });
-    let h; $('#note').addEventListener('input', e => { clearTimeout(h); h = setTimeout(() => { if (e.target.value.trim()) S.notes[id] = e.target.value; else delete S.notes[id]; save(); }, 400); });
+    const db = $('#doneBtn'); if (db) db.addEventListener('click', () => { if (S.done[id]) delete S.done[id]; else { S.done[id] = 1; markActive(); } save(); toast(S.done[id] ? 'Topic done ✓' : 'Marked not done'); rerender(); });
+    const nt = $('#note'); if (nt) { let h; nt.addEventListener('input', e => { clearTimeout(h); h = setTimeout(() => { if (e.target.value.trim()) S.notes[id] = e.target.value; else delete S.notes[id]; save(); }, 400); }); }
     $$('#langSeg button').forEach(b => b.addEventListener('click', () => { S.lang = b.dataset.l; save(); rerender(); }));
+    bindZoom(view);
   };
+  function bindZoom(root) { $$('[data-zoom]', root).forEach(el => el.addEventListener('click', () => openZoom(el.dataset.zoom))); }
 
   // ---------- PRACTICE ----------
   routes.practice = () => {
@@ -537,6 +596,7 @@
       ${showNet() ? `<a class="card row" href="#/mock" style="text-decoration:none;color:inherit;border-color:var(--bad)"><div class="grow"><b>📝 Mock test</b><div class="small muted">Full exam simulation with timer, question palette and result by unit</div></div><span class="btn sm">Open</span></a>` : ''}
       <section class="card stack"><h3>Quick sets</h3>
         <div class="list">
+          <div class="row" style="gap:6px">${[[1, 'Easy', 'start here'], [2, 'Medium', 'exam level'], [3, 'Hard', 'tricky ones']].map(([l, n, d]) => `<a class="item" style="flex:1;min-width:90px;padding:10px" href="#/quiz?lvl=${l}&n=20"><span class="grow small"><span class="pill lv${l}">${'●'.repeat(l)}${'○'.repeat(3 - l)}</span><br><b>${n}</b><br><span class="muted">${pool.filter(x => (QL[x.id] || 2) === l).length} · ${d}</span></span></a>`).join('')}</div>
           <a class="item" href="#/quiz?mode=fresh&n=20"><span class="n">20</span><span class="grow small"><b>New questions</b><br><span class="muted">${fresh} not tried yet</span></span></a>
           <a class="item" href="#/quiz?mode=pyq&n=20"><span class="n">PYQ</span><span class="grow small"><b>Exam-pattern questions</b><br><span class="muted">match the list, assertion–reason, sequence</span></span></a>
           <a class="item" href="#/quiz?mode=wrong"><span class="n" style="background:var(--bad-soft);color:var(--bad)">✗</span><span class="grow small"><b>Redo my wrong answers</b><br><span class="muted">${wrong} waiting</span></span></a>
@@ -561,6 +621,7 @@
       if (q.mode === 'fresh') { pool = pool.filter(x => !S.att[x.id]); title = 'New questions'; }
       if (q.mode === 'pyq') { pool = pool.filter(x => x.kind === 'pyq'); title = 'Exam-pattern questions'; }
       if (q.mode === 'bm') { pool = pool.filter(x => S.bm[x.id]); title = 'Bookmarked questions'; }
+      if (q.lvl) { pool = pool.filter(x => (QL[x.id] || 2) === Number(q.lvl)); title = (q.lvl === '1' ? 'Easy' : q.lvl === '2' ? 'Medium' : 'Hard') + ' questions'; }
       if (q.ids) { pool = q.ids.split(',').map(id => QID[id]).filter(Boolean); title = 'Retry'; }
       const list = (q.unit || q.topic) && !q.mode ? pool : shuffle(pool);
       QZ = { sig, title, list: list.slice(0, Number(q.n) || 200), i: 0, picked: {} };
@@ -571,7 +632,7 @@
     const shown = chosen !== undefined;
     return `<div class="stack"><div class="row between"><a href="#/practice" class="small">← Practice</a><span class="small muted">${QZ.i + 1} / ${QZ.list.length}</span></div>
         <div class="bar-p"><i style="width:${pct(QZ.i, QZ.list.length)}%"></i></div>
-        <div class="row between"><span class="eyebrow">${QZ.title}</span>${x.kind === 'pyq' ? '<span class="pill">Exam pattern</span>' : '<span class="pill ok">Concept check</span>'}</div></div>
+        <div class="row between"><span class="eyebrow">${QZ.title}</span><span class="row" style="gap:4px">${QL[x.id] ? `<span class="pill lv${QL[x.id]}">${['', 'Easy', 'Medium', 'Hard'][QL[x.id]]}</span>` : ''}${x.kind === 'pyq' ? '<span class="pill">Exam pattern</span>' : '<span class="pill ok">Concept check</span>'}</span></div></div>
       <section class="card stack">
         <div class="row between" style="align-items:flex-start"><div class="qtext grow"><b>Q${QZ.i + 1}.</b> ${L(x.q)}</div><button class="bm" id="qbm" aria-pressed="${!!S.bm[x.id]}">${S.bm[x.id] ? '★' : '☆'}</button></div>
         <div class="stack">${x.options.map((o, k) => `<button class="opt ${shown ? (k === x.answer ? 'right' : k === chosen ? 'wrong' : '') : ''}" data-o="${k}" ${shown ? 'disabled' : ''}><b>${'ABCD'[k]}</b><span>${L(o)}</span></button>`).join('')}</div>
@@ -721,7 +782,7 @@
     const all = trackUnits();
     const chosen = q.units ? q.units.split(',').filter(id => U[id]) : all;
     const tab = q.tab || 'tricks';
-    const tabs = [['tricks', 'Tricks'], ['kp', 'Key points'], ['tables', 'Tables'], ['maps', 'Mind maps'], ['bm', 'Bookmarks'], ['notes', 'My notes'], ['weak', 'Weak areas']];
+    const tabs = [['tricks', 'Tricks'], ['kp', 'Key points'], ['dg', 'Diagrams'], ['flash', 'Flashcards'], ['mist', 'Mistakes'], ['tables', 'Tables'], ['maps', 'Mind maps'], ['bm', 'Bookmarks'], ['notes', 'My notes'], ['weak', 'Weak areas']];
     const link = t => '#/revise?tab=' + t + (q.units ? '&units=' + q.units : '');
     let body = '';
     const topicsOf = ids => ids.flatMap(id => U[id].topics);
@@ -736,6 +797,9 @@
         (qs.length ? `<a class="btn" href="#/quiz?mode=bm">Practice ${qs.length} bookmarked questions</a>` : '') || '<p class="empty">Tap ☆ on any topic or question to save it here.</p>';
     }
     if (tab === 'notes') { const ns = Object.entries(S.notes).filter(([id]) => T[id]); body = ns.map(([id, n]) => `<a class="card" href="#/topic/${id}" style="display:block;text-decoration:none;color:inherit"><div class="eyebrow">${L1(T[id].title)}</div><div class="small" style="white-space:pre-wrap">${esc(n)}</div></a>`).join('') || '<p class="empty">Notes you write under a topic appear here.</p>'; }
+    if (tab === 'dg') body = topicsOf(chosen).filter(t => t.x && t.x.diagrams).flatMap(t => t.x.diagrams.map((d, i) => `<div class="eyebrow">${esc(U[t.unit].code)} · ${L1(t.title)}</div>${figure(d, i + 1, t.id)}`)).join('');
+    if (tab === 'flash') body = chosen.map(id => { const cs = U[id].topics.filter(t => t.x && t.x.check); return cs.length ? `<section class="card stack"><h3>${esc(U[id].code)} · ${L1(U[id].title)}</h3>${cs.flatMap(t => t.x.check.map(c => `<details class="flash"><summary>${L(c.q)}</summary><div class="flash-a">${L(c.a)}</div></details>`)).join('')}</section>` : ''; }).join('');
+    if (tab === 'mist') body = chosen.map(id => { const ms = U[id].topics.filter(t => t.x && t.x.mistakes); return ms.length ? `<section class="card stack"><h3>${esc(U[id].code)} · ${L1(U[id].title)}</h3>${ms.map(t => `<div class="box bad-box small"><b>${L1(t.title)}</b><ul>${t.x.mistakes.map(m => `<li>${L(m)}</li>`).join('')}</ul></div>`).join('')}</section>` : ''; }).join('');
     if (tab === 'weak') {
       const w = weakUnits();
       const wrongQs = Object.entries(S.att).filter(([id, x]) => !x.ok && QID[id] && all.includes(QID[id].unit));
@@ -748,14 +812,42 @@
       </div>${body || '<p class="empty">Nothing here yet.</p>'}`;
   };
   routes.revise.after = (a, q) => {
+    bindZoom(view);
     $$('[data-href]').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.href; }));
     const r = $('#runit'); if (r) r.addEventListener('change', () => { location.hash = '#/revise?tab=' + (q.tab || 'tricks') + (r.value ? '&units=' + r.value : ''); });
   };
+
+
+  // ---------- HELP ----------
+  const GUIDE = [
+    ['🗓', 'Today', 'आज', 'Your tasks for today with suggested times. Tap Open to start, tick the box when done. Missed something? Tap Replan.', 'आज के काम, समय के साथ। Open दबाकर शुरू करें, पूरा होने पर टिक करें। कुछ छूट गया? Replan दबाएँ।'],
+    ['📘', 'Learn', 'पढ़ें', 'Units → topics, sorted Basic → Core → Advanced. Every topic is a short lesson in steps: Understand → Diagrams → Remember → Check (→ Write for MSc).', 'इकाई → टॉपिक, बुनियादी → मुख्य → उन्नत क्रम में। हर टॉपिक एक छोटा पाठ है: समझें → चित्र → याद करें → जाँचें (MSc के लिए → लिखें)।'],
+    ['✎', 'Practice', 'अभ्यास', 'MCQs by unit or by difficulty (Easy, Medium, Hard). Every answer has an explanation; wrong ones come back in "Redo my wrong answers". Mock tests copy the real exam.', 'इकाई या कठिनाई (आसान, मध्यम, कठिन) के अनुसार MCQ। हर उत्तर की व्याख्या; गलत प्रश्न "Redo" में दोबारा आते हैं। मॉक टेस्ट असली परीक्षा जैसे।'],
+    ['★', 'Revise', 'रिवीज़न', 'The night before: tricks, diagrams, flashcards, common mistakes, tables and mind maps of every unit in one place.', 'परीक्षा से पहले की रात: सभी इकाइयों की ट्रिक्स, चित्र, फ़्लैशकार्ड, आम गलतियाँ, तालिकाएँ और माइंड मैप एक जगह।'],
+    ['⇅', 'Top bar', 'ऊपर की पट्टी', 'Switch between NET, MSc or both, and between English, Hindi or both languages.', 'NET, MSc या दोनों के बीच बदलें, और अंग्रेज़ी, हिंदी या दोनों भाषाओं के बीच।']
+  ];
+  function guideList() {
+    return `<ul class="guide">${GUIDE.map(g => `<li><b class="gi">${g[0]}</b><div><b>${S.lang === 'hi' ? g[2] : g[1]}</b><div class="small">${S.lang === 'hi' ? g[4] : g[3]}${S.lang === 'both' ? '<div class="hi">' + g[4] + '</div>' : ''}</div></div></li>`).join('')}</ul>`;
+  }
+  routes.help = () => `<div class="stack"><a href="#/more" class="small">← More</a><span class="eyebrow">Guide</span><h1>How to use Saathi</h1></div>
+    <section class="card">${guideList()}</section>
+    <section class="card stack"><h3>A good study day</h3><ol class="small">
+      <li>Open <b>Today</b> and start the first task.</li>
+      <li>For each topic: read the lesson steps, look at the diagrams and draw one in your notebook, read the trick, then answer the self-check cards.</li>
+      <li>Do the topic's MCQs. Read the explanation even when you are right.</li>
+      <li>Tick the task. Before sleeping, spend 15 minutes in <b>Revise → Flashcards</b> and <b>Redo my wrong answers</b>.</li></ol></section>
+    <section class="card stack"><h3>What the labels mean</h3>
+      <div class="row small">${lvPill(1)} <span>Foundation — read first</span></div>
+      <div class="row small">${lvPill(2)} <span>Core — most exam questions</span></div>
+      <div class="row small">${lvPill(3)} <span>Advanced — depth and traps</span></div>
+      <div class="row small"><span class="pill t1">Top priority</span><span class="pill t2">High yield</span><span class="pill t3">Fast scan</span> <span>How many marks a unit usually carries</span></div>
+      <div class="row small"><span class="pill">Exam pattern</span> <span>Question written in the style the exam uses</span></div></section>`;
 
   // ---------- MORE ----------
   routes.more = () => {
     const p = S.profile;
     return `<div class="stack"><span class="eyebrow">Settings</span><h1>More</h1></div>
+      <a class="card row" href="#/help" style="text-decoration:none;color:inherit"><span class="grow"><b>❓ How to use Saathi</b><div class="small muted">A 1-minute guide to every screen</div></span><span class="btn sm ghost">Open</span></a>
       ${p ? `<section class="card stack"><h3>${esc(p.name || 'Your profile')}</h3><div class="small muted">${esc(p.background || '')}</div>
         <ul class="small">${hasNet() ? `<li><b>${esc(p.net.name)}</b> — ${fmtDate(p.net.date, { day: 'numeric', month: 'long', year: 'numeric' })}${p.net.shift ? ', ' + P.SHIFTS[p.net.shift].label : ''}${p.net.paper1 ? ' · Paper 1 + 2' : ' · Paper 2'}</li>` : ''}
         ${hasMsc() ? `<li><b>${esc(p.msc.course)}</b>${p.msc.university ? ' (' + esc(p.msc.university) + ')' : ''}: ${p.msc.papers.map(x => esc(x.name) + ' — ' + (x.date ? fmtDate(x.date) : 'no date')).join('; ') || 'no papers added'}</li>` : ''}
@@ -763,6 +855,7 @@
         <a class="btn sm" href="#/setup">Edit setup</a></section>` : '<a class="btn" href="#/setup">Set up your plan</a>'}
       <section class="card stack"><h3>Display</h3>
         <div class="row between"><span class="small">Language</span><span class="seg" id="lseg">${[['en', 'English'], ['hi', 'हिन्दी'], ['both', 'Both']].map(([v, n]) => `<button aria-pressed="${S.lang === v}" data-l="${v}">${n}</button>`).join('')}</span></div>
+        <div class="row between"><span class="small">Text size</span><span class="seg" id="zseg">${[['s', 'A−'], ['m', 'A'], ['l', 'A+']].map(([v, n]) => `<button aria-pressed="${(S.size || 'm') === v}" data-z="${v}">${n}</button>`).join('')}</span></div>
         <div class="row between"><span class="small">Theme</span><span class="seg" id="tseg">${[['', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([v, n]) => `<button aria-pressed="${S.theme === v}" data-t="${v}">${n}</button>`).join('')}</span></div>
       </section>
       <section class="card stack"><h3>Exam patterns</h3>
@@ -776,6 +869,7 @@
   };
   routes.more.after = () => {
     $$('#lseg button').forEach(b => b.addEventListener('click', () => { S.lang = b.dataset.l; save(); rerender(); }));
+    $$('#zseg button').forEach(b => b.addEventListener('click', () => { S.size = b.dataset.z; save(); rerender(); }));
     $$('#tseg button').forEach(b => b.addEventListener('click', () => { S.theme = b.dataset.t; save(); rerender(); }));
     $('#exp').addEventListener('click', () => { const blob = new Blob([JSON.stringify(S)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'saathi-backup-' + todayISO() + '.json'; a.click(); });
     $('#imp').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const o = JSON.parse(t); if (!o || typeof o !== 'object' || !('done' in o)) throw 0; localStorage.setItem(KEY, JSON.stringify(o)); location.reload(); } catch (err) { toast('Not a Saathi backup file'); } }); });

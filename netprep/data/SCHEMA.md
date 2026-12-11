@@ -49,3 +49,52 @@ Rules
 - Hindi is real, simple Devanagari Hindi (not Hinglish), keeping standard technical terms in English in brackets the first time, e.g. “समस्थिति (Isostasy)”.
 - Facts must be ones you are sure of. Never attach an exam year to a question unless certain; `kind: 'pyq'` only means the pattern.
 - Spread correct answers across 0–3. Include NTA formats: direct, match List-I/List-II, Assertion–Reason, chronology, “which is NOT”.
+
+---
+
+# Teacher layer: `data/x/<unit>.js`
+
+A second file per unit adds a teacher-style lesson, labelled diagrams and difficulty levels to the topics above.
+It does not repeat or change `data/<unit>.js`; it is keyed by the same topic and question ids.
+
+```js
+window.NETDATA = window.NETDATA || { units: [], questions: [] };
+window.NETDATA.extra = window.NETDATA.extra || {};
+window.NETDATA.qlevel = window.NETDATA.qlevel || {};
+
+Object.assign(window.NETDATA.extra, {
+  'g1-t1': {
+    level: 1,                 // 1 = Basic (foundation, read first), 2 = Core (where most exam questions come from), 3 = Advanced (depth, traps, toppers' points)
+    minutes: 25,              // honest reading + understanding time
+    before: { en: '…', hi: '…' },          // "Before you start": 1–2 lines on what to recall first (or link to a simpler idea)
+    goals: [ { en: '…', hi: '…' } ],       // 3–4 "After this lesson you will be able to…"
+    steps: [                               // THE LESSON — 5 to 8 small steps, like a good teacher in class
+      { title: { en: 'Start with a question', hi: '…' }, body: { en: '<p>…</p>', hi: '<p>…</p>' } }
+    ],
+    diagrams: [                            // labelled diagrams (see SVG rules below)
+      { title: { en: '…', hi: '…' }, svg: '<svg class="dg" viewBox="0 0 400 260">…</svg>', caption: { en: '…', hi: '…' } }
+    ],
+    mistakes: [ { en: '…', hi: '…' } ],    // 2–4 common confusions / exam traps, each with the correct idea
+    check: [ { q: { en: '…', hi: '…' }, a: { en: '…', hi: '…' } } ]   // 3–5 quick self-check questions with short answers (flashcards)
+  }
+});
+
+Object.assign(window.NETDATA.qlevel, { 'g1-q1': 1, 'g1-q2': 3 /* … every question of the unit: 1 easy, 2 medium, 3 hard */ });
+```
+
+## How to write the lesson (`steps`)
+- Teach, don't list. Each step is 60–150 words: one idea, explained the way a patient teacher talks in class.
+- Typical flow: hook question or everyday situation → the basic idea with an analogy → the details step by step → a worked example (Indian where possible) → how it connects to other topics → "remember this in the exam" summary.
+- Use <b> for the 2–3 words per step that matter; use <ul> only for genuine lists. Refer to the diagrams ("look at Diagram 1: …").
+- Hindi is a real teaching translation in simple Devanagari Hindi, technical terms in English in brackets once.
+
+## SVG diagram rules (they are inlined into the page, so follow exactly)
+- Root: `<svg class="dg" viewBox="0 0 400 H" xmlns="http://www.w3.org/2000/svg">` with H between 200 and 440. No width/height attributes, no <style>, no scripts, no external images or fonts, no ids except on markers you never need (use the page's shared markers below).
+- Colours only through these classes (they switch for dark mode):
+  - fills: `f1` sky/blue, `f2` green, `f3` sand/yellow, `f4` orange/red, `f5` purple, `f6` grey, `f7` water, `f8` earth/brown; stronger versions `F1` `F2` `F3` `F4` for emphasis
+  - lines: `ln` (main outline, 1.6), `ln2` (thin muted), `dash` (dashed guide line), `hot` (red emphasis line), `cool` (blue emphasis line)
+  - text: `t` (normal, 12), `tb` (bold, 12), `ts` (small muted, 10.5), `tt` (title, 14 bold), `tw` (white text on strong fills)
+  - arrows: add `marker-end="url(#arr)"` to a line/path (shared arrowhead defined by the page); `marker-start="url(#arrs)"` for a start arrow
+- Text: minimum class `ts`; at most ~28 characters per label line (use two <text> lines if needed); use `text-anchor="middle"` where centred. Keep 8 units of margin from the edges. Labels in English (standard terms); the Hindi `caption` explains what each label means.
+- Draw clean schematic diagrams a student would copy into an exam answer: cross-sections, layered circles, flow charts, graphs with labelled axes, zones/rings, hexagon nets, cycles with arrows, comparison side-by-side. Accuracy of labels matters more than art.
+- Check every diagram visually: render it (see the agent instructions) and fix overlaps or text running off the canvas.
