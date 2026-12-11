@@ -221,3 +221,24 @@ legend{font-weight:700;padding:0 6px}
 .guide li{list-style:none;display:flex;gap:10px;align-items:flex-start}
 .guide li b.gi{flex:none;width:34px;height:34px;border-radius:10px;background:var(--brand-soft);display:grid;place-items:center;font-size:1.1rem;font-weight:400}
 html[data-size="l"] body{font-size:17.5px} html[data-size="s"] body{font-size:14.5px}
+
+/* ---------- focus mode ---------- */
+#focusBar{position:sticky;top:calc(48px + env(safe-area-inset-top));z-index:19;background:var(--ink);color:var(--bg);padding:7px 0}
+#focusBar a{color:inherit;text-decoration:none}
+#focusBar .chip{background:transparent;border-color:color-mix(in srgb,var(--bg) 40%,transparent);color:inherit}
+.fb-main{display:flex;gap:8px;align-items:baseline;min-width:0;flex:1;overflow:hidden;white-space:nowrap}
+.fb-task{opacity:.75;overflow:hidden;text-overflow:ellipsis;font-size:.85rem}
+body.focusing .dock,body.focusing #trackSel,body.focusing #langBtn{display:none!important}
+body.focusing main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+body.focusing .brand{pointer-events:none}
+body.focusing .steps{top:calc(88px + env(safe-area-inset-top))}
+.focus-screen{padding-top:6px}
+.fring{--p:0;width:min(270px,74vw);aspect-ratio:1;border-radius:50%;margin:6px auto;display:grid;place-items:center;background:conic-gradient(var(--fc,var(--bad)) calc(var(--p)*1%),var(--line) 0);transition:background .5s}
+.fring>div{width:86%;aspect-ratio:1;border-radius:50%;background:var(--bg);display:grid;place-content:center;text-align:center;gap:4px}
+.fs-break .fring{--fc:var(--ok)}
+.fbig{font-size:clamp(2.6rem,13vw,3.6rem);font-weight:700;letter-spacing:.02em}
+.wkbars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:110px;align-items:end}
+.wkbars div{display:grid;grid-template-rows:1fr auto auto;height:100%;text-align:center;font-size:.7rem;color:var(--muted)}
+.wkbars i{align-self:end;background:var(--bad);border-radius:6px 6px 2px 2px;min-height:3px;display:block}
+.wkbars b{color:var(--ink);font-size:.72rem}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

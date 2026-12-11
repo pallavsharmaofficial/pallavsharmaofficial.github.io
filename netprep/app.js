@@ -14,13 +14,13 @@
   const QL = D.qlevel || {};
   // teacher layer (lessons, diagrams) is loaded per unit, on first open
   const XL = {}, XP = {};
-  const attachX = () => { const X = D.extra || {}; Object.keys(X).forEach(id => { if (T[id]) T[id].x = X[id]; }); };
+  const attachX = () => {
+    const X = D.extra || {}, M = D.dmore || {};
+    Object.values(T).forEach(t => { if (X[t.id]) t.x = X[t.id]; t.dg = ((X[t.id] && X[t.id].diagrams) || []).concat(M[t.id] || []); });
+  };
   function loadX(uids) {
-    return Promise.all(uids.filter(u => U[u]).map(u => XP[u] = XP[u] || new Promise(res => {
-      const sc = document.createElement('script'); sc.src = 'data/x/' + u + '.js';
-      sc.onload = sc.onerror = () => { XL[u] = 'done'; attachX(); res(); };
-      document.head.appendChild(sc);
-    })));
+    const one = src => new Promise(res => { const sc = document.createElement('script'); sc.src = src; sc.onload = sc.onerror = () => res(); document.head.appendChild(sc); });
+    return Promise.all(uids.filter(u => U[u]).map(u => XP[u] = XP[u] || Promise.all([one('data/x/' + u + '.js'), one('data/d/' + u + '.js')]).then(() => { XL[u] = 'done'; attachX(); })));
   }
   const GEO = D.units.filter(u => u.paper === 2).map(u => u.id);
   const GP1 = D.units.filter(u => u.paper === 1).map(u => u.id);
@@ -41,7 +41,7 @@
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const view = $('#view');
-  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2200); }
+  function toast(msg, force) { if (S.focus && S.focus.on && !force) return; const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2200); }
   function L(o) { // content in the chosen language; trusted HTML from data files
     if (o == null) return '';
     if (typeof o === 'string') return o;
@@ -133,7 +133,7 @@
     const link = taskLink(t);
     return `<div class="task ${d ? 'done' : ''}">
       ${t.kind === 'exam' ? '<span style="width:22px;text-align:center">🎯</span>' : `<input type="checkbox" data-tick="${esc(t.key)}" ${d ? 'checked' : ''} aria-label="Mark done">`}
-      <div class="grow"><div class="row between"><span class="t-kind k-${t.kind}">${KIND[t.kind]}${t.min ? ' · ' + fmtMin(t.min) : ''}</span>${timeLabel ? `<span class="t-time">${timeLabel}</span>` : ''}</div>
+      <div class="grow"><div class="row between"><span class="t-kind k-${t.kind}">${KIND[t.kind]}${t.min ? ' · ' + fmtMin(t.min) + (t.min >= 20 ? ' · 🍅×' + Math.max(1, Math.round(t.min / 30)) : '') : ''}</span>${timeLabel ? `<span class="t-time">${timeLabel}</span>` : ''}</div>
       <div class="t-title">${taskTitle(t)}</div></div>
       ${link ? `<a class="btn sm ghost" href="${link}">Open</a>` : ''}
     </div>`;
@@ -182,6 +182,7 @@
     if (parts[0] !== 'mock') stopTimer();
     view.innerHTML = fn(parts.slice(1), q) || '';
     if (fn.after) fn.after(parts.slice(1), q);
+    applyFocusShell();
     if (!routes._keepScroll) window.scrollTo(0, 0);
     routes._keepScroll = false;
   }
@@ -194,7 +195,7 @@
     sel.innerHTML = opts.map(([v, n]) => `<option value="${v}" ${v === S.track ? 'selected' : ''}>${esc(n)}</option>`).join('');
     sel.hidden = opts.length < 2;
     $('#langBtn').textContent = S.lang === 'en' ? 'English' : S.lang === 'hi' ? 'हिन्दी' : 'EN + हिं';
-    const map = { topic: 'learn', unit: 'learn', quiz: 'practice', write: 'practice', mock: 'practice', setup: 'more', help: 'more' };
+    const map = { topic: 'learn', unit: 'learn', quiz: 'practice', write: 'practice', mock: 'practice', setup: 'more', help: 'more', focus: 'today' };
     const active = map[r] || r;
     $$('#dock a').forEach(a => { if (a.dataset.r === active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $$('[data-ui]').forEach(s => { s.textContent = ui(s.dataset.ui); });
@@ -370,6 +371,8 @@
       ${next ? `<a class="card row" href="#/topic/${next.id}" style="text-decoration:none;color:inherit;border-color:var(--brand)"><div class="grow"><div class="eyebrow">▶ Continue studying</div><b>${L1(next.title)}</b><div class="small muted">${esc(U[next.unit].code)} · ${L1(U[next.unit].title)}</div></div><span class="btn sm">Start</span></a>` : ''}
       ${pl.notes.map(n => `<details class="banner small"><summary style="cursor:pointer"><b>⚡ Short on time</b> — the plan focuses on high-priority units. <span class="linkish">Why?</span></summary><div style="margin-top:6px">${L(n)}</div></details>`).join('')}
       ${!S.guideSeen ? `<section class="card stack" style="border-color:var(--brand)"><div class="row between"><h3>👋 New here? How Saathi works</h3><button class="linkish small" id="gclose">Got it ✕</button></div>${guideList()}</section>` : ''}
+      ${(() => { const d = S.pomo[todayISO()] || { n: 0, min: 0 }; return focusing() ? `<a class="card row" href="#/focus" style="text-decoration:none;color:inherit;border-color:var(--bad)"><span style="font-size:1.6rem">🍅</span><div class="grow"><b>Focus session running</b><div class="small muted">${d.n} pomodoro${d.n === 1 ? '' : 's'} today · tap for the timer</div></div></a>`
+        : `<section class="card row"><span style="font-size:1.6rem">🍅</span><div class="grow"><b>Focus mode</b><div class="small muted">${d.n ? `${d.n} pomodoro${d.n === 1 ? '' : 's'} · ${fmtMin(d.min)} focused today` : 'Silence the phone, start a 25-minute timer, study one thing.'}</div></div><a class="btn sm" href="#/focus">Start</a></section>`; })()}
       <section class="card">
         <div class="row between"><h2>Today's plan</h2><span class="small muted">${nTasks ? doneCount + '/' + nTasks + ' done · ' + fmtMin(dayMin) : ''}</span></div>
         ${day && day.tasks.length ? `<div style="margin-top:6px">${day.tasks.map((t, i) => taskRow(t, slots[i])).join('')}</div>` : '<p class="empty">Nothing scheduled today. Use the time for revision or a practice set.</p>'}
@@ -507,7 +510,7 @@
         ${u.sources && u.sources.length ? `<div class="small muted"><b>Read more in:</b> ${u.sources.map(esc).join(' · ')}</div>` : ''}</div></details>
       <div class="banner info small">📘 Go level by level: finish <b>Basic</b> topics first, then <b>Core</b>, then <b>Advanced</b>. Each topic is a short lesson: Understand → Diagrams → Remember → Check.</div>
       ${groups.map(([l, ts]) => `<section class="stack"><div class="row between"><h3>${lvPill(l)}</h3><span class="small muted">${S.lang === 'hi' ? hint[l][1] : hint[l][0]}</span></div>
-        <div class="list">${ts.map(t => `<a class="item ${S.done[t.id] ? 'done' : ''}" href="#/topic/${t.id}"><span class="n">${S.done[t.id] ? '✓' : t.idx + 1}</span><span class="grow"><b>${L1(t.title)}</b><span class="small muted" style="display:block;margin-top:2px">⏱ ${topicMin(t)} min${t.x && t.x.diagrams ? ' · 🖼 ' + t.x.diagrams.length + ' diagram' + (t.x.diagrams.length > 1 ? 's' : '') : ''}${(QT[t.id] || []).length ? ' · ✎ ' + QT[t.id].length + ' MCQs' : ''}</span></span>${S.bm[t.id] ? '<span style="color:#E3A008">★</span>' : ''}</a>`).join('')}</div></section>`).join('')}
+        <div class="list">${ts.map(t => `<a class="item ${S.done[t.id] ? 'done' : ''}" href="#/topic/${t.id}"><span class="n">${S.done[t.id] ? '✓' : t.idx + 1}</span><span class="grow"><b>${L1(t.title)}</b><span class="small muted" style="display:block;margin-top:2px">⏱ ${topicMin(t)} min${t.dg && t.dg.length ? ' · 🖼 ' + t.dg.length + ' diagram' + (t.dg.length > 1 ? 's' : '') : ''}${(QT[t.id] || []).length ? ' · ✎ ' + QT[t.id].length + ' MCQs' : ''}</span></span>${S.bm[t.id] ? '<span style="color:#E3A008">★</span>' : ''}</a>`).join('')}</div></section>`).join('')}
       <div class="row">
         ${qn ? `<a class="btn" href="#/quiz?unit=${id}">Practice ${qn} MCQs</a>` : ''}
         ${u.descriptive && u.descriptive.length ? `<a class="btn ghost" href="#/write?unit=${id}">Long-answer questions</a>` : ''}
@@ -530,7 +533,7 @@
       ${d.caption ? `<div class="small fig-cap">${L(d.caption)}</div>` : ''}</figure>`;
   }
   function openZoom(key) {
-    const [tid, k] = key.split('|'); const d = T[tid] && T[tid].x && T[tid].x.diagrams[Number(k)]; if (!d) return;
+    const [tid, k] = key.split('|'); const d = T[tid] && T[tid].dg && T[tid].dg[Number(k)]; if (!d) return;
     const o = document.createElement('div'); o.className = 'zoom'; o.innerHTML = `<div class="zoom-bar"><b class="grow">${L1(d.title)}</b><button class="chip" data-z="-">−</button><button class="chip" data-z="+">+</button><button class="chip" data-z="x">✕ Close</button></div><div class="zoom-body"><div class="zoom-in" style="width:100%">${d.svg}</div><div class="small fig-cap" style="padding:12px">${L(d.caption)}</div></div>`;
     document.body.appendChild(o); document.body.style.overflow = 'hidden';
     let w = 100; const inner = $('.zoom-in', o);
@@ -543,7 +546,8 @@
     const u = U[t.unit], x = t.x || {};
     const prev = u.topics[t.idx - 1], next = u.topics[t.idx + 1];
     const qn = (QT[id] || []).length;
-    const steps = STEPS.filter(([k]) => k !== 'see' || (x.diagrams && x.diagrams.length)).filter(([k]) => k !== 'write' || (t.answer && showMsc()));
+    const dgs = t.dg || [];
+    const steps = STEPS.filter(([k]) => k !== 'see' || dgs.length).filter(([k]) => k !== 'write' || (t.answer && showMsc()));
     const cur = steps.find(s => s[0] === q.s) ? q.s : 'learn';
     const ci = steps.findIndex(s => s[0] === cur);
     S.last = id; save();
@@ -557,7 +561,7 @@
         ${x.steps && x.steps.length ? `<details class="card"><summary style="cursor:pointer"><b>📄 Short notes (summary)</b></summary><div style="margin-top:8px">${L(t.concept)}</div></details>` : ''}
         ${t.example ? `<section class="box ex"><h3>🌍 ${ui('example')}</h3><div>${L(t.example)}</div></section>` : ''}`;
     }
-    if (cur === 'see') body = `<p class="small muted">Tap ⤢ Zoom to enlarge. Practise drawing each one in your notebook — diagrams fetch marks in descriptive answers.</p>` + x.diagrams.map((d, i) => figure(d, i + 1, id)).join('');
+    if (cur === 'see') body = `<p class="small muted">Tap ⤢ Zoom to enlarge. Practise drawing each one in your notebook — diagrams fetch marks in descriptive answers.</p>` + dgs.map((d, i) => figure(d, i + 1, id)).join('');
     if (cur === 'remember') {
       body = `${t.keyPoints && t.keyPoints.length ? `<section class="card"><h3>✅ ${ui('kp')}</h3><ul class="kp">${t.keyPoints.map(k => `<li>${L(k)}</li>`).join('')}</ul></section>` : ''}
         ${t.table ? `<section class="card"><h3>📊 ${ui('table')}</h3>${table(t.table)}</section>` : ''}
@@ -574,16 +578,16 @@
         <button class="btn full ${S.done[id] ? '' : 'ghost'}" id="doneBtn" style="${S.done[id] ? 'background:var(--ok);border-color:var(--ok)' : ''}">${S.done[id] ? '✓ Topic done — tap to undo' : 'I understood this — mark topic done'}</button>`;
     }
     if (cur === 'write') body = `<section class="box ans"><h3>✍️ ${ui('answer')}</h3><div>${L(t.answer)}</div></section>
-        ${x.diagrams && x.diagrams.length ? `<p class="small muted">Draw Diagram 1${x.diagrams.length > 1 ? ' or 2' : ''} from the Diagrams step in your answer.</p>` : ''}
+        ${dgs.length ? `<p class="small muted">Draw Diagram 1${dgs.length > 1 ? ' or 2' : ''} from the Diagrams step in your answer.</p>` : ''}
         <a class="btn ghost full" href="#/write?unit=${u.id}">More long-answer questions for this unit</a>`;
     const nextStep = steps[ci + 1];
     return `<article class="stack-l lesson">
       <div class="stack"><a href="#/unit/${u.id}" class="small">← ${esc(u.code)} · ${L1(u.title)}</a>
         <div class="row between" style="align-items:flex-start"><h1 class="grow">${L1(t.title)}</h1><button class="bm" id="bm" aria-pressed="${!!S.bm[id]}" aria-label="Bookmark">${S.bm[id] ? '★' : '☆'}</button></div>
         <div class="row small">${lvPill(topicLevel(t))}<span class="muted">⏱ ${topicMin(t)} min · Topic ${t.idx + 1} of ${u.topics.length}</span>${S.done[id] ? '<span class="pill ok">✓ Done</span>' : ''}
-          <span class="seg" id="langSeg" style="margin-left:auto">${[['en', 'EN'], ['hi', 'हिं'], ['both', 'Both']].map(([v, n]) => `<button aria-pressed="${S.lang === v}" data-l="${v}">${n}</button>`).join('')}</span></div>
+          ${focusing() ? '' : `<a class="chip" href="#/focus?topic=${id}">🍅 Focus</a>`}<span class="seg" id="langSeg" style="margin-left:auto">${[['en', 'EN'], ['hi', 'हिं'], ['both', 'Both']].map(([v, n]) => `<button aria-pressed="${S.lang === v}" data-l="${v}">${n}</button>`).join('')}</span></div>
       </div>
-      <nav class="steps" aria-label="Lesson steps">${steps.map(([k, ic, en, hi], i) => `<a href="${go(k)}" class="${k === cur ? 'on' : ''} ${i < ci ? 'past' : ''}" ${k === cur ? 'aria-current="step"' : ''}><b>${ic}</b><span>${S.lang === 'hi' ? hi : en}</span></a>`).join('')}</nav>
+      <nav class="steps" aria-label="Lesson steps">${steps.map(([k, ic, en, hi], i) => `<a href="${go(k)}" class="${k === cur ? 'on' : ''} ${i < ci ? 'past' : ''}" ${k === cur ? 'aria-current="step"' : ''}><b>${ic}</b><span>${S.lang === 'hi' ? hi : en}${k === 'see' ? ' (' + dgs.length + ')' : ''}</span></a>`).join('')}</nav>
       ${body}
       <div class="stack">
         ${nextStep ? `<a class="btn full" href="${go(nextStep[0])}">Next: ${nextStep[1]} ${S.lang === 'hi' ? nextStep[3] : nextStep[2]} →</a>` : (next ? `<a class="btn full" href="#/topic/${next.id}">Next topic: ${L1(next.title).replace(/<span[^>]*>.*<\/span>/, '')} →</a>` : `<a class="btn full" href="#/quiz?unit=${u.id}">Unit MCQs →</a>`)}
@@ -592,7 +596,7 @@
   };
   routes.topic.after = ([id]) => {
     $('#bm').addEventListener('click', e => { if (S.bm[id]) delete S.bm[id]; else S.bm[id] = 1; save(); e.currentTarget.setAttribute('aria-pressed', !!S.bm[id]); e.currentTarget.textContent = S.bm[id] ? '★' : '☆'; toast(S.bm[id] ? 'Bookmarked' : 'Bookmark removed'); });
-    const db = $('#doneBtn'); if (db) db.addEventListener('click', () => { if (S.done[id]) delete S.done[id]; else { S.done[id] = 1; markActive(); } save(); toast(S.done[id] ? 'Topic done ✓' : 'Marked not done'); rerender(); });
+    const db = $('#doneBtn'); if (db) db.addEventListener('click', () => { if (S.done[id]) delete S.done[id]; else { S.done[id] = 1; markActive(); } save(); toast(S.done[id] ? 'Topic done ✓' : 'Marked not done', true); rerender(); });
     const nt = $('#note'); if (nt) { let h; nt.addEventListener('input', e => { clearTimeout(h); h = setTimeout(() => { if (e.target.value.trim()) S.notes[id] = e.target.value; else delete S.notes[id]; save(); }, 400); }); }
     $$('#langSeg button').forEach(b => b.addEventListener('click', () => { S.lang = b.dataset.l; save(); rerender(); }));
     bindZoom(view);
@@ -812,7 +816,7 @@
         (qs.length ? `<a class="btn" href="#/quiz?mode=bm">Practice ${qs.length} bookmarked questions</a>` : '') || '<p class="empty">Tap ☆ on any topic or question to save it here.</p>';
     }
     if (tab === 'notes') { const ns = Object.entries(S.notes).filter(([id]) => T[id]); body = ns.map(([id, n]) => `<a class="card" href="#/topic/${id}" style="display:block;text-decoration:none;color:inherit"><div class="eyebrow">${L1(T[id].title)}</div><div class="small" style="white-space:pre-wrap">${esc(n)}</div></a>`).join('') || '<p class="empty">Notes you write under a topic appear here.</p>'; }
-    if (tab === 'dg') body = topicsOf(chosen).filter(t => t.x && t.x.diagrams).flatMap(t => t.x.diagrams.map((d, i) => `<div class="eyebrow">${esc(U[t.unit].code)} · ${L1(t.title)}</div>${figure(d, i + 1, t.id)}`)).join('');
+    if (tab === 'dg') body = topicsOf(chosen).filter(t => t.dg && t.dg.length).flatMap(t => t.dg.map((d, i) => `<div class="eyebrow">${esc(U[t.unit].code)} · ${L1(t.title)}</div>${figure(d, i + 1, t.id)}`)).join('');
     if (tab === 'flash') body = chosen.map(id => { const cs = U[id].topics.filter(t => t.x && t.x.check); return cs.length ? `<section class="card stack"><h3>${esc(U[id].code)} · ${L1(U[id].title)}</h3>${cs.flatMap(t => t.x.check.map(c => `<details class="flash"><summary>${L(c.q)}</summary><div class="flash-a">${L(c.a)}</div></details>`)).join('')}</section>` : ''; }).join('');
     if (tab === 'mist') body = chosen.map(id => { const ms = U[id].topics.filter(t => t.x && t.x.mistakes); return ms.length ? `<section class="card stack"><h3>${esc(U[id].code)} · ${L1(U[id].title)}</h3>${ms.map(t => `<div class="box bad-box small"><b>${L1(t.title)}</b><ul>${t.x.mistakes.map(m => `<li>${L(m)}</li>`).join('')}</ul></div>`).join('')}</section>` : ''; }).join('');
     if (tab === 'weak') {
@@ -833,12 +837,204 @@
   };
 
 
+  // ---------- FOCUS MODE (Pomodoro) ----------
+  // A web page cannot silence the phone, so focus mode does three things: a checklist that walks her through the phone's own
+  // Do Not Disturb, a distraction-free shell (no dock, no menus, no pop-ups — only the lesson and the timer), and the timer itself.
+  const PRESETS = {
+    classic: { n: 'Classic', hi: 'क्लासिक', work: 25, brk: 5, long: 15, every: 4, d: '25 min study · 5 min break · long break after 4' },
+    deep: { n: 'Deep work', hi: 'गहरी पढ़ाई', work: 50, brk: 10, long: 20, every: 3, d: '50 · 10 · long break after 3 — for long lessons' },
+    exam: { n: 'Exam sprint', hi: 'परीक्षा अभ्यास', work: 90, brk: 15, long: 15, every: 2, d: '90 min without stopping — builds stamina for the 3-hour exam' },
+    gentle: { n: 'Gentle', hi: 'हल्का', work: 15, brk: 5, long: 10, every: 4, d: '15 · 5 — for tired days or hard topics' }
+  };
+  S.fp = Object.assign({ preset: 'classic', sound: 1, vibrate: 1, wake: 1, notify: 0, custom: { work: 30, brk: 5, long: 15, every: 4 } }, S.fp || {});
+  S.pomo = S.pomo || {};
+  const fpreset = () => S.fp.preset === 'custom' ? Object.assign({ n: 'Custom', hi: 'अपना' }, S.fp.custom) : PRESETS[S.fp.preset] || PRESETS.classic;
+  const fmtMS = ms => { const s = Math.max(0, Math.round(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+  const focusing = () => S.focus && S.focus.on;
+  const leftMs = () => { const f = S.focus; return f.paused != null ? f.paused : f.endsAt - Date.now(); };
+  let wakeLock = null;
+  async function wake(on) {
+    try {
+      if (on && S.fp.wake && 'wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); }
+      if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+    } catch (e) { wakeLock = null; }
+  }
+  function chime(kind) {
+    if (S.fp.vibrate && navigator.vibrate) navigator.vibrate(kind === 'work' ? [200, 100, 200, 100, 400] : [300, 150, 300]);
+    if (!S.fp.sound) return;
+    try {
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      (kind === 'work' ? [660, 880, 990] : [880, 660]).forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.type = 'sine';
+        g.gain.setValueAtTime(0.0001, ac.currentTime + i * 0.28); g.gain.exponentialRampToValueAtTime(0.25, ac.currentTime + i * 0.28 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + i * 0.28 + 0.26);
+        o.connect(g).connect(ac.destination); o.start(ac.currentTime + i * 0.28); o.stop(ac.currentTime + i * 0.28 + 0.3);
+      });
+      setTimeout(() => ac.close(), 1500);
+    } catch (e) {}
+  }
+  function notifyUser(text) {
+    if (!S.fp.notify || !('Notification' in window) || Notification.permission !== 'granted' || !document.hidden) return;
+    const opts = { body: text, icon: 'icon-192.png', tag: 'saathi-focus', renotify: true };
+    if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(r => r.showNotification('Saathi', opts)).catch(() => { try { new Notification('Saathi', opts); } catch (e) {} });
+    else try { new Notification('Saathi', opts); } catch (e) {}
+  }
+  function startFocus(task) {
+    const p = fpreset();
+    S.focus = { on: 1, phase: 'work', cycle: 1, endsAt: Date.now() + p.work * 60000, paused: null, task: task || null, startedAt: Date.now(), leaves: 0, away: 0, leftAt: null, today: 0 };
+    markActive(); save(); wake(true); document.documentElement.requestFullscreen && S.fp.full && document.documentElement.requestFullscreen().catch(() => {});
+  }
+  function endPhase() {
+    const f = S.focus, p = fpreset();
+    if (f.phase === 'work') {
+      const d = todayISO(); const r = S.pomo[d] = S.pomo[d] || { n: 0, min: 0 }; r.n++; r.min += p.work; f.today++;
+      const isLong = f.cycle % p.every === 0;
+      f.phase = isLong ? 'long' : 'break'; f.endsAt = Date.now() + (isLong ? p.long : p.brk) * 60000; f.paused = null;
+      chime('work'); notifyUser(`🍅 Pomodoro done! Take a ${isLong ? p.long : p.brk}-minute break.`); wake(false);
+    } else {
+      f.phase = 'ready'; f.paused = 0; chime('break'); notifyUser('Break over — ready for the next pomodoro?');
+    }
+    save(); onFocusTick(true);
+  }
+  function nextWork() { const f = S.focus, p = fpreset(); f.cycle++; f.phase = 'work'; f.endsAt = Date.now() + p.work * 60000; f.paused = null; save(); wake(true); route(); }
+  function stopFocus() { S.focus = null; save(); wake(false); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); applyFocusShell(); }
+  function applyFocusShell() {
+    const on = focusing();
+    document.body.classList.toggle('focusing', !!on);
+    const bar = $('#focusBar'); if (!bar) return;
+    bar.hidden = !on || (location.hash.startsWith('#/focus'));
+    if (on) renderFocusBar();
+  }
+  function renderFocusBar() {
+    const f = S.focus, bar = $('#focusBar');
+    const lab = f.phase === 'work' ? '🍅 Focus' : f.phase === 'ready' ? '⏸ Break over' : '☕ Break';
+    bar.innerHTML = `<div class="wrap row between"><a href="#/focus" class="fb-main"><b>${lab}</b> <span class="timer" id="fbTime">${f.phase === 'ready' ? 'tap to continue' : fmtMS(leftMs())}</span>${f.task ? `<span class="fb-task">· ${esc(f.task.label)}</span>` : ''}</a>
+      <a href="#/focus" class="chip">Timer</a></div>`;
+  }
+  function onFocusTick(force) {
+    if (!focusing()) return;
+    const f = S.focus;
+    if (f.phase !== 'ready' && f.paused == null && leftMs() <= 0) { endPhase(); return; }
+    const t = $('#fbTime'); if (t && f.phase !== 'ready') t.textContent = fmtMS(leftMs());
+    const big = $('#fTime'); if (big) big.textContent = fmtMS(f.phase === 'ready' ? 0 : leftMs());
+    const ring = $('#fRing'); if (ring) { const p = fpreset(); const tot = (f.phase === 'work' ? p.work : f.phase === 'long' ? p.long : p.brk) * 60000; ring.style.setProperty('--p', f.phase === 'ready' ? 100 : Math.round(100 - leftMs() * 100 / tot)); }
+    if (force) { applyFocusShell(); if (location.hash.startsWith('#/focus')) rerender(); }
+  }
+  setInterval(() => onFocusTick(false), 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!focusing()) return;
+    const f = S.focus;
+    if (document.hidden) { if (f.phase === 'work' && f.paused == null) { f.leftAt = Date.now(); save(); } }
+    else {
+      if (f.leftAt) { const sec = Math.round((Date.now() - f.leftAt) / 1000); f.leftAt = null; if (sec > 5) { f.leaves++; f.away += sec; save(); toast(`You were away ${sec >= 60 ? Math.round(sec / 60) + ' min' : sec + ' s'} — back to focus 💪`, true); } }
+      if (f.phase === 'work') wake(true);
+      onFocusTick(true);
+    }
+  });
+
+  const BREAK_IDEAS = [
+    ['💧', 'Drink a glass of water', 'एक गिलास पानी पिएँ'], ['🧘', 'Stand up and stretch your back and neck', 'खड़े होकर पीठ और गर्दन को स्ट्रेच करें'],
+    ['👀', '20-20-20: look at something 20 feet away for 20 seconds', '20-20-20: 20 फ़ीट दूर किसी चीज़ को 20 सेकंड देखें'], ['🌬', 'Breathe in for 4, hold 4, out for 6 — five times', '4 तक साँस लें, 4 रोकें, 6 में छोड़ें — पाँच बार'],
+    ['🚶', 'Walk around the room — no phone, no scrolling', 'कमरे में टहलें — फ़ोन या स्क्रॉलिंग नहीं'], ['🗣', 'Say aloud the 3 things you just learnt', 'अभी पढ़ी 3 बातें ज़ोर से बोलें']
+  ];
+  routes.focus = (a, q) => {
+    document.body.classList.add('focus');
+    if (focusing()) {
+      const f = S.focus, p = fpreset();
+      const d = S.pomo[todayISO()] || { n: 0, min: 0 };
+      const isWork = f.phase === 'work', ready = f.phase === 'ready';
+      const ideas = shuffle(BREAK_IDEAS).slice(0, 3);
+      return `<div class="focus-screen stack-l ${isWork ? 'fs-work' : 'fs-break'}">
+        <div class="row between small"><span class="eyebrow">${isWork ? 'Focus · ध्यान' : ready ? 'Break over' : 'Break · विराम'} · ${esc(p.n)} · round ${f.cycle}</span><span class="muted">🍅 ${d.n} today · ${fmtMin(d.min)}</span></div>
+        <div class="fring" id="fRing" style="--p:0"><div><div class="timer fbig" id="fTime">${ready ? '00:00' : fmtMS(leftMs())}</div><div class="small muted">${isWork ? (f.paused != null ? 'Paused' : 'Stay with this one task') : ready ? 'Ready when you are' : f.phase === 'long' ? 'Long break' : 'Short break'}</div></div></div>
+        ${f.task ? `<a class="card row" href="${f.task.href}" style="text-decoration:none;color:inherit"><div class="grow"><div class="eyebrow">Studying now</div><b>${esc(f.task.label)}</b></div><span class="btn sm">Open</span></a>` : ''}
+        ${isWork ? `<div class="row" style="justify-content:center">${f.paused != null ? '<button class="btn" id="fResume">▶ Resume</button>' : '<button class="btn ghost" id="fPause">⏸ Pause</button>'}<button class="btn ghost" id="fSkip">Finish early</button></div>
+          <p class="small muted" style="text-align:center">Only your lesson and this timer are open. Tap the bar at the top of any page to come back here.</p>`
+        : ready ? `<button class="btn full" id="fNext">▶ Start pomodoro ${f.cycle + 1}</button>`
+        : `<section class="card stack"><h3>Use the break well</h3>${ideas.map(i => `<div class="row small"><span style="font-size:1.3rem">${i[0]}</span><span class="grow">${S.lang === 'hi' ? i[2] : i[1]}${S.lang === 'both' ? '<div class="hi">' + i[2] + '</div>' : ''}</span></div>`).join('')}<p class="tiny muted">Avoid social media in breaks — it makes coming back much harder.</p></section>
+          <button class="btn ghost full" id="fSkipBreak">Skip break — start next pomodoro</button>`}
+        ${f.leaves ? `<p class="small muted" style="text-align:center">Left the app ${f.leaves} time${f.leaves > 1 ? 's' : ''} this session (${Math.round(f.away / 60)} min). Keep the phone on Do Not Disturb.</p>` : ''}
+        <button class="btn danger sm" id="fStop" style="justify-self:center">End focus session</button>
+      </div>`;
+    }
+    // setup
+    const pl = plan(), today = todayISO();
+    const day = pl.days.find(x => x.date === today);
+    const tasks = day ? day.tasks.filter(t => t.kind !== 'exam' && !taskDone(t)) : [];
+    const pre = q.topic && T[q.topic] ? { label: T[q.topic].title.en, href: '#/topic/' + q.topic } : null;
+    const opts = (pre ? [pre] : []).concat(tasks.map(t => ({ label: taskPlain(t), href: taskLink(t) || '#/today' }))).concat([{ label: 'Free study (no specific task)', href: '#/learn' }]);
+    focusOpts = opts;
+    const d = S.pomo[todayISO()] || { n: 0, min: 0 };
+    const week = [...Array(7)].map((_, i) => P.addDays(today, i - 6)).map(x => ({ x, v: (S.pomo[x] || { n: 0 }).n }));
+    const mx = Math.max(4, ...week.map(w => w.v));
+    return `<div class="stack"><a href="#/today" class="small">← Today</a><span class="eyebrow">Focus mode · ध्यान मोड</span><h1>🍅 Focus with Pomodoro</h1>
+        <p class="small muted">Study in short, fully focused rounds with breaks in between. While focus mode is on, Saathi hides its menus and pop-ups and keeps the screen awake. Only the lesson and the timer stay.</p></div>
+      <section class="card stack"><h3>1 · Silence your phone first</h3>
+        <p class="small muted">A website cannot switch off other apps' notifications, so do this once before you start. It takes 10 seconds.</p>
+        ${[['dnd', 'Phone on Do Not Disturb / Focus', 'फ़ोन पर Do Not Disturb चालू'], ['apps', 'WhatsApp, Instagram, YouTube closed', 'WhatsApp, Instagram, YouTube बंद'], ['desk', 'Notebook, pen and water ready', 'कॉपी, पेन और पानी तैयार'], ['tell', 'Told family: "studying till the timer ends"', 'घरवालों को बताया: "टाइमर ख़त्म होने तक पढ़ाई"']].map(([k, en, hi]) => `<label class="check small"><input type="checkbox" data-pre="${k}">${S.lang === 'hi' ? hi : en}</label>`).join('')}
+        <details class="small"><summary class="linkish" style="cursor:pointer">How to turn on Do Not Disturb</summary><div class="stack" style="margin-top:6px">
+          <div><b>Android:</b> swipe down from the top twice → tap <b>Do not disturb</b> (on some phones: Settings → Digital Wellbeing → <b>Focus mode</b>, choose the apps to pause).</div>
+          <div><b>iPhone:</b> open Control Centre (swipe down from the top-right) → <b>Focus</b> → <b>Do Not Disturb</b>. Choose "For 1 hour".</div>
+          <div class="hi">Android: ऊपर से दो बार नीचे स्वाइप करें → Do not disturb। iPhone: Control Centre → Focus → Do Not Disturb।</div></div></details>
+      </section>
+      <section class="card stack"><h3>2 · What will you study?</h3>
+        <div class="stack">${opts.map((o, i) => `<label class="check small"><input type="radio" name="ftask" value="${i}" ${i === 0 ? 'checked' : ''}><span class="clamp2">${esc(o.label)}</span></label>`).join('')}</div></section>
+      <section class="card stack"><h3>3 · Choose a rhythm</h3>
+        <div class="list">${Object.entries(PRESETS).map(([k, v]) => `<label class="item" style="cursor:pointer"><input type="radio" name="fpre" value="${k}" ${S.fp.preset === k ? 'checked' : ''} style="accent-color:var(--brand)"><span class="grow small"><b>${v.n}</b>${S.lang !== 'en' && v.hi ? ` <span class="muted">· ${v.hi}</span>` : ''}<br><span class="muted">${v.d}</span></span></label>`).join('')}
+          <label class="item" style="cursor:pointer"><input type="radio" name="fpre" value="custom" ${S.fp.preset === 'custom' ? 'checked' : ''} style="accent-color:var(--brand)"><span class="grow small"><b>Custom</b>
+            <span class="row" style="margin-top:6px;gap:6px">${[['work', 'Study'], ['brk', 'Break'], ['long', 'Long break'], ['every', 'Long after']].map(([k, n]) => `<label class="tiny" style="display:grid;gap:2px">${n}<input type="number" min="1" max="${k === 'every' ? 8 : 180}" value="${S.fp.custom[k]}" data-cust="${k}" style="width:70px;padding:5px"></label>`).join('')}</span></span></label></div>
+      </section>
+      <section class="card stack"><h3>Options</h3>
+        ${[['sound', 'Sound at the end of each round'], ['vibrate', 'Vibrate at the end of each round'], ['wake', 'Keep the screen on while studying'], ['full', 'Full screen (hides the browser bar)'], ['notify', 'Alert me if I switch to another app and time is up']].map(([k, n]) => `<label class="check small"><input type="checkbox" data-fopt="${k}" ${S.fp[k] ? 'checked' : ''}>${n}</label>`).join('')}
+      </section>
+      <button class="btn full" id="fStart" style="padding:14px;font-size:1.05rem">▶ Start focus</button>
+      <section class="card stack"><div class="row between"><h3>Your focus this week</h3><span class="small muted">Today: 🍅 ${d.n} · ${fmtMin(d.min)}</span></div>
+        <div class="wkbars">${week.map(w => `<div><i style="height:${Math.round(w.v * 100 / mx)}%"></i><b>${w.v || ''}</b><span>${fmtDate(w.x, { weekday: 'narrow' })}</span></div>`).join('')}</div>
+        <p class="tiny muted">Aim for 8–12 pomodoros on a full study day. Quality beats hours.</p></section>`;
+  };
+  let focusOpts = [];
+  routes.focus.after = () => {
+    if (focusing()) {
+      const f = S.focus;
+      const on = (id, fn) => { const el = $('#' + id); if (el) el.addEventListener('click', fn); };
+      on('fPause', () => { f.paused = leftMs(); save(); wake(false); rerender(); });
+      on('fResume', () => { f.endsAt = Date.now() + f.paused; f.paused = null; save(); wake(true); rerender(); });
+      on('fSkip', () => { if (confirm('Finish this round now? It will count as a pomodoro.')) { f.endsAt = Date.now(); f.paused = null; endPhase(); } });
+      on('fNext', nextWork); on('fSkipBreak', nextWork);
+      on('fStop', () => { if (confirm('End the focus session?')) { const n = f.today; stopFocus(); toast(n ? `Well done — ${n} pomodoro${n > 1 ? 's' : ''} this session 🍅` : 'Focus session ended', true); location.hash = '#/today'; } });
+      onFocusTick(false);
+      return;
+    }
+    $$('[data-fopt]').forEach(c => c.addEventListener('change', () => {
+      S.fp[c.dataset.fopt] = c.checked ? 1 : 0; save();
+      if (c.dataset.fopt === 'notify' && c.checked && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission().then(p => { if (p !== 'granted') { S.fp.notify = 0; save(); c.checked = false; toast('Alerts were not allowed'); } });
+    }));
+    $$('[name=fpre]').forEach(r => r.addEventListener('change', () => { S.fp.preset = r.value; save(); }));
+    $$('[data-cust]').forEach(i => i.addEventListener('input', () => { const v = Math.max(1, Math.min(Number(i.max), Number(i.value) || 1)); S.fp.custom[i.dataset.cust] = v; S.fp.preset = 'custom'; const r = $('[name=fpre][value=custom]'); if (r) r.checked = true; save(); }));
+    $('#fStart').addEventListener('click', () => {
+      const pre = $$('[data-pre]'); const miss = pre.filter(c => !c.checked).length;
+      if (miss && !confirm(`${miss} item${miss > 1 ? 's' : ''} on the "silence your phone" list ${miss > 1 ? 'are' : 'is'} not ticked. Start anyway?`)) return;
+      const k = Number(($('[name=ftask]:checked') || {}).value || 0);
+      const o = focusOpts[k];
+      startFocus(o && !/^Free study/.test(o.label) ? o : null);
+      if (o && !/^Free study/.test(o.label) && o.href) { location.hash = o.href.slice(1) === location.hash.slice(1) ? '#/focus' : o.href; applyFocusShell(); }
+      else { applyFocusShell(); rerender(); }
+    });
+  };
+  function taskPlain(t) {
+    const u = t.unit && U[t.unit];
+    if (t.kind === 'learn') return (u ? u.title.en + ': ' : '') + t.topics.map(id => T[id] ? T[id].title.en : id).join('; ');
+    if (t.kind === 'practice') return u ? 'MCQs — ' + u.title.en : (t.label ? t.label.en : 'Practice');
+    if (t.kind === 'write') return 'Answer writing' + (u ? ' — ' + u.title.en : '');
+    return t.label ? t.label.en : KIND[t.kind];
+  }
+
   // ---------- HELP ----------
   const GUIDE = [
     ['🗓', 'Today', 'आज', 'Your tasks for today with suggested times. Tap Open to start, tick the box when done. Missed something? Tap Replan.', 'आज के काम, समय के साथ। Open दबाकर शुरू करें, पूरा होने पर टिक करें। कुछ छूट गया? Replan दबाएँ।'],
     ['📘', 'Learn', 'पढ़ें', 'Units → topics, sorted Basic → Core → Advanced. Every topic is a short lesson in steps: Understand → Diagrams → Remember → Check (→ Write for MSc).', 'इकाई → टॉपिक, बुनियादी → मुख्य → उन्नत क्रम में। हर टॉपिक एक छोटा पाठ है: समझें → चित्र → याद करें → जाँचें (MSc के लिए → लिखें)।'],
     ['✎', 'Practice', 'अभ्यास', 'MCQs by unit or by difficulty (Easy, Medium, Hard). Every answer has an explanation; wrong ones come back in "Redo my wrong answers". Mock tests copy the real exam.', 'इकाई या कठिनाई (आसान, मध्यम, कठिन) के अनुसार MCQ। हर उत्तर की व्याख्या; गलत प्रश्न "Redo" में दोबारा आते हैं। मॉक टेस्ट असली परीक्षा जैसे।'],
     ['★', 'Revise', 'रिवीज़न', 'The night before: tricks, diagrams, flashcards, common mistakes, tables and mind maps of every unit in one place.', 'परीक्षा से पहले की रात: सभी इकाइयों की ट्रिक्स, चित्र, फ़्लैशकार्ड, आम गलतियाँ, तालिकाएँ और माइंड मैप एक जगह।'],
+    ['🍅', 'Focus mode', 'ध्यान मोड', 'Silence your phone, pick one task and study in Pomodoro rounds (25 min + 5 min break). Menus and pop-ups disappear until the session ends.', 'फ़ोन साइलेंट करें, एक काम चुनें और पोमोडोरो राउंड में पढ़ें (25 मिनट + 5 मिनट विराम)। सत्र ख़त्म होने तक मेनू और पॉप-अप छिप जाते हैं।'],
     ['⇅', 'Top bar', 'ऊपर की पट्टी', 'Switch between NET, MSc or both, and between English, Hindi or both languages.', 'NET, MSc या दोनों के बीच बदलें, और अंग्रेज़ी, हिंदी या दोनों भाषाओं के बीच।']
   ];
   function guideList() {

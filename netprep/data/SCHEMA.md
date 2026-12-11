@@ -98,3 +98,18 @@ Object.assign(window.NETDATA.qlevel, { 'g1-q1': 1, 'g1-q2': 3 /* … every quest
 - Text: minimum class `ts`; at most ~28 characters per label line (use two <text> lines if needed); use `text-anchor="middle"` where centred. Keep 8 units of margin from the edges. Labels in English (standard terms); the Hindi `caption` explains what each label means.
 - Draw clean schematic diagrams a student would copy into an exam answer: cross-sections, layered circles, flow charts, graphs with labelled axes, zones/rings, hexagon nets, cycles with arrows, comparison side-by-side. Accuracy of labels matters more than art.
 - Check every diagram visually: render it (see the agent instructions) and fix overlaps or text running off the canvas.
+
+---
+
+# Extra diagrams: `data/d/<unit>.js`
+
+More labelled diagrams for topics that already have a teacher layer. Same SVG rules as above. They are shown after the topic's
+existing diagrams (numbering continues), so never repeat a diagram the topic already has in `data/x/<unit>.js`.
+
+```js
+window.NETDATA = window.NETDATA || { units: [], questions: [] };
+window.NETDATA.dmore = window.NETDATA.dmore || {};
+Object.assign(window.NETDATA.dmore, {
+  'g1-t1': [ { title: { en: '…', hi: '…' }, svg: '<svg class="dg" viewBox="0 0 400 H" xmlns="http://www.w3.org/2000/svg">…</svg>', caption: { en: '…', hi: '…' } } ]
+});
+```
