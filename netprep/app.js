@@ -99,7 +99,7 @@
   function taskTitle(t) {
     const u = t.unit && U[t.unit];
     if (t.kind === 'learn') {
-      const names = t.topics.map(id => T[id] ? L1(T[id].title) : id).join('; ');
+      const names = t.topics.map(id => `<div style="margin-top:3px">• ${T[id] ? L1(T[id].title) : id}</div>`).join('');
       return `<b>${u ? esc(u.code) + ' · ' + L1(u.title) : ''}</b>${t.fast ? ' <span class="pill bad">fast scan</span>' : ''}${t.partial ? ' <span class="pill">part</span>' : ''}<div class="small">${names}</div>`;
     }
     if (t.kind === 'practice' && !t.unit) return L(t.label);
@@ -552,7 +552,7 @@
   let QZ = null;
   routes.quiz = (a, q) => {
     const sig = JSON.stringify(q);
-    if (!QZ || QZ.sig !== sig || q.new) {
+    if (!QZ || QZ.sig !== sig) {
       let pool = qPool();
       let title = 'Practice set';
       if (q.unit) { pool = (QU[q.unit] || []).slice(); title = U[q.unit] ? U[q.unit].code + ' · ' + L1(U[q.unit].title) : title; }
@@ -571,7 +571,7 @@
     const shown = chosen !== undefined;
     return `<div class="stack"><div class="row between"><a href="#/practice" class="small">← Practice</a><span class="small muted">${QZ.i + 1} / ${QZ.list.length}</span></div>
         <div class="bar-p"><i style="width:${pct(QZ.i, QZ.list.length)}%"></i></div>
-        <div class="row between"><span class="eyebrow">${esc(QZ.title)}</span>${x.kind === 'pyq' ? '<span class="pill">Exam pattern</span>' : '<span class="pill ok">Concept check</span>'}</div></div>
+        <div class="row between"><span class="eyebrow">${QZ.title}</span>${x.kind === 'pyq' ? '<span class="pill">Exam pattern</span>' : '<span class="pill ok">Concept check</span>'}</div></div>
       <section class="card stack">
         <div class="row between" style="align-items:flex-start"><div class="qtext grow"><b>Q${QZ.i + 1}.</b> ${L(x.q)}</div><button class="bm" id="qbm" aria-pressed="${!!S.bm[x.id]}">${S.bm[x.id] ? '★' : '☆'}</button></div>
         <div class="stack">${x.options.map((o, k) => `<button class="opt ${shown ? (k === x.answer ? 'right' : k === chosen ? 'wrong' : '') : ''}" data-o="${k}" ${shown ? 'disabled' : ''}><b>${'ABCD'[k]}</b><span>${L(o)}</span></button>`).join('')}</div>
@@ -710,7 +710,7 @@
     return `<div class="stack"><a href="#/mock" class="small">← Mock tests</a><span class="eyebrow">Result</span><h1>${esc(r.name)}</h1></div>
       <section class="card row" style="gap:16px"><div class="ring" style="--p:${pct(r.correct, r.total)}"><span>${pct(r.correct, r.total)}%</span></div>
         <div class="small"><b>${r.score}</b> / ${r.total * 2} marks · ${r.correct} correct · ${r.answered}/${r.total} answered · ${r.mins} min</div></section>
-      <section class="card stack"><h3>By unit (weakest first)</h3>${rows.map(([id, b]) => `<div class="stack" style="gap:3px"><div class="row between small"><a href="#/unit/${id}">${U[id] ? esc(U[id].code) + ' · ' + L1(U[id].title) : id}</a><b>${b.ok}/${b.n}</b></div><div class="bar-p"><i style="width:${pct(b.ok, b.n)}%;background:${pct(b.ok, b.n) < 50 ? 'var(--bad)' : pct(b.ok, b.n) < 70 ? 'var(--warn)' : 'var(--ok)'}"></i></div></div>`).join('')}</section>
+      <section class="card stack"><h3>By unit (weakest first)</h3>${rows.map(([id, b]) => `<div class="stack" style="gap:3px"><div class="row between small"><a href="#/unit/${id}">${U[id] ? (U[id].paper === 1 ? 'P1 ' : 'Geo ') + esc(U[id].code) + ' · ' + L1(U[id].title) : id}</a><b>${b.ok}/${b.n}</b></div><div class="bar-p"><i style="width:${pct(b.ok, b.n)}%;background:${pct(b.ok, b.n) < 50 ? 'var(--bad)' : pct(b.ok, b.n) < 70 ? 'var(--warn)' : 'var(--ok)'}"></i></div></div>`).join('')}</section>
       <section class="card stack"><h3>Every question</h3>${r.qs.map((id, k) => { const x = QID[id]; if (!x) return ''; const a = r.ans[id]; const ok = a === x.answer;
         return `<details style="border-top:1px solid var(--line);padding-top:8px"><summary class="small" style="cursor:pointer"><span class="pill ${ok ? 'ok' : 'bad'}">${ok ? '✓' : a === undefined ? '—' : '✗'}</span> Q${k + 1}. ${L1(x.q).replace(/<[^>]+>/g, ' ').slice(0, 90)}…</summary>
           <div class="stack small" style="margin-top:6px"><div class="qtext">${L(x.q)}</div><div>${a !== undefined ? `<span class="pill ${ok ? 'ok' : 'bad'}">You: ${'ABCD'[a]}</span> ` : ''}<span class="pill ok">Answer: ${'ABCD'[x.answer]} — ${L1(x.options[x.answer])}</span></div><div class="muted">${L(x.explain)}</div></div></details>`; }).join('')}</section>`;

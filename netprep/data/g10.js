@@ -833,3 +833,225 @@ window.NETDATA.units.push({
     }
   ]
 });
+
+/* ===== Unit X questions ===== */
+(function () {
+  var AR = [
+    { en: `Both A and R are true, and R is the correct explanation of A`, hi: `A और R दोनों सही हैं, और R, A की सही व्याख्या है` },
+    { en: `Both A and R are true, but R is NOT the correct explanation of A`, hi: `A और R दोनों सही हैं, परंतु R, A की सही व्याख्या नहीं है` },
+    { en: `A is true, but R is false`, hi: `A सही है, परंतु R गलत है` },
+    { en: `A is false, but R is true`, hi: `A गलत है, परंतु R सही है` }
+  ];
+  window.NETDATA.questions.push(
+  {
+    id: 'g10-q1', unit: 'g10', topic: 'g10-t1', kind: 'pyq',
+    q: { en: `Match List-I (Pass) with List-II (State):<br>List-I: A. Shipki La  B. Nathu La  C. Bomdi La  D. Lipulekh<br>List-II: I. Uttarakhand  II. Arunachal Pradesh  III. Sikkim  IV. Himachal Pradesh`, hi: `सूची-I (दर्रा) को सूची-II (राज्य) से सुमेलित कीजिए:<br>सूची-I: A. शिपकी ला  B. नाथू ला  C. बोमडी ला  D. लिपुलेख<br>सूची-II: I. उत्तराखंड  II. अरुणाचल प्रदेश  III. सिक्किम  IV. हिमाचल प्रदेश` },
+    options: [ 'A-III, B-IV, C-II, D-I', 'A-IV, B-III, C-II, D-I', 'A-IV, B-II, C-III, D-I', 'A-I, B-III, C-II, D-IV' ],
+    answer: 1,
+    explain: { en: `Shipki La — Himachal (Sutlej enters India); Nathu La — Sikkim; Bomdi La — Arunachal; Lipulekh — Uttarakhand (Kailash Mansarovar route). Option 1 swaps Shipki La and Nathu La; option 3 swaps Sikkim and Arunachal.`, hi: `शिपकी ला — हिमाचल (सतलुज का प्रवेश); नाथू ला — सिक्किम; बोमडी ला — अरुणाचल; लिपुलेख — उत्तराखंड (कैलाश मानसरोवर मार्ग)। पहला विकल्प शिपकी ला और नाथू ला को उलटता है; तीसरा सिक्किम और अरुणाचल को।` }
+  },
+  {
+    id: 'g10-q2', unit: 'g10', topic: 'g10-t1', kind: 'pyq',
+    q: { en: `According to Sir S. Burrard's regional division, the Kumaon Himalaya lies between the rivers:`, hi: `सर एस. बुरार्ड के प्रादेशिक विभाजन के अनुसार कुमाऊँ हिमालय किन नदियों के बीच स्थित है?` },
+    options: [ { en: `Indus and Sutlej`, hi: `सिंधु और सतलुज` }, { en: `Kali and Tista`, hi: `काली और तीस्ता` }, { en: `Sutlej and Kali`, hi: `सतलुज और काली` }, { en: `Tista and Dihang`, hi: `तीस्ता और दिहांग` } ],
+    answer: 2,
+    explain: { en: `Punjab Himalaya — Indus to Sutlej; Kumaon — Sutlej to Kali; Nepal — Kali to Tista; Assam — Tista to Dihang. The other options are the other three sections.`, hi: `पंजाब हिमालय — सिंधु से सतलुज; कुमाऊँ — सतलुज से काली; नेपाल — काली से तीस्ता; असम — तीस्ता से दिहांग। अन्य विकल्प बाकी तीन खंड हैं।` }
+  },
+  {
+    id: 'g10-q3', unit: 'g10', topic: 'g10-t1', kind: 'pyq',
+    q: { en: `Arrange the following belts of the Northern Plains in sequence from the Himalayan foothills towards the river:<br>A. Terai  B. Khadar  C. Bhabar  D. Bhangar`, hi: `उत्तरी मैदान की निम्नलिखित पट्टियों को हिमालय की तलहटी से नदी की ओर क्रम में व्यवस्थित कीजिए:<br>A. तराई  B. खादर  C. भाबर  D. बांगर` },
+    options: [ 'C, A, D, B', 'A, C, D, B', 'C, A, B, D', 'C, D, A, B' ],
+    answer: 0,
+    explain: { en: `Bhabar (pebbly belt at the foot of the Shiwaliks, streams disappear) → Terai (streams re-emerge, marshy) → Bhangar (older alluvium on higher ground) → Khadar (new flood-plain alluvium next to the river).`, hi: `भाबर (शिवालिक की तलहटी में कंकड़ पट्टी, धाराएँ लुप्त) → तराई (धाराएँ फिर निकलती हैं, दलदली) → बांगर (ऊँची भूमि पर पुराना जलोढ़) → खादर (नदी के पास नया बाढ़-मैदान जलोढ़)।` }
+  },
+  {
+    id: 'g10-q4', unit: 'g10', topic: 'g10-t1', kind: 'practice',
+    q: { en: `The highest peak of Peninsular India is:`, hi: `प्रायद्वीपीय भारत का सर्वोच्च शिखर है:` },
+    options: [ { en: `Doddabetta`, hi: `दोदाबेट्टा` }, { en: `Guru Shikhar`, hi: `गुरु शिखर` }, { en: `Dhupgarh`, hi: `धूपगढ़` }, { en: `Anamudi`, hi: `अनामुडी` } ],
+    answer: 3,
+    explain: { en: `Anamudi (2,695 m) in the Anaimalai hills of Kerala is the highest. Doddabetta is the highest in the Nilgiris; Guru Shikhar in the Aravalli; Dhupgarh in the Satpura (Mahadeo hills).`, hi: `केरल की अन्नामलाई पहाड़ियों में अनामुडी (2,695 मी) सर्वोच्च है। दोदाबेट्टा नीलगिरि में, गुरु शिखर अरावली में और धूपगढ़ सतपुड़ा (महादेव पहाड़ियाँ) में सर्वोच्च है।` }
+  },
+  {
+    id: 'g10-q5', unit: 'g10', topic: 'g10-t1', kind: 'practice',
+    q: { en: `The Bhor ghat in the Western Ghats provides a route between:`, hi: `पश्चिमी घाट का भोर घाट किनके बीच मार्ग प्रदान करता है?` },
+    options: [ { en: `Mumbai and Nashik`, hi: `मुंबई और नासिक` }, { en: `Mumbai and Pune`, hi: `मुंबई और पुणे` }, { en: `Palakkad and Coimbatore`, hi: `पालक्काड और कोयंबटूर` }, { en: `Mangaluru and Bengaluru`, hi: `मंगलुरु और बेंगलुरु` } ],
+    answer: 1,
+    explain: { en: `Bhor ghat — Mumbai–Pune. Thal ghat — Mumbai–Nashik. Palghat (Palakkad gap) — Kerala–Tamil Nadu (Palakkad–Coimbatore).`, hi: `भोर घाट — मुंबई–पुणे। थाल घाट — मुंबई–नासिक। पालघाट (पालक्काड दर्रा) — केरल–तमिलनाडु (पालक्काड–कोयंबटूर)।` }
+  },
+  {
+    id: 'g10-q6', unit: 'g10', topic: 'g10-t2', kind: 'pyq',
+    q: { en: `Match List-I (River) with List-II (Origin):<br>List-I: A. Godavari  B. Krishna  C. Kaveri  D. Mahanadi<br>List-II: I. Sihawa  II. Brahmagiri hills  III. Mahabaleshwar  IV. Trimbakeshwar (Nashik)`, hi: `सूची-I (नदी) को सूची-II (उद्गम) से सुमेलित कीजिए:<br>सूची-I: A. गोदावरी  B. कृष्णा  C. कावेरी  D. महानदी<br>सूची-II: I. सिहावा  II. ब्रह्मगिरि पहाड़ियाँ  III. महाबलेश्वर  IV. त्र्यंबकेश्वर (नासिक)` },
+    options: [ 'A-IV, B-III, C-II, D-I', 'A-III, B-IV, C-II, D-I', 'A-IV, B-III, C-I, D-II', 'A-IV, B-II, C-III, D-I' ],
+    answer: 0,
+    explain: { en: `Godavari — Trimbakeshwar (Nashik); Krishna — Mahabaleshwar; Kaveri — Brahmagiri hills (Talakaveri, Kodagu); Mahanadi — Sihawa (Raipur district, Chhattisgarh). Option 2 swaps the two Maharashtra sources — a common trap.`, hi: `गोदावरी — त्र्यंबकेश्वर (नासिक); कृष्णा — महाबलेश्वर; कावेरी — ब्रह्मगिरि पहाड़ियाँ (तलकावेरी, कोडगु); महानदी — सिहावा (रायपुर ज़िला, छत्तीसगढ़)। दूसरा विकल्प महाराष्ट्र के दोनों उद्गमों को उलटता है — सामान्य जाल।` }
+  },
+  {
+    id: 'g10-q7', unit: 'g10', topic: 'g10-t2', kind: 'pyq',
+    q: { en: `Arrange the following tributaries of the Indus from west to east:<br>A. Ravi  B. Jhelum  C. Sutlej  D. Chenab`, hi: `सिंधु की निम्नलिखित सहायक नदियों को पश्चिम से पूर्व क्रम में व्यवस्थित कीजिए:<br>A. रावी  B. झेलम  C. सतलुज  D. चिनाब` },
+    options: [ 'D, B, A, C', 'B, D, C, A', 'B, D, A, C', 'B, A, D, C' ],
+    answer: 2,
+    explain: { en: `West to east: Jhelum → Chenab → Ravi → (Beas) → Sutlej. Remember "J-C-R-B-S".`, hi: `पश्चिम से पूर्व: झेलम → चिनाब → रावी → (ब्यास) → सतलुज। याद रखें "झे-चि-रा-ब्या-स"।` }
+  },
+  {
+    id: 'g10-q8', unit: 'g10', topic: 'g10-t2', kind: 'pyq',
+    q: { en: `Assertion (A): The Narmada and the Tapi form estuaries rather than deltas.<br>Reason (R): They flow westward through rift valleys and carry relatively little sediment to their mouths.`, hi: `अभिकथन (A): नर्मदा और तापी डेल्टा के स्थान पर ज्वारनदमुख बनाती हैं।<br>कारण (R): वे भ्रंश घाटियों से पश्चिम की ओर बहती हैं और अपने मुहानों तक अपेक्षाकृत कम अवसाद ले जाती हैं।` },
+    options: AR,
+    answer: 0,
+    explain: { en: `Both true, and R explains A: confined rift valleys over hard rocks and short, steep courses mean little silt deposition at the mouth, so tides keep the mouths open as estuaries. East-flowing rivers build large deltas.`, hi: `दोनों सही हैं और R, A की व्याख्या करता है: कठोर चट्टानों पर संकरी भ्रंश घाटियों और छोटे, तीव्र मार्ग के कारण मुहाने पर कम गाद जमती है, अतः ज्वार मुहानों को ज्वारनदमुख के रूप में खुला रखते हैं। पूर्ववाहिनी नदियाँ बड़े डेल्टा बनाती हैं।` }
+  },
+  {
+    id: 'g10-q9', unit: 'g10', topic: 'g10-t2', kind: 'practice',
+    q: { en: `The Chenab river is formed by the confluence of:`, hi: `चिनाब नदी किनके संगम से बनती है?` },
+    options: [ { en: `Bhagirathi and Alaknanda`, hi: `भागीरथी और अलकनंदा` }, { en: `Dibang and Lohit`, hi: `दिबांग और लोहित` }, { en: `Beas and Sutlej`, hi: `ब्यास और सतलुज` }, { en: `Chandra and Bhaga`, hi: `चंद्रा और भागा` } ],
+    answer: 3,
+    explain: { en: `Chandra and Bhaga meet at Tandi near Keylong (Himachal) to form the Chenab. Bhagirathi + Alaknanda = Ganga (Devprayag); Dibang and Lohit join the Siang to form the Brahmaputra; Beas joins the Sutlej at Harike.`, hi: `चंद्रा और भागा केलांग (हिमाचल) के पास तांडी में मिलकर चिनाब बनाती हैं। भागीरथी + अलकनंदा = गंगा (देवप्रयाग); दिबांग और लोहित सियांग से मिलकर ब्रह्मपुत्र बनाती हैं; ब्यास हरिके में सतलुज से मिलती है।` }
+  },
+  {
+    id: 'g10-q10', unit: 'g10', topic: 'g10-t2', kind: 'pyq',
+    q: { en: `Which one of the following lake–state pairs is NOT correctly matched?`, hi: `निम्नलिखित में से कौन-सा झील–राज्य युग्म सही सुमेलित नहीं है?` },
+    options: [ { en: `Wular — Jammu & Kashmir`, hi: `वुलर — जम्मू और कश्मीर` }, { en: `Chilika — Odisha`, hi: `चिल्का — ओडिशा` }, { en: `Loktak — Mizoram`, hi: `लोकटक — मिज़ोरम` }, { en: `Sambhar — Rajasthan`, hi: `सांभर — राजस्थान` } ],
+    answer: 2,
+    explain: { en: `Loktak lake, famous for floating phumdis and Keibul Lamjao National Park, is in Manipur, not Mizoram. The other three pairs are correct.`, hi: `तैरते फुमदी और केइबुल लामजाओ राष्ट्रीय उद्यान के लिए प्रसिद्ध लोकटक झील मणिपुर में है, मिज़ोरम में नहीं। बाकी तीनों युग्म सही हैं।` }
+  },
+  {
+    id: 'g10-q11', unit: 'g10', topic: 'g10-t3', kind: 'practice',
+    q: { en: `"Mango showers" — pre-monsoon rains that help the ripening of mangoes — occur mainly in:`, hi: `"आम्र वर्षा" — मानसून-पूर्व वर्षा जो आम पकने में सहायक होती है — मुख्यतः कहाँ होती है?` },
+    options: [ { en: `Punjab and Haryana`, hi: `पंजाब और हरियाणा` }, { en: `Kerala and coastal Karnataka`, hi: `केरल और तटीय कर्नाटक` }, { en: `West Bengal and Assam`, hi: `पश्चिम बंगाल और असम` }, { en: `Rajasthan and Gujarat`, hi: `राजस्थान और गुजरात` } ],
+    answer: 1,
+    explain: { en: `Mango showers are pre-monsoon showers of Kerala and coastal Karnataka. West Bengal and Assam get Kalbaisakhi/nor'westers; Punjab–Haryana get western disturbances in winter and loo in summer.`, hi: `आम्र वर्षा केरल और तटीय कर्नाटक की मानसून-पूर्व बौछारें हैं। पश्चिम बंगाल और असम में काल बैसाखी/नॉर्वेस्टर; पंजाब–हरियाणा में शीत ऋतु में पश्चिमी विक्षोभ और गर्मी में लू।` }
+  },
+  {
+    id: 'g10-q12', unit: 'g10', topic: 'g10-t3', kind: 'pyq',
+    q: { en: `Match List-I (Köppen climate type) with List-II (Region of India):<br>List-I: A. Amw  B. As  C. BWhw  D. Dfc<br>List-II: I. Arunachal Pradesh  II. Extreme western Rajasthan  III. Coromandel coast of Tamil Nadu  IV. West coast south of Goa`, hi: `सूची-I (कोपेन जलवायु प्रकार) को सूची-II (भारत का प्रदेश) से सुमेलित कीजिए:<br>सूची-I: A. Amw  B. As  C. BWhw  D. Dfc<br>सूची-II: I. अरुणाचल प्रदेश  II. सुदूर पश्चिमी राजस्थान  III. तमिलनाडु का कोरोमंडल तट  IV. गोवा के दक्षिण में पश्चिमी तट` },
+    options: [ 'A-III, B-IV, C-II, D-I', 'A-IV, B-III, C-I, D-II', 'A-IV, B-II, C-III, D-I', 'A-IV, B-III, C-II, D-I' ],
+    answer: 3,
+    explain: { en: `Amw (monsoon, short dry season) — west coast south of Goa; As (dry summer) — Coromandel coast; BWhw (hot desert) — extreme western Rajasthan; Dfc (cold humid winter) — Arunachal Pradesh.`, hi: `Amw (लघु शुष्क ऋतु वाला मानसून) — गोवा के दक्षिण में पश्चिमी तट; As (शुष्क ग्रीष्म) — कोरोमंडल तट; BWhw (उष्ण मरुस्थल) — सुदूर पश्चिमी राजस्थान; Dfc (ठंडी आर्द्र शीत ऋतु) — अरुणाचल प्रदेश।` }
+  },
+  {
+    id: 'g10-q13', unit: 'g10', topic: 'g10-t3', kind: 'pyq',
+    q: { en: `Assertion (A): The Coromandel coast of Tamil Nadu receives most of its rainfall during October–December.<br>Reason (R): The south-west monsoon brings its heaviest rainfall to the Tamil Nadu coast in July.`, hi: `अभिकथन (A): तमिलनाडु के कोरोमंडल तट पर अधिकांश वर्षा अक्टूबर–दिसंबर में होती है।<br>कारण (R): दक्षिण-पश्चिम मानसून तमिलनाडु तट पर सबसे भारी वर्षा जुलाई में करता है।` },
+    options: AR,
+    answer: 2,
+    explain: { en: `A is true — rain comes from the retreating/north-east monsoon in Oct–Dec. R is false — during the SW monsoon the Tamil Nadu coast lies in the rain-shadow of the Western Ghats and runs parallel to the Bay of Bengal winds, so it stays relatively dry.`, hi: `A सही है — वर्षा अक्टूबर–दिसंबर में लौटते/उत्तर-पूर्वी मानसून से होती है। R गलत है — दक्षिण-पश्चिम मानसून के समय तमिलनाडु तट पश्चिमी घाट की वृष्टि-छाया में रहता है और बंगाल की खाड़ी की पवनों के समानांतर है, इसलिए अपेक्षाकृत शुष्क रहता है।` }
+  },
+  {
+    id: 'g10-q14', unit: 'g10', topic: 'g10-t3', kind: 'practice',
+    q: { en: `An El Niño event in the Pacific Ocean is generally associated with which effect on India?`, hi: `प्रशांत महासागर में एल नीनो घटना का भारत पर सामान्यतः कौन-सा प्रभाव जुड़ा होता है?` },
+    options: [ { en: `Weaker monsoon and below-normal rainfall`, hi: `कमज़ोर मानसून और सामान्य से कम वर्षा` }, { en: `Stronger monsoon and floods everywhere`, hi: `प्रबल मानसून और हर जगह बाढ़` }, { en: `Early onset of monsoon over Kerala every time`, hi: `हर बार केरल पर मानसून का जल्दी आगमन` }, { en: `More western disturbances in summer`, hi: `गर्मियों में अधिक पश्चिमी विक्षोभ` } ],
+    answer: 0,
+    explain: { en: `El Niño (warming of the eastern Pacific) usually weakens the Indian monsoon, often causing droughts (though not in every El Niño year). It does not guarantee early onset, and western disturbances are mainly a winter feature.`, hi: `एल नीनो (पूर्वी प्रशांत का गर्म होना) सामान्यतः भारतीय मानसून को कमज़ोर करता है, प्रायः सूखा लाता है (हालाँकि हर एल नीनो वर्ष में नहीं)। यह जल्दी आगमन की गारंटी नहीं देता, और पश्चिमी विक्षोभ मुख्यतः शीत ऋतु की घटना है।` }
+  },
+  {
+    id: 'g10-q15', unit: 'g10', topic: 'g10-t4', kind: 'pyq',
+    q: { en: `Which one of the following is NOT a characteristic of black (regur) soil?`, hi: `निम्नलिखित में से कौन-सी काली (रेगुर) मृदा की विशेषता नहीं है?` },
+    options: [ { en: `It is formed from Deccan Trap basalt`, hi: `यह दक्कन ट्रैप बेसाल्ट से बनती है` }, { en: `It is rich in nitrogen and phosphorus`, hi: `यह नाइट्रोजन और फ़ॉस्फ़ोरस में समृद्ध है` }, { en: `It develops deep cracks when dry`, hi: `सूखने पर इसमें गहरी दरारें पड़ती हैं` }, { en: `It has high moisture-retaining capacity`, hi: `इसकी नमी धारण क्षमता अधिक है` } ],
+    answer: 1,
+    explain: { en: `Black soil is POOR in nitrogen, phosphorus and organic matter; it is rich in iron, lime, magnesium and potash. The other three statements are true features.`, hi: `काली मृदा नाइट्रोजन, फ़ॉस्फ़ोरस और जैव पदार्थ में निर्धन है; यह लोहा, चूना, मैग्नीशियम और पोटाश में समृद्ध है। बाकी तीन कथन सही विशेषताएँ हैं।` }
+  },
+  {
+    id: 'g10-q16', unit: 'g10', topic: 'g10-t4', kind: 'pyq',
+    q: { en: `Match List-I (Soil) with List-II (Feature):<br>List-I: A. Black  B. Laterite  C. Saline-alkaline  D. Red<br>List-II: I. Colour due to iron oxide  II. Reclaimed by gypsum  III. Formed by intense leaching  IV. Self-ploughing`, hi: `सूची-I (मृदा) को सूची-II (विशेषता) से सुमेलित कीजिए:<br>सूची-I: A. काली  B. लैटेराइट  C. लवणीय-क्षारीय  D. लाल<br>सूची-II: I. लौह ऑक्साइड के कारण रंग  II. जिप्सम से सुधार  III. तीव्र निक्षालन से निर्मित  IV. स्वतः जुताई` },
+    options: [ 'A-III, B-IV, C-II, D-I', 'A-IV, B-III, C-I, D-II', 'A-IV, B-III, C-II, D-I', 'A-IV, B-II, C-III, D-I' ],
+    answer: 2,
+    explain: { en: `Black — self-ploughing (swells and cracks); laterite — leaching under heavy rain; saline-alkaline (reh, kallar, usar) — reclaimed with gypsum; red — colour from iron oxide.`, hi: `काली — स्वतः जुताई (फूलना और दरारें); लैटेराइट — भारी वर्षा में निक्षालन; लवणीय-क्षारीय (रेह, कल्लर, ऊसर) — जिप्सम से सुधार; लाल — लौह ऑक्साइड से रंग।` }
+  },
+  {
+    id: 'g10-q17', unit: 'g10', topic: 'g10-t4', kind: 'practice',
+    q: { en: `The mangrove forests of the Sundarbans are named after which characteristic tree?`, hi: `सुंदरबन के मैंग्रोव वनों का नाम किस विशिष्ट वृक्ष पर पड़ा है?` },
+    options: [ { en: `Sal`, hi: `साल` }, { en: `Teak`, hi: `सागौन` }, { en: `Deodar`, hi: `देवदार` }, { en: `Sundari`, hi: `सुंदरी` } ],
+    answer: 3,
+    explain: { en: `The sundari tree gives the Sundarbans its name. Sal and teak are tropical deciduous trees; deodar is a Himalayan conifer.`, hi: `सुंदरी वृक्ष से सुंदरबन का नाम पड़ा। साल और सागौन उष्णकटिबंधीय पर्णपाती वृक्ष हैं; देवदार हिमालयी शंकुधारी है।` }
+  },
+  {
+    id: 'g10-q18', unit: 'g10', topic: 'g10-t5', kind: 'pyq',
+    q: { en: `Match List-I (Mine) with List-II (Mineral):<br>List-I: A. Bailadila  B. Khetri  C. Koderma  D. Zawar<br>List-II: I. Lead–zinc  II. Mica  III. Copper  IV. Iron ore`, hi: `सूची-I (खदान) को सूची-II (खनिज) से सुमेलित कीजिए:<br>सूची-I: A. बैलाडीला  B. खेतड़ी  C. कोडरमा  D. ज़ावर<br>सूची-II: I. सीसा–जस्ता  II. अभ्रक  III. ताँबा  IV. लौह अयस्क` },
+    options: [ 'A-IV, B-III, C-II, D-I', 'A-III, B-IV, C-II, D-I', 'A-IV, B-III, C-I, D-II', 'A-IV, B-II, C-III, D-I' ],
+    answer: 0,
+    explain: { en: `Bailadila (Chhattisgarh) — iron ore; Khetri (Rajasthan) — copper; Koderma (Jharkhand) — mica; Zawar (Rajasthan) — lead–zinc.`, hi: `बैलाडीला (छत्तीसगढ़) — लौह अयस्क; खेतड़ी (राजस्थान) — ताँबा; कोडरमा (झारखंड) — अभ्रक; ज़ावर (राजस्थान) — सीसा–जस्ता।` }
+  },
+  {
+    id: 'g10-q19', unit: 'g10', topic: 'g10-t5', kind: 'pyq',
+    q: { en: `Arrange the following in chronological order:<br>A. Discovery of oil at Mumbai High<br>B. Start of Digboi refinery<br>C. Commissioning of Tarapur atomic power station<br>D. Establishment of TISCO at Jamshedpur`, hi: `निम्नलिखित को कालक्रम में व्यवस्थित कीजिए:<br>A. मुंबई हाई में तेल की खोज<br>B. डिगबोई रिफ़ाइनरी का आरंभ<br>C. तारापुर परमाणु बिजलीघर का प्रारंभ<br>D. जमशेदपुर में टिस्को की स्थापना` },
+    options: [ 'B, C, D, A', 'B, D, C, A', 'D, B, C, A', 'B, D, A, C' ],
+    answer: 1,
+    explain: { en: `Digboi refinery (1901) → TISCO (1907) → Tarapur (1969) → Mumbai High oil discovery (1974).`, hi: `डिगबोई रिफ़ाइनरी (1901) → टिस्को (1907) → तारापुर (1969) → मुंबई हाई में तेल की खोज (1974)।` }
+  },
+  {
+    id: 'g10-q20', unit: 'g10', topic: 'g10-t5', kind: 'practice',
+    q: { en: `India's largest coking coal field is:`, hi: `भारत का सबसे बड़ा कोकिंग कोयला क्षेत्र है:` },
+    options: [ { en: `Raniganj`, hi: `रानीगंज` }, { en: `Jharia`, hi: `झरिया` }, { en: `Singareni`, hi: `सिंगरेनी` }, { en: `Talcher`, hi: `तालचेर` } ],
+    answer: 1,
+    explain: { en: `Jharia (Damodar valley, Jharkhand) is the main store of coking coal for steel plants. Raniganj is also in the Damodar valley (West Bengal); Singareni (Telangana) and Talcher (Odisha) mainly supply non-coking/thermal coal.`, hi: `झरिया (दामोदर घाटी, झारखंड) इस्पात संयंत्रों के लिए कोकिंग कोयले का मुख्य भंडार है। रानीगंज भी दामोदर घाटी (पश्चिम बंगाल) में है; सिंगरेनी (तेलंगाना) और तालचेर (ओडिशा) मुख्यतः गैर-कोकिंग/तापीय कोयला देते हैं।` }
+  },
+  {
+    id: 'g10-q21', unit: 'g10', topic: 'g10-t9', kind: 'practice',
+    q: { en: `The Damodar Valley Corporation (1948) was modelled on:`, hi: `दामोदर घाटी निगम (1948) किसके आदर्श पर बनाया गया?` },
+    options: [ { en: `Hoover Dam project of Colorado`, hi: `कोलोराडो की हूवर बाँध परियोजना` }, { en: `Aswan High Dam of Egypt`, hi: `मिस्र का असवान उच्च बाँध` }, { en: `Three Gorges project of China`, hi: `चीन की थ्री गॉर्जेस परियोजना` }, { en: `Tennessee Valley Authority of the USA`, hi: `अमेरिका का टेनेसी घाटी प्राधिकरण` } ],
+    answer: 3,
+    explain: { en: `DVC, India's first multipurpose river valley project, was based on the Tennessee Valley Authority (1933), an integrated regional development model. The Aswan and Three Gorges dams came later; Hoover Dam is a single dam, not a regional authority.`, hi: `भारत की पहली बहुउद्देशीय नदी घाटी परियोजना DVC, टेनेसी घाटी प्राधिकरण (1933) — एक समन्वित प्रादेशिक विकास मॉडल — पर आधारित थी। असवान और थ्री गॉर्जेस बाद में बने; हूवर एक अकेला बाँध है, प्रादेशिक प्राधिकरण नहीं।` }
+  },
+  {
+    id: 'g10-q22', unit: 'g10', topic: 'g10-t6', kind: 'pyq',
+    q: { en: `The Planning Commission divided India into how many agro-climatic regions?`, hi: `योजना आयोग ने भारत को कितने कृषि-जलवायु प्रदेशों में बाँटा?` },
+    options: [ '20', '127', '15', '8' ],
+    answer: 2,
+    explain: { en: `Planning Commission (1988–89) — 15 agro-climatic regions. 127 is the number of ICAR's NARP agro-climatic zones; 20 is NBSS&LUP's agro-ecological regions; 8 is ICAR's soil groups.`, hi: `योजना आयोग (1988–89) — 15 कृषि-जलवायु प्रदेश। 127 ICAR के NARP कृषि-जलवायु क्षेत्रों की संख्या है; 20 NBSS&LUP के कृषि-पारिस्थितिक प्रदेश; 8 ICAR के मृदा समूह।` }
+  },
+  {
+    id: 'g10-q23', unit: 'g10', topic: 'g10-t6', kind: 'pyq',
+    q: { en: `Which one of the following is NOT one of the Planning Commission's 15 agro-climatic regions?`, hi: `निम्नलिखित में से कौन-सा योजना आयोग के 15 कृषि-जलवायु प्रदेशों में से नहीं है?` },
+    options: [ { en: `Trans-Gangetic Plains Region`, hi: `ट्रांस-गंगा मैदान प्रदेश` }, { en: `Western Dry Region`, hi: `पश्चिमी शुष्क प्रदेश` }, { en: `Islands Region`, hi: `द्वीप प्रदेश` }, { en: `North-Eastern Hills Region`, hi: `उत्तर-पूर्वी पहाड़ी प्रदेश` } ],
+    answer: 3,
+    explain: { en: `There is no separate "North-Eastern Hills Region" — the North-east falls mainly in the Eastern Himalayan Region. Trans-Gangetic Plains, Western Dry and Islands are all among the 15.`, hi: `कोई अलग "उत्तर-पूर्वी पहाड़ी प्रदेश" नहीं है — उत्तर-पूर्व मुख्यतः पूर्वी हिमालयी प्रदेश में आता है। ट्रांस-गंगा मैदान, पश्चिमी शुष्क और द्वीप — तीनों 15 में शामिल हैं।` }
+  },
+  {
+    id: 'g10-q24', unit: 'g10', topic: 'g10-t6', kind: 'pyq',
+    q: { en: `Match List-I (Crop) with List-II (Leading producing state):<br>List-I: A. Tea  B. Coffee  C. Natural rubber  D. Jute<br>List-II: I. West Bengal  II. Kerala  III. Karnataka  IV. Assam`, hi: `सूची-I (फ़सल) को सूची-II (अग्रणी उत्पादक राज्य) से सुमेलित कीजिए:<br>सूची-I: A. चाय  B. कॉफ़ी  C. प्राकृतिक रबर  D. जूट<br>सूची-II: I. पश्चिम बंगाल  II. केरल  III. कर्नाटक  IV. असम` },
+    options: [ 'A-I, B-III, C-II, D-IV', 'A-IV, B-II, C-III, D-I', 'A-IV, B-III, C-I, D-II', 'A-IV, B-III, C-II, D-I' ],
+    answer: 3,
+    explain: { en: `Tea — Assam; coffee — Karnataka; natural rubber — Kerala; jute — West Bengal. Option 2 swaps Karnataka and Kerala; option 1 swaps Assam and West Bengal (both grow tea, but Assam leads; WB leads jute).`, hi: `चाय — असम; कॉफ़ी — कर्नाटक; प्राकृतिक रबर — केरल; जूट — पश्चिम बंगाल। दूसरा विकल्प कर्नाटक और केरल को उलटता है; पहला असम और पश्चिम बंगाल को (दोनों चाय उगाते हैं, पर असम अग्रणी है; जूट में प. बंगाल अग्रणी)।` }
+  },
+  {
+    id: 'g10-q25', unit: 'g10', topic: 'g10-t7', kind: 'practice',
+    q: { en: `The Rourkela steel plant was set up with the collaboration of:`, hi: `राउरकेला इस्पात संयंत्र किसके सहयोग से स्थापित हुआ?` },
+    options: [ { en: `West Germany`, hi: `पश्चिम जर्मनी` }, { en: `USSR`, hi: `सोवियत संघ` }, { en: `United Kingdom`, hi: `ब्रिटेन` }, { en: `Japan`, hi: `जापान` } ],
+    answer: 0,
+    explain: { en: `Rourkela (Odisha) — West Germany. Bhilai and Bokaro — USSR. Durgapur — United Kingdom.`, hi: `राउरकेला (ओडिशा) — पश्चिम जर्मनी। भिलाई और बोकारो — सोवियत संघ। दुर्गापुर — ब्रिटेन।` }
+  },
+  {
+    id: 'g10-q26', unit: 'g10', topic: 'g10-t7', kind: 'pyq',
+    q: { en: `Arrange the following in chronological order:<br>A. New Industrial Policy (liberalisation)<br>B. Establishment of TISCO, Jamshedpur<br>C. First jute mill at Rishra<br>D. First successful cotton mill at Mumbai`, hi: `निम्नलिखित को कालक्रम में व्यवस्थित कीजिए:<br>A. नई औद्योगिक नीति (उदारीकरण)<br>B. टिस्को, जमशेदपुर की स्थापना<br>C. रिशरा में पहली जूट मिल<br>D. मुंबई में पहली सफल सूती मिल` },
+    options: [ 'C, D, B, A', 'D, B, C, A', 'D, C, B, A', 'D, C, A, B' ],
+    answer: 2,
+    explain: { en: `Cotton mill, Mumbai (1854) → jute mill, Rishra (1855) → TISCO (1907) → New Industrial Policy (1991). The cotton and jute mills are only a year apart — cotton came first.`, hi: `सूती मिल, मुंबई (1854) → जूट मिल, रिशरा (1855) → टिस्को (1907) → नई औद्योगिक नीति (1991)। सूती और जूट मिलें केवल एक वर्ष के अंतर पर हैं — सूती पहले आई।` }
+  },
+  {
+    id: 'g10-q27', unit: 'g10', topic: 'g10-t8', kind: 'pyq',
+    q: { en: `According to Census 2011, the sex ratio of India (females per 1,000 males) is:`, hi: `जनगणना 2011 के अनुसार भारत का लिंगानुपात (प्रति 1,000 पुरुषों पर स्त्रियाँ) है:` },
+    options: [ '943', '933', '940', '919' ],
+    answer: 0,
+    explain: { en: `Census 2011: overall sex ratio 943. 933 was the 2001 figure; 919 is the 2011 child sex ratio (0–6 years); 940 was the provisional (not final) 2011 figure.`, hi: `जनगणना 2011: समग्र लिंगानुपात 943। 933 वर्ष 2001 का आँकड़ा था; 919 वर्ष 2011 का शिशु लिंगानुपात (0–6 वर्ष) है; 940 वर्ष 2011 का अनंतिम (अंतिम नहीं) आँकड़ा था।` }
+  },
+  {
+    id: 'g10-q28', unit: 'g10', topic: 'g10-t8', kind: 'pyq',
+    q: { en: `Which state had the highest population density according to Census 2011?`, hi: `जनगणना 2011 के अनुसार किस राज्य का जनसंख्या घनत्व सर्वाधिक था?` },
+    options: [ { en: `West Bengal`, hi: `पश्चिम बंगाल` }, { en: `Kerala`, hi: `केरल` }, { en: `Uttar Pradesh`, hi: `उत्तर प्रदेश` }, { en: `Bihar`, hi: `बिहार` } ],
+    answer: 3,
+    explain: { en: `Bihar — 1,106 persons/km² (highest). West Bengal is second; Kerala and UP follow. UP has the largest population, but not the highest density.`, hi: `बिहार — 1,106 व्यक्ति/किमी² (सर्वाधिक)। पश्चिम बंगाल दूसरे स्थान पर; फिर केरल और उ.प्र.। उ.प्र. की जनसंख्या सबसे अधिक है, पर घनत्व सर्वाधिक नहीं।` }
+  },
+  {
+    id: 'g10-q29', unit: 'g10', topic: 'g10-t8', kind: 'pyq',
+    q: { en: `Assertion (A): The year 1921 is called the "year of great divide" in India's demographic history.<br>Reason (R): The first synchronous census of India was conducted in 1881.`, hi: `अभिकथन (A): भारत के जनांकिकीय इतिहास में वर्ष 1921 को "महाविभाजन वर्ष" कहा जाता है।<br>कारण (R): भारत की पहली समकालिक जनगणना 1881 में हुई।` },
+    options: AR,
+    answer: 1,
+    explain: { en: `Both statements are true, but R does not explain A. 1921 is the "great divide" because 1911–21 was the last decade of population decline; after 1921 the population has grown continuously.`, hi: `दोनों कथन सही हैं, पर R, A की व्याख्या नहीं करता। 1921 "महाविभाजन" इसलिए है क्योंकि 1911–21 जनसंख्या घटने वाला अंतिम दशक था; 1921 के बाद जनसंख्या लगातार बढ़ी है।` }
+  },
+  {
+    id: 'g10-q30', unit: 'g10', topic: 'g10-t9', kind: 'pyq',
+    q: { en: `Match List-I (Port) with List-II (Feature):<br>List-I: A. Deendayal (Kandla)  B. Visakhapatnam  C. Kochi  D. Kolkata<br>List-II: I. Riverine port with silting problem  II. Natural harbour on a lagoon  III. Deepest land-locked harbour  IV. Tidal port`, hi: `सूची-I (पत्तन) को सूची-II (विशेषता) से सुमेलित कीजिए:<br>सूची-I: A. दीनदयाल (कांडला)  B. विशाखापत्तनम  C. कोच्चि  D. कोलकाता<br>सूची-II: I. गाद की समस्या वाला नदीय पत्तन  II. लैगून पर प्राकृतिक पोताश्रय  III. सबसे गहरा स्थल-रुद्ध पोताश्रय  IV. ज्वारीय पत्तन` },
+    options: [ 'A-III, B-IV, C-II, D-I', 'A-IV, B-III, C-I, D-II', 'A-IV, B-III, C-II, D-I', 'A-II, B-III, C-IV, D-I' ],
+    answer: 2,
+    explain: { en: `Kandla — tidal port in the Gulf of Kachchh; Visakhapatnam — deepest land-locked, protected harbour; Kochi — natural harbour at the Vembanad lagoon; Kolkata — riverine port on the Hugli with heavy silting.`, hi: `कांडला — कच्छ की खाड़ी में ज्वारीय पत्तन; विशाखापत्तनम — सबसे गहरा स्थल-रुद्ध, सुरक्षित पोताश्रय; कोच्चि — वेम्बनाड लैगून पर प्राकृतिक पोताश्रय; कोलकाता — हुगली पर भारी गाद वाला नदीय पत्तन।` }
+  }
+  );
+})();
