@@ -597,3 +597,338 @@ Object.assign(window.NETDATA.extra, {
     ]
   }
 });
+
+Object.assign(window.NETDATA.extra, {
+  'g2-t5': {
+    level: 2,
+    minutes: 40,
+    before: {
+      en: `Recall the Coriolis force (Topic 3) and cold and warm fronts (Topic 4). Tropical cyclones need the first; temperate cyclones are built from the second.`,
+      hi: `कोरिऑलिस बल (टॉपिक 3) और ठंडे व गरम वाताग्र (टॉपिक 4) याद करें। उष्णकटिबंधीय चक्रवातों को पहले की ज़रूरत है; शीतोष्ण चक्रवात दूसरे से बनते हैं।`
+    },
+    goals: [
+      { en: `Explain wind direction in cyclones and anticyclones in each hemisphere.`, hi: `दोनों गोलार्धों में चक्रवात और प्रतिचक्रवात में पवन दिशा समझा सकें।` },
+      { en: `List the conditions for tropical cyclones and draw their structure.`, hi: `उष्णकटिबंधीय चक्रवात बनने की दशाएँ बता सकें और उसकी संरचना बना सकें।` },
+      { en: `Describe the life cycle of a temperate cyclone (polar front theory).`, hi: `शीतोष्ण चक्रवात का जीवन चक्र (ध्रुवीय वाताग्र सिद्धांत) बता सकें।` },
+      { en: `Compare tropical and temperate cyclones point by point.`, hi: `उष्णकटिबंधीय और शीतोष्ण चक्रवातों की बिंदुवार तुलना कर सकें।` }
+    ],
+    steps: [
+      {
+        title: { en: `Two very different storms`, hi: `दो बहुत अलग तूफ़ान` },
+        body: {
+          en: `<p>Every few years a powerful cyclone from the Bay of Bengal strikes the coast of Odisha, Andhra Pradesh or West Bengal with fierce winds and a wall of sea water. Every winter, gentle "western disturbances" bring rain to Punjab and snow to Kashmir. Both are <b>cyclones</b> — areas of low pressure with winds spiralling inward — but they are born in completely different ways. In a cyclone, winds blow <b>anticlockwise in the northern hemisphere</b> and clockwise in the southern (Diagram 3). The opposite system, a high with winds spiralling outward (clockwise in the north), is an <b>anticyclone</b>, usually bringing calm, fair weather.</p>`,
+          hi: `<p>हर कुछ वर्षों में बंगाल की खाड़ी से एक शक्तिशाली चक्रवात ओडिशा, आंध्र प्रदेश या पश्चिम बंगाल के तट पर प्रचंड पवनों और समुद्री जल की दीवार के साथ टकराता है। हर शीत ऋतु में हल्के "पश्चिमी विक्षोभ" पंजाब में वर्षा और कश्मीर में हिमपात लाते हैं। दोनों <b>चक्रवात</b> हैं — निम्न दाब के क्षेत्र जिनमें पवनें अंदर की ओर घूमती हैं — पर उनका जन्म बिल्कुल अलग तरीके से होता है। चक्रवात में पवनें <b>उत्तरी गोलार्ध में वामावर्त (anticlockwise)</b> और दक्षिणी में दक्षिणावर्त चलती हैं (चित्र 3)। विपरीत तंत्र, जिसमें उच्च दाब से पवनें बाहर की ओर घूमती हैं (उत्तर में दक्षिणावर्त), <b>प्रतिचक्रवात</b> है, जो प्रायः शांत, साफ़ मौसम लाता है।</p>`
+        }
+      },
+      {
+        title: { en: `Recipe for a tropical cyclone`, hi: `उष्णकटिबंधीय चक्रवात की विधि` },
+        body: {
+          en: `<p>A tropical cyclone is a heat engine fuelled by <b>latent heat</b> released when water vapour condenses. So it needs: (1) a large area of <b>warm sea</b>, with surface temperature above about <b>26.5–27°C</b>; (2) enough <b>Coriolis force</b> to start the spin — that is why they almost never form within about <b>5° of the equator</b>, where Coriolis is nearly zero; (3) <b>weak vertical wind shear</b>, so the storm’s tower is not torn apart; (4) a <b>pre-existing low or disturbance</b>; and (5) <b>divergence aloft</b> to pump air out at the top. Remove the warm water — by moving over land or cold sea — and the engine runs out of fuel and dies.</p>`,
+          hi: `<p>उष्णकटिबंधीय चक्रवात एक ऊष्मा इंजन है जिसका ईंधन जलवाष्प के संघनन से मुक्त <b>गुप्त ऊष्मा</b> है। इसलिए इसे चाहिए: (1) <b>गरम सागर</b> का बड़ा क्षेत्र, सतही तापमान लगभग <b>26.5–27°C</b> से अधिक; (2) घूर्णन शुरू करने के लिए पर्याप्त <b>कोरिऑलिस बल</b> — इसीलिए ये भूमध्य रेखा के लगभग <b>5° के भीतर</b> लगभग कभी नहीं बनते, जहाँ कोरिऑलिस लगभग शून्य है; (3) <b>कमज़ोर ऊर्ध्वाधर पवन अपरूपण (wind shear)</b>, ताकि तूफ़ान का स्तंभ फटे नहीं; (4) <b>पहले से मौजूद निम्न दाब या विक्षोभ</b>; और (5) शीर्ष पर वायु बाहर निकालने के लिए <b>ऊपरी अपसरण</b>। गरम जल हटा दीजिए — स्थल या ठंडे सागर पर जाकर — तो इंजन का ईंधन खत्म और चक्रवात समाप्त।</p>`
+        }
+      },
+      {
+        title: { en: `Inside a tropical cyclone`, hi: `उष्णकटिबंधीय चक्रवात के अंदर` },
+        body: {
+          en: `<p>Look at Diagram 1. Near the sea surface, moist air spirals <b>inward</b> towards the centre. Close to the centre it rises violently in a ring of towering clouds — the <b>eye wall</b>, where winds are strongest and rain heaviest. At the top, air flows <b>outward</b>. In the very centre is the <b>eye</b>: a calm area of <b>sinking air</b> with light winds and often clear sky. People who experience the eye passing overhead sometimes think the storm is over — then the other side of the eye wall arrives with winds from the opposite direction. Further out, <b>spiral rain bands</b> bring bursts of heavy rain and gusts.</p>`,
+          hi: `<p>चित्र 1 देखिए। समुद्र सतह के पास नम वायु केंद्र की ओर <b>अंदर</b> घूमती है। केंद्र के पास वह ऊँचे बादलों के एक वलय में तेज़ी से ऊपर उठती है — <b>अक्षु भित्ति (eye wall)</b>, जहाँ पवन सबसे तेज़ और वर्षा सबसे भारी होती है। शीर्ष पर वायु <b>बाहर</b> बहती है। ठीक केंद्र में <b>अक्षु (eye)</b> है: <b>नीचे बैठती वायु</b> का शांत क्षेत्र, हल्की पवन और प्रायः साफ़ आकाश। जिनके ऊपर से अक्षु गुज़रती है, वे कभी-कभी सोचते हैं कि तूफ़ान खत्म हो गया — फिर अक्षु भित्ति का दूसरा भाग विपरीत दिशा की पवनों के साथ आ जाता है। बाहर की ओर <b>सर्पिल वर्षा पट्टियाँ</b> भारी वर्षा और झोंकों के दौर लाती हैं।</p>`
+        }
+      },
+      {
+        title: { en: `Damage, names and seasons`, hi: `क्षति, नाम और ऋतुएँ` },
+        body: {
+          en: `<p>Cyclones damage by wind, by very heavy rain and floods, and above all by <b>storm surge</b> — a dome of sea water pushed onto low coasts, which causes most deaths. The same kind of storm has different names: <b>hurricane</b> (Atlantic, Caribbean, eastern Pacific), <b>typhoon</b> (western Pacific, China Sea), <b>cyclone</b> (Indian Ocean) and <b>willy-willy</b> (old name in north-west Australia). In the North Indian Ocean they peak in the <b>pre-monsoon (April–May)</b> and <b>post-monsoon (October–December)</b> seasons, and the <b>Bay of Bengal</b> gets many more than the Arabian Sea. Names for each storm are taken in turn from a list prepared by the countries of the region.</p>`,
+          hi: `<p>चक्रवात पवन से, अति भारी वर्षा और बाढ़ से, और सबसे बढ़कर <b>तूफ़ानी महोर्मि (storm surge)</b> से क्षति करते हैं — निचले तटों पर धकेला गया समुद्री जल का उभार, जिससे सबसे अधिक मौतें होती हैं। एक ही प्रकार के तूफ़ान के अलग नाम हैं: <b>हरिकेन</b> (अटलांटिक, कैरिबियन, पूर्वी प्रशांत), <b>टाइफ़ून</b> (पश्चिमी प्रशांत, चीन सागर), <b>साइक्लोन</b> (हिंद महासागर) और <b>विली-विली</b> (उत्तर-पश्चिम ऑस्ट्रेलिया का पुराना नाम)। उत्तरी हिंद महासागर में ये <b>मानसून-पूर्व (अप्रैल–मई)</b> और <b>मानसून-पश्चात (अक्टूबर–दिसंबर)</b> ऋतुओं में चरम पर होते हैं, और <b>बंगाल की खाड़ी</b> में अरब सागर से कहीं अधिक आते हैं। हर तूफ़ान का नाम क्षेत्र के देशों द्वारा तैयार सूची से बारी-बारी लिया जाता है।</p>`
+        }
+      },
+      {
+        title: { en: `Temperate cyclones: waves on the polar front`, hi: `शीतोष्ण चक्रवात: ध्रुवीय वाताग्र पर लहरें` },
+        body: {
+          en: `<p>Between about <b>35° and 65°</b> latitude, cold polar air and warm tropical air meet along the <b>polar front</b>. The Bergen school (Bjerknes) explained how a cyclone grows there (Diagram 2). (1) The front is <b>stationary</b>, with winds blowing in opposite directions on either side. (2) A small <b>wave</b> or kink forms; warm air pushes poleward and cold air pushes equatorward. (3) In the <b>mature</b> stage a low centre forms at the tip, with a <b>warm front</b> ahead and a <b>cold front</b> behind, and a <b>warm sector</b> between them. (4) The faster cold front catches up with the warm front — <b>occlusion</b> — lifting the warm air off the ground. (5) Cut off from its warm air supply, the cyclone <b>dissipates</b>.</p>`,
+          hi: `<p>लगभग <b>35° और 65°</b> अक्षांशों के बीच ठंडी ध्रुवीय वायु और गरम उष्णकटिबंधीय वायु <b>ध्रुवीय वाताग्र</b> पर मिलती हैं। बर्गेन संप्रदाय (ब्यर्कनेस) ने समझाया कि वहाँ चक्रवात कैसे बढ़ता है (चित्र 2)। (1) वाताग्र <b>स्थिर</b> है, दोनों ओर विपरीत दिशा में पवनें। (2) एक छोटी <b>लहर</b> या मोड़ बनता है; गरम वायु ध्रुव की ओर और ठंडी वायु भूमध्य रेखा की ओर धकेलती है। (3) <b>प्रौढ़</b> अवस्था में शीर्ष पर निम्न दाब केंद्र बनता है, आगे <b>गरम वाताग्र</b> और पीछे <b>ठंडा वाताग्र</b>, और उनके बीच <b>गरम क्षेत्र (warm sector)</b>। (4) तेज़ ठंडा वाताग्र गरम वाताग्र को पकड़ लेता है — <b>अधिविष्टन (occlusion)</b> — और गरम वायु धरातल से ऊपर उठ जाती है। (5) गरम वायु की आपूर्ति कटने से चक्रवात <b>समाप्त</b> हो जाता है।</p>`
+        }
+      },
+      {
+        title: { en: `Tropical versus temperate`, hi: `उष्णकटिबंधीय बनाम शीतोष्ण` },
+        body: {
+          en: `<p>Compare the two point by point. <b>Origin</b>: tropical — warm ocean, latent heat, no fronts; temperate — meeting of air masses along fronts. <b>Where</b>: tropical forms only over warm seas and dies over land; temperate forms over both land and sea. <b>Size</b>: temperate cyclones are much larger. <b>Movement</b>: tropical ones move westward with the trades and often curve poleward; temperate ones move <b>west to east</b> with the westerlies. <b>Weather</b>: tropical — violent winds, torrential rain, storm surge; temperate — changeable weather over several days as fronts pass. India’s <b>western disturbances</b> are temperate systems from the Mediterranean region; their winter rain is valuable for the rabi wheat crop.</p>`,
+          hi: `<p>दोनों की बिंदुवार तुलना कीजिए। <b>उत्पत्ति</b>: उष्णकटिबंधीय — गरम महासागर, गुप्त ऊष्मा, कोई वाताग्र नहीं; शीतोष्ण — वाताग्रों पर वायुराशियों का मिलन। <b>कहाँ</b>: उष्णकटिबंधीय केवल गरम सागरों पर बनता है और स्थल पर समाप्त होता है; शीतोष्ण स्थल और सागर दोनों पर बनता है। <b>आकार</b>: शीतोष्ण चक्रवात बहुत बड़े होते हैं। <b>गति</b>: उष्णकटिबंधीय व्यापारिक पवनों के साथ पश्चिम की ओर चलते हैं और प्रायः ध्रुव की ओर मुड़ते हैं; शीतोष्ण पछुआ के साथ <b>पश्चिम से पूर्व</b> चलते हैं। <b>मौसम</b>: उष्णकटिबंधीय — प्रचंड पवन, मूसलाधार वर्षा, तूफ़ानी महोर्मि; शीतोष्ण — वाताग्रों के गुज़रने से कई दिनों तक बदलता मौसम। भारत के <b>पश्चिमी विक्षोभ</b> भूमध्यसागरीय क्षेत्र से आने वाले शीतोष्ण तंत्र हैं; उनकी शीतकालीन वर्षा रबी गेहूँ के लिए मूल्यवान है।</p>`
+        }
+      },
+      {
+        title: { en: `Tornadoes and the exam summary`, hi: `टॉरनेडो और परीक्षा सार` },
+        body: {
+          en: `<p>A <b>tornado</b> is tiny compared with a cyclone — tens to hundreds of metres across — but it is the most violent storm on Earth, a funnel of spinning air dropping from a thunderstorm. It is common in the Great Plains of the USA ("Tornado Alley"); over water it is called a waterspout. Exam summary: anticlockwise in the north, clockwise in the south; tropical cyclones need warm sea above about 26.5–27°C and Coriolis force, so none within about 5° of the equator (both statements true and the reason explains it); eye calm, eye wall strongest; storm surge kills most; temperate cyclones are frontal, larger and move west to east. Draw Diagram 1 for tropical and Diagram 2 for temperate cyclones.</p>`,
+          hi: `<p><b>टॉरनेडो</b> चक्रवात की तुलना में बहुत छोटा है — दसियों से सैकड़ों मीटर चौड़ा — पर पृथ्वी का सबसे प्रचंड तूफ़ान है, गरज-मेघ से नीचे लटकती घूमती वायु की कीप। यह संयुक्त राज्य अमेरिका के ग्रेट प्लेन्स ("टॉरनेडो गली") में आम है; जल पर इसे जल-स्तंभ (waterspout) कहते हैं। परीक्षा सार: उत्तर में वामावर्त, दक्षिण में दक्षिणावर्त; उष्णकटिबंधीय चक्रवात को लगभग 26.5–27°C से गरम सागर और कोरिऑलिस बल चाहिए, इसलिए भूमध्य रेखा के लगभग 5° के भीतर नहीं बनते (दोनों कथन सही और कारण सही व्याख्या); अक्षु शांत, अक्षु भित्ति सबसे प्रचंड; सबसे अधिक मौतें तूफ़ानी महोर्मि से; शीतोष्ण चक्रवात वाताग्री, बड़े और पश्चिम से पूर्व चलने वाले। उष्णकटिबंधीय के लिए चित्र 1 और शीतोष्ण के लिए चित्र 2 बनाइए।</p>`
+        }
+      }
+    ],
+    diagrams: [
+      {
+        title: { en: `Structure of a tropical cyclone`, hi: `उष्णकटिबंधीय चक्रवात की संरचना` },
+        svg: `<svg class="dg" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+<rect class="f7" x="8" y="220" width="384" height="32"/>
+<path class="f6" d="M140 218 L146 85 Q150 50 186 48 L186 218 Z"/><path class="ln" d="M140 218 L146 85 Q150 50 186 48 L186 218"/>
+<path class="f6" d="M260 218 L254 85 Q250 50 214 48 L214 218 Z"/><path class="ln" d="M260 218 L254 85 Q250 50 214 48 L214 218"/>
+<path class="f6" d="M60 218 Q62 140 90 130 Q118 140 120 218 Z"/><path class="f6" d="M280 218 Q282 140 310 130 Q338 140 340 218 Z"/>
+<line class="cool" x1="40" y1="206" x2="135" y2="206" marker-end="url(#arr)"/><line class="cool" x1="360" y1="206" x2="265" y2="206" marker-end="url(#arr)"/>
+<line class="hot" x1="166" y1="200" x2="166" y2="80" marker-end="url(#arr)"/><line class="hot" x1="234" y1="200" x2="234" y2="80" marker-end="url(#arr)"/>
+<line class="ln" x1="175" y1="30" x2="70" y2="30" marker-end="url(#arr)"/><line class="ln" x1="225" y1="30" x2="330" y2="30" marker-end="url(#arr)"/>
+<line class="dash" x1="200" y1="60" x2="200" y2="120" marker-end="url(#arr)"/>
+<text class="tb" x="200" y="145" text-anchor="middle">Eye</text>
+<text class="ts" x="96" y="56" text-anchor="middle">Eye wall</text><text class="ts" x="96" y="70" text-anchor="middle">strongest winds</text>
+<line class="ln2" x1="118" y1="74" x2="146" y2="100"/>
+<text class="ts" x="310" y="120" text-anchor="middle">Rain bands</text>
+<text class="ts" x="60" y="198" text-anchor="middle">Inflow</text>
+<text class="ts" x="120" y="22" text-anchor="middle">Outflow</text><text class="ts" x="280" y="22" text-anchor="middle">Outflow</text>
+<text class="ts" x="200" y="240" text-anchor="middle">Eye: calm, sinking air</text>
+<text class="ts" x="330" y="240" text-anchor="middle">Warm sea &gt;26.5°C</text>
+</svg>`,
+        caption: {
+          en: `Moist air spirals inward at the surface, rises in the eye wall (strongest winds, heaviest rain) and flows out at the top. Air sinks in the calm eye. Spiral rain bands lie further out.`,
+          hi: `सतह पर नम वायु अंदर की ओर घूमती है (Inflow), अक्षु भित्ति (Eye wall — सबसे तेज़ पवन, सबसे भारी वर्षा) में ऊपर उठती है और शीर्ष पर बाहर बहती है (Outflow)। शांत अक्षु (Eye) में वायु नीचे बैठती है। बाहर की ओर सर्पिल वर्षा पट्टियाँ (Rain bands) हैं। Warm sea = गरम सागर।`
+        }
+      },
+      {
+        title: { en: `Life cycle of a temperate cyclone (polar front theory)`, hi: `शीतोष्ण चक्रवात का जीवन चक्र (ध्रुवीय वाताग्र सिद्धांत)` },
+        svg: `<svg class="dg" viewBox="0 0 400 226" xmlns="http://www.w3.org/2000/svg">
+<rect class="f6" x="8" y="30" width="92" height="120"/><rect class="f6" x="104" y="30" width="92" height="120"/><rect class="f6" x="200" y="30" width="92" height="120"/><rect class="f6" x="296" y="30" width="92" height="120"/>
+<text class="ts" x="54" y="48" text-anchor="middle">Cold (polar)</text><text class="ts" x="54" y="142" text-anchor="middle">Warm (tropical)</text>
+<line class="ln" x1="13" y1="95" x2="95" y2="95"/>
+<line class="ln2" x1="75" y1="80" x2="35" y2="80" marker-end="url(#arr)"/><line class="ln2" x1="35" y1="112" x2="75" y2="112" marker-end="url(#arr)"/>
+<path class="cool" d="M109 100 L140 100 L150 78"/><path class="hot" d="M150 78 L162 100 L191 100"/>
+<text class="tb" x="150" y="72" text-anchor="middle">L</text>
+<path class="cool" d="M246 72 L228 100 L218 132"/><path class="hot" d="M246 72 L268 88 L286 104"/>
+<text class="tb" x="246" y="66" text-anchor="middle">L</text>
+<text class="ts" x="250" y="112" text-anchor="middle">Warm</text><text class="ts" x="250" y="124" text-anchor="middle">sector</text>
+<path class="ln" d="M336 70 L346 100"/><path class="hot" d="M346 100 L382 116"/><path class="cool" d="M346 100 L330 136"/>
+<text class="tb" x="336" y="64" text-anchor="middle">L</text>
+<text class="ts" x="348" y="82">occluded</text>
+<text class="tb" x="54" y="170" text-anchor="middle">1 Stationary</text><text class="tb" x="150" y="170" text-anchor="middle">2 Wave</text><text class="tb" x="246" y="170" text-anchor="middle">3 Mature</text><text class="tb" x="342" y="170" text-anchor="middle">4 Occluded</text>
+<text class="ts" x="54" y="186" text-anchor="middle">front</text><text class="ts" x="150" y="186" text-anchor="middle">(kink forms)</text><text class="ts" x="246" y="186" text-anchor="middle">warm + cold fronts</text><text class="ts" x="342" y="186" text-anchor="middle">cold front</text><text class="ts" x="342" y="200" text-anchor="middle">overtakes warm</text>
+<text class="ts" x="200" y="220" text-anchor="middle">Blue = cold front, red = warm front. Moves west to east.</text>
+</svg>`,
+        caption: {
+          en: `1: a stationary polar front with opposite winds. 2: a wave forms and a low (L) appears at its tip. 3: mature stage with a warm sector between the warm front (red) and cold front (blue). 4: the cold front overtakes the warm front — occlusion — and the cyclone then dies.`,
+          hi: `1: विपरीत पवनों वाला स्थिर ध्रुवीय वाताग्र। 2: लहर बनती है और उसके शीर्ष पर निम्न दाब (L) बनता है। 3: प्रौढ़ अवस्था — गरम वाताग्र (लाल) और ठंडे वाताग्र (नीला) के बीच गरम क्षेत्र (Warm sector)। 4: ठंडा वाताग्र गरम को पकड़ लेता है — अधिविष्टन (occluded, काली रेखा) — और फिर चक्रवात समाप्त होता है। चक्रवात पश्चिम से पूर्व चलता है।`
+        }
+      },
+      {
+        title: { en: `Cyclone and anticyclone winds (northern hemisphere)`, hi: `चक्रवात और प्रतिचक्रवात की पवनें (उत्तरी गोलार्ध)` },
+        svg: `<svg class="dg" viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg">
+<circle class="ln2" cx="100" cy="100" r="25"/><circle class="ln2" cx="100" cy="100" r="45"/><circle class="ln2" cx="100" cy="100" r="65"/>
+<circle class="ln2" cx="300" cy="100" r="25"/><circle class="ln2" cx="300" cy="100" r="45"/><circle class="ln2" cx="300" cy="100" r="65"/>
+<path class="hot" d="M125 42 Q100 36 80 50" marker-end="url(#arr)"/><path class="hot" d="M42 80 Q36 100 50 120" marker-end="url(#arr)"/><path class="hot" d="M75 158 Q100 164 120 150" marker-end="url(#arr)"/><path class="hot" d="M158 120 Q164 100 150 80" marker-end="url(#arr)"/>
+<path class="cool" d="M275 58 Q300 40 322 42" marker-end="url(#arr)"/><path class="cool" d="M342 78 Q352 100 358 122" marker-end="url(#arr)"/><path class="cool" d="M325 142 Q300 160 278 158" marker-end="url(#arr)"/><path class="cool" d="M258 122 Q248 100 242 78" marker-end="url(#arr)"/>
+<text class="tb" x="100" y="105" text-anchor="middle">L</text><text class="tb" x="300" y="105" text-anchor="middle">H</text>
+<text class="tb" x="100" y="188" text-anchor="middle">Cyclone (Low)</text><text class="tb" x="300" y="188" text-anchor="middle">Anticyclone (High)</text>
+<text class="ts" x="100" y="202" text-anchor="middle">inward, anticlockwise</text><text class="ts" x="300" y="202" text-anchor="middle">outward, clockwise</text>
+</svg>`,
+        caption: {
+          en: `Northern hemisphere: winds spiral inward and anticlockwise round a low, outward and clockwise round a high. In the southern hemisphere both directions are reversed.`,
+          hi: `उत्तरी गोलार्ध: निम्न दाब (L) के चारों ओर पवनें अंदर की ओर वामावर्त, उच्च दाब (H) के चारों ओर बाहर की ओर दक्षिणावर्त घूमती हैं। दक्षिणी गोलार्ध में दोनों दिशाएँ उलट जाती हैं। गोले = समदाब रेखाएँ।`
+        }
+      }
+    ],
+    mistakes: [
+      { en: `Tropical cyclones do not form at the equator itself, because the Coriolis force there is almost zero.`, hi: `उष्णकटिबंधीय चक्रवात ठीक भूमध्य रेखा पर नहीं बनते, क्योंकि वहाँ कोरिऑलिस बल लगभग शून्य है।` },
+      { en: `The eye is calm with sinking air; the strongest winds are in the eye wall.`, hi: `अक्षु शांत है, वहाँ वायु नीचे बैठती है; सबसे तेज़ पवन अक्षु भित्ति में है।` },
+      { en: `Temperate cyclones move west to east and form over land and sea; tropical cyclones form only over warm seas.`, hi: `शीतोष्ण चक्रवात पश्चिम से पूर्व चलते हैं और स्थल व सागर दोनों पर बनते हैं; उष्णकटिबंधीय केवल गरम सागरों पर।` },
+      { en: `Western disturbances are extratropical (temperate) systems, not tropical cyclones.`, hi: `पश्चिमी विक्षोभ बहिरुष्णकटिबंधीय (शीतोष्ण) तंत्र हैं, उष्णकटिबंधीय चक्रवात नहीं।` }
+    ],
+    check: [
+      { q: { en: `What minimum sea-surface temperature do tropical cyclones need?`, hi: `उष्णकटिबंधीय चक्रवात को न्यूनतम कितना समुद्र सतह तापमान चाहिए?` }, a: { en: `About 26.5–27°C.`, hi: `लगभग 26.5–27°C।` } },
+      { q: { en: `What causes most deaths in coastal cyclones?`, hi: `तटीय चक्रवातों में सबसे अधिक मौतें किससे होती हैं?` }, a: { en: `Storm surge.`, hi: `तूफ़ानी महोर्मि (storm surge)।` } },
+      { q: { en: `What is a tropical cyclone called in the western Pacific?`, hi: `पश्चिमी प्रशांत में उष्णकटिबंधीय चक्रवात को क्या कहते हैं?` }, a: { en: `Typhoon.`, hi: `टाइफ़ून।` } },
+      { q: { en: `What is the warm sector?`, hi: `गरम क्षेत्र (warm sector) क्या है?` }, a: { en: `The wedge of warm air between the warm and cold fronts of a mature temperate cyclone.`, hi: `प्रौढ़ शीतोष्ण चक्रवात में गरम और ठंडे वाताग्र के बीच गरम वायु का भाग।` } },
+      { q: { en: `Which sea gets more cyclones: Bay of Bengal or Arabian Sea?`, hi: `किसमें अधिक चक्रवात आते हैं: बंगाल की खाड़ी या अरब सागर?` }, a: { en: `Bay of Bengal.`, hi: `बंगाल की खाड़ी।` } }
+    ]
+  }
+});
+
+Object.assign(window.NETDATA.extra, {
+  'g2-t6': {
+    level: 3,
+    minutes: 50,
+    before: {
+      en: `This is an advanced topic. Revise the ITCZ and pressure belts, the Coriolis force, jet streams and the Walker circulation (Topic 3) before you start.`,
+      hi: `यह उन्नत टॉपिक है। शुरू करने से पहले ITCZ और वायुदाब पेटियाँ, कोरिऑलिस बल, जेट धाराएँ और वॉकर परिसंचरण (टॉपिक 3) दोहरा लें।`
+    },
+    goals: [
+      { en: `Explain the thermal, dynamic (ITCZ) and jet-stream theories of the Indian monsoon and their limits.`, hi: `भारतीय मानसून के तापीय, गतिक (ITCZ) और जेट धारा सिद्धांत तथा उनकी सीमाएँ समझा सकें।` },
+      { en: `Describe the onset, advance, breaks and retreat of the monsoon.`, hi: `मानसून का आगमन, विस्तार, विराम और वापसी बता सकें।` },
+      { en: `Explain El Niño, La Niña, the Southern Oscillation and the IOD, and their effect on Indian rainfall.`, hi: `एल नीनो, ला नीना, दक्षिणी दोलन और IOD तथा भारतीय वर्षा पर उनका प्रभाव समझा सकें।` },
+      { en: `Draw the monsoon circulation and the Walker circulation in normal and El Niño years.`, hi: `मानसून परिसंचरण और सामान्य व एल नीनो वर्ष में वॉकर परिसंचरण बना सकें।` }
+    ],
+    steps: [
+      {
+        title: { en: `Why the whole country waits for June`, hi: `पूरा देश जून की प्रतीक्षा क्यों करता है` },
+        body: {
+          en: `<p>Most of India’s yearly rain falls in four months, June to September. A good monsoon fills reservoirs, feeds the kharif crops and lifts the economy; a weak one brings drought. The word comes from the Arabic <b>mausim</b>, "season". A <b>monsoon</b> is a <b>seasonal reversal of winds</b>: in summer, moist winds blow from the sea to the land (south-west over India); in winter, dry winds blow from land to sea (north-east). Explaining why this happens, why it starts so suddenly, why it pauses, and why some years fail, has kept scientists busy for three centuries. We will build the answer layer by layer, as the science itself grew.</p>`,
+          hi: `<p>भारत की अधिकांश वार्षिक वर्षा चार महीनों, जून से सितंबर, में होती है। अच्छा मानसून जलाशय भरता है, खरीफ़ फ़सलों को पोषण देता है और अर्थव्यवस्था उठाता है; कमज़ोर मानसून सूखा लाता है। यह शब्द अरबी <b>मौसिम</b> — "ऋतु" — से आया है। <b>मानसून</b> पवनों का <b>मौसमी उलटाव</b> है: ग्रीष्म में नम पवनें सागर से स्थल की ओर (भारत पर दक्षिण-पश्चिम से) चलती हैं; शीत में शुष्क पवनें स्थल से सागर की ओर (उत्तर-पूर्व से)। यह क्यों होता है, इतनी अचानक क्यों शुरू होता है, क्यों रुकता है, और कुछ वर्ष क्यों विफल होता है — इसे समझाने में वैज्ञानिक तीन शताब्दियों से लगे हैं। हम उत्तर को परत-दर-परत बनाएँगे, जैसे विज्ञान स्वयं बढ़ा।</p>`
+        }
+      },
+      {
+        title: { en: `Layer 1: the giant sea breeze (thermal theory)`, hi: `परत 1: विशाल समुद्री समीर (तापीय सिद्धांत)` },
+        body: {
+          en: `<p>In <b>1686 Edmund Halley</b> gave the first explanation. In summer the land heats much faster than the sea, so a <b>low pressure</b> forms over north-west India while the Indian Ocean stays relatively cool with higher pressure. Moist air flows from sea to land and gives rain. In winter the land cools faster, a high forms over land and dry winds blow out to sea. It is simply a land–sea breeze on a continental scale and a seasonal time scale. This idea is easy and partly true, but it cannot explain why the monsoon arrives with a sudden <b>burst</b>, why there are <b>breaks</b> of dry weeks in the middle, or why total rainfall varies so much from year to year.</p>`,
+          hi: `<p><b>1686 में एडमंड हैली</b> ने पहली व्याख्या दी। ग्रीष्म में स्थल सागर से बहुत तेज़ी से गरम होता है, इसलिए उत्तर-पश्चिम भारत पर <b>निम्न दाब</b> बनता है जबकि हिंद महासागर अपेक्षाकृत ठंडा रहता है और वहाँ उच्च दाब होता है। नम वायु सागर से स्थल की ओर बहकर वर्षा देती है। शीत में स्थल जल्दी ठंडा होता है, स्थल पर उच्च दाब बनता है और शुष्क पवनें सागर की ओर चलती हैं। यह महाद्वीपीय पैमाने और मौसमी समय-पैमाने पर स्थल–समुद्र समीर ही है। यह विचार सरल और आंशिक रूप से सही है, पर यह नहीं समझा पाता कि मानसून अचानक <b>प्रस्फोट (burst)</b> के साथ क्यों आता है, बीच में सूखे सप्ताहों के <b>विराम (breaks)</b> क्यों होते हैं, या कुल वर्षा वर्ष-दर-वर्ष इतनी क्यों बदलती है।</p>`
+        }
+      },
+      {
+        title: { en: `Layer 2: the moving ITCZ (dynamic theory)`, hi: `परत 2: खिसकता ITCZ (गतिक सिद्धांत)` },
+        body: {
+          en: `<p><b>H. Flohn</b> linked the monsoon to the planetary pressure belts. In summer the <b>ITCZ</b> moves far north and settles over the Ganga plain as the <b>monsoon trough</b>. The south-east trade winds of the southern hemisphere are drawn across the equator towards it; as they cross, the Coriolis force deflects them to the <b>right</b>, so they arrive as the <b>south-west monsoon</b> (Diagram 1). Two helpers push them: the <b>Mascarene High</b>, a high-pressure cell over the southern Indian Ocean near Madagascar, and the low-level <b>Somali (Findlater) jet</b> off the coast of East Africa. In winter the ITCZ moves south of the equator, and north-east winds blow over India.</p>`,
+          hi: `<p><b>एच. फ़्लोन</b> ने मानसून को ग्रहीय वायुदाब पेटियों से जोड़ा। ग्रीष्म में <b>ITCZ</b> बहुत उत्तर खिसककर गंगा मैदान पर <b>मानसून गर्त (monsoon trough)</b> के रूप में ठहरता है। दक्षिणी गोलार्ध की दक्षिण-पूर्वी व्यापारिक पवनें भूमध्य रेखा पार कर उसकी ओर खिंचती हैं; पार करते समय कोरिऑलिस बल उन्हें <b>दाईं ओर</b> मोड़ता है, इसलिए वे <b>दक्षिण-पश्चिम मानसून</b> बनकर पहुँचती हैं (चित्र 1)। दो सहायक उन्हें धकेलते हैं: मेडागास्कर के पास दक्षिणी हिंद महासागर पर उच्च दाब कोशिका <b>मैस्करीन उच्च दाब</b>, और पूर्वी अफ्रीका के तट से दूर निम्न-स्तरीय <b>सोमाली (फ़िंडलेटर) जेट</b>। शीत में ITCZ भूमध्य रेखा के दक्षिण चला जाता है और भारत पर उत्तर-पूर्वी पवनें चलती हैं।</p>`
+        }
+      },
+      {
+        title: { en: `Layer 3: Tibet and the jet streams`, hi: `परत 3: तिब्बत और जेट धाराएँ` },
+        body: {
+          en: `<p>The next clue came from the upper air. The huge <b>Tibetan Plateau</b>, about 4–5 km high, heats up strongly in summer and acts as an <b>elevated heat source</b>, warming the middle troposphere. In winter the <b>subtropical westerly jet</b> blows south of the Himalaya (Diagram 2, left), keeping sinking, dry air over north India. In early June the jet suddenly <b>shifts north of Tibet</b>; this shift is closely tied to the sudden <b>onset or burst</b> of the monsoon. At the same time a <b>tropical easterly jet</b> appears high over peninsular India — work by <b>P. Koteswaram</b> linked its strength to monsoon rainfall. So the monsoon is not just a surface breeze; it is a three-dimensional circulation reaching the top of the troposphere.</p>`,
+          hi: `<p>अगला सुराग ऊपरी वायु से आया। लगभग 4–5 किमी ऊँचा विशाल <b>तिब्बती पठार</b> ग्रीष्म में बहुत गरम होकर <b>उन्नत ऊष्मा स्रोत</b> का काम करता है और मध्य क्षोभमंडल को गरम करता है। शीत में <b>उपोष्ण पछुआ जेट</b> हिमालय के दक्षिण बहती है (चित्र 2, बायाँ भाग), जिससे उत्तर भारत पर नीचे बैठती शुष्क वायु बनी रहती है। जून के आरंभ में जेट अचानक <b>तिब्बत के उत्तर खिसक</b> जाती है; यह खिसकना मानसून के अचानक <b>आगमन या प्रस्फोट</b> से निकटता से जुड़ा है। उसी समय प्रायद्वीपीय भारत के ऊपर ऊँचाई पर <b>उष्णकटिबंधीय पूर्वी जेट</b> बनती है — <b>पी. कोटेश्वरम</b> के कार्य ने इसकी शक्ति को मानसून वर्षा से जोड़ा। अतः मानसून केवल सतही समीर नहीं; यह क्षोभमंडल के शीर्ष तक पहुँचने वाला त्रि-आयामी परिसंचरण है।</p>`
+        }
+      },
+      {
+        title: { en: `The monsoon’s journey across India`, hi: `भारत भर में मानसून की यात्रा` },
+        body: {
+          en: `<p>The monsoon reaches Kerala around <b>1 June</b> and covers the whole country by about <b>8 July</b>. It comes in two branches. The <b>Arabian Sea branch</b> strikes the Western Ghats, giving heavy orographic rain on the windward side and a <b>rain-shadow</b> over the Deccan. The <b>Bay of Bengal branch</b> reaches north-east India (Mawsynram, Cherrapunji), then turns west along the Ganga plain, with rain decreasing westward. <b>Breaks</b> occur when the monsoon trough shifts to the Himalayan foothills. Withdrawal starts from north-west India in mid-September. The retreating <b>north-east monsoon</b> brings October–December rain to the Tamil Nadu coast. Before the monsoon come local storms: <b>mango showers</b> (Kerala, Karnataka), <b>Kalbaisakhi or Nor’westers</b> (West Bengal, Assam) and <b>blossom showers</b> for coffee (Karnataka).</p>`,
+          hi: `<p>मानसून लगभग <b>1 जून</b> को केरल पहुँचता है और लगभग <b>8 जुलाई</b> तक पूरे देश को ढक लेता है। यह दो शाखाओं में आता है। <b>अरब सागर शाखा</b> पश्चिमी घाट से टकराकर पवनमुखी ओर भारी पर्वतीय वर्षा और दक्कन पर <b>वृष्टि-छाया</b> देती है। <b>बंगाल की खाड़ी शाखा</b> पूर्वोत्तर भारत (मॉसिनराम, चेरापूंजी) पहुँचकर गंगा मैदान के साथ पश्चिम मुड़ती है, और पश्चिम की ओर वर्षा घटती जाती है। <b>विराम</b> तब होते हैं जब मानसून गर्त हिमालय की तलहटी में खिसक जाता है। वापसी मध्य सितंबर में उत्तर-पश्चिम भारत से शुरू होती है। लौटता <b>उत्तर-पूर्वी मानसून</b> तमिलनाडु तट पर अक्टूबर–दिसंबर में वर्षा लाता है। मानसून से पहले स्थानीय तूफ़ान आते हैं: <b>आम्र वर्षा (mango showers)</b> (केरल, कर्नाटक), <b>कालबैसाखी या नॉर्वेस्टर</b> (पश्चिम बंगाल, असम) और कॉफ़ी के लिए <b>फूलों वाली बौछार</b> (कर्नाटक)।</p>`
+        }
+      },
+      {
+        title: { en: `El Niño, La Niña and the Southern Oscillation`, hi: `एल नीनो, ला नीना और दक्षिणी दोलन` },
+        body: {
+          en: `<p>Look at Diagram 3. In a normal year, strong easterly trade winds push warm surface water west across the equatorial Pacific, piling it up near Indonesia. There air rises and it rains; off Peru, cold water wells up from below. This east–west loop is the <b>Walker circulation</b>. In an <b>El Niño</b> year the trades weaken, warm water spreads east, upwelling off Peru stops and the fish catch collapses; the name ("the Christ child") comes from its appearance around Christmas. The rising limb of the Walker circulation shifts east, and air tends to <b>sink</b> over Indonesia and India — so El Niño years often bring a <b>weak monsoon</b>. <b>La Niña</b> is the opposite: a colder east Pacific, stronger trades, usually a good monsoon. <b>Gilbert Walker</b> identified the matching pressure see-saw, the <b>Southern Oscillation</b>; SOI = pressure at Tahiti minus Darwin, negative during El Niño.</p>`,
+          hi: `<p>चित्र 3 देखिए। सामान्य वर्ष में प्रबल पूर्वी व्यापारिक पवनें विषुवतीय प्रशांत के गरम सतही जल को पश्चिम धकेलकर इंडोनेशिया के पास इकट्ठा करती हैं। वहाँ वायु ऊपर उठती है और वर्षा होती है; पेरू के पास नीचे से ठंडा जल ऊपर आता है (उत्प्रवाह)। यह पूर्व–पश्चिम चक्र <b>वॉकर परिसंचरण</b> है। <b>एल नीनो</b> वर्ष में व्यापारिक पवनें कमज़ोर होती हैं, गरम जल पूर्व की ओर फैलता है, पेरू के पास उत्प्रवाह रुकता है और मछली पकड़ना ढह जाता है; नाम ("शिशु ईसा") क्रिसमस के आसपास दिखने से आया। वॉकर परिसंचरण की ऊपर उठने वाली भुजा पूर्व खिसकती है, और इंडोनेशिया व भारत पर वायु <b>नीचे बैठने</b> लगती है — इसलिए एल नीनो वर्षों में प्रायः <b>कमज़ोर मानसून</b> होता है। <b>ला नीना</b> उलटा है: ठंडा पूर्वी प्रशांत, प्रबल व्यापारिक पवनें, प्रायः अच्छा मानसून। <b>गिल्बर्ट वॉकर</b> ने इससे जुड़ा दाब का झूला — <b>दक्षिणी दोलन</b> — पहचाना; SOI = ताहिती का दाब घटा डार्विन का दाब, एल नीनो में ऋणात्मक।</p>`
+        }
+      },
+      {
+        title: { en: `The Indian Ocean Dipole and the exam summary`, hi: `हिंद महासागर द्विध्रुव और परीक्षा सार` },
+        body: {
+          en: `<p>The Indian Ocean has its own see-saw, the <b>Indian Ocean Dipole (IOD)</b>, described by Saji and colleagues in 1999 (Diagram 4). In a <b>positive IOD</b>, the western Indian Ocean near Africa is warmer than the eastern part near Sumatra; this generally <b>helps</b> the Indian monsoon. A <b>negative IOD</b> does the opposite. A strong positive IOD can offset an El Niño, as happened in 1997. So a weak monsoon is likely, not certain, in an El Niño year. Exam summary: Halley 1686 thermal; Flohn ITCZ and Tibet heating; Koteswaram TEJ; jet jumps north of Tibet → burst; onset Kerala ~1 June, all India ~8 July; El Niño → negative SOI → often weak monsoon; positive IOD helps. Order of events: onset over Kerala → whole country covered → withdrawal → north-east monsoon rain in Tamil Nadu.</p>`,
+          hi: `<p>हिंद महासागर का अपना झूला है — <b>हिंद महासागर द्विध्रुव (IOD)</b>, जिसे साजी और साथियों ने 1999 में बताया (चित्र 4)। <b>धनात्मक IOD</b> में अफ्रीका के पास पश्चिमी हिंद महासागर सुमात्रा के पास पूर्वी भाग से गरम होता है; यह सामान्यतः भारतीय मानसून की <b>सहायता</b> करता है। <b>ऋणात्मक IOD</b> उलटा करता है। प्रबल धनात्मक IOD एल नीनो के प्रभाव को संतुलित कर सकता है, जैसा 1997 में हुआ। इसलिए एल नीनो वर्ष में कमज़ोर मानसून संभावित है, निश्चित नहीं। परीक्षा सार: हैली 1686 तापीय; फ़्लोन ITCZ और तिब्बत तापन; कोटेश्वरम TEJ; जेट का तिब्बत के उत्तर कूदना → प्रस्फोट; केरल में आगमन ~1 जून, पूरा भारत ~8 जुलाई; एल नीनो → ऋणात्मक SOI → प्रायः कमज़ोर मानसून; धनात्मक IOD सहायक। घटनाओं का क्रम: केरल पर आगमन → पूरा देश आच्छादित → वापसी → तमिलनाडु में उत्तर-पूर्वी मानसून वर्षा।</p>`
+        }
+      }
+    ],
+    diagrams: [
+      {
+        title: { en: `Summer monsoon circulation (south–north cross-section)`, hi: `ग्रीष्मकालीन मानसून परिसंचरण (दक्षिण–उत्तर अनुप्रस्थ काट)` },
+        svg: `<svg class="dg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+<rect class="f7" x="8" y="240" width="182" height="30"/>
+<polygon class="f8" points="190,240 255,240 268,195 315,195 325,240 392,240 392,270 190,270"/><polyline class="ln" points="190,240 255,240 268,195 315,195 325,240 392,240"/>
+<line class="ln" x1="8" y1="240" x2="190" y2="240"/>
+<line class="dash" x1="150" y1="40" x2="150" y2="240"/>
+<line class="cool" x1="70" y1="228" x2="228" y2="228" marker-end="url(#arr)"/>
+<text class="ts" x="150" y="218" text-anchor="middle">SE trades → SW monsoon</text>
+<line class="hot" x1="245" y1="225" x2="245" y2="80" marker-end="url(#arr)"/><line class="hot" x1="291" y1="190" x2="291" y2="80" marker-end="url(#arr)"/>
+<line class="ln" x1="280" y1="62" x2="60" y2="62" marker-end="url(#arr)"/>
+<text class="ts" x="170" y="54" text-anchor="middle">Tropical Easterly Jet (TEJ)</text>
+<line class="ln" x1="50" y1="72" x2="50" y2="210" marker-end="url(#arr)"/>
+<text class="tb" x="60" y="232" text-anchor="middle">H</text>
+<text class="ts" x="60" y="262" text-anchor="middle">Mascarene High</text>
+<text class="tb" x="260" y="236" text-anchor="middle">L</text>
+<text class="ts" x="291" y="222" text-anchor="middle">Tibet</text><text class="ts" x="298" y="140">heat source</text>
+<circle class="F1" cx="335" cy="70" r="6"/><text class="ts" x="345" y="66">STJ</text>
+<text class="ts" x="56" y="140">sinking</text><text class="ts" x="238" y="140" text-anchor="end">rising, rain</text>
+<text class="ts" x="150" y="290" text-anchor="middle">Equator</text><text class="ts" x="262" y="290" text-anchor="middle">Monsoon trough</text>
+<text class="ts" x="14" y="290">S</text><text class="ts" x="386" y="290" text-anchor="end">N</text>
+</svg>`,
+        caption: {
+          en: `South is on the left, north on the right. Air from the Mascarene High crosses the equator as SE trades and turns into the SW monsoon, flowing to the monsoon trough (L) over north India. Air rises over the trough and the heated Tibetan Plateau, returns south aloft as the Tropical Easterly Jet and sinks over the southern Indian Ocean. The STJ lies north of Tibet in summer.`,
+          hi: `बाईं ओर दक्षिण, दाईं ओर उत्तर। मैस्करीन उच्च दाब (H) से वायु दक्षिण-पूर्वी व्यापारिक पवन के रूप में भूमध्य रेखा पार कर दक्षिण-पश्चिम मानसून बनती है और उत्तर भारत के मानसून गर्त (L) तक पहुँचती है। गर्त और गरम तिब्बती पठार के ऊपर वायु उठती है (rising, rain), ऊपर उष्णकटिबंधीय पूर्वी जेट (TEJ) के रूप में दक्षिण लौटती है और दक्षिणी हिंद महासागर पर नीचे बैठती है (sinking)। ग्रीष्म में STJ तिब्बत के उत्तर में होती है।`
+        }
+      },
+      {
+        title: { en: `Jet streams over India: winter and summer`, hi: `भारत पर जेट धाराएँ: शीत और ग्रीष्म` },
+        svg: `<svg class="dg" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+<text class="tb" x="102" y="22" text-anchor="middle">Winter</text><text class="tb" x="298" y="22" text-anchor="middle">Summer (June onward)</text>
+<line class="dash" x1="200" y1="30" x2="200" y2="236"/>
+<polygon class="f8" points="10,200 100,200 112,160 175,160 185,200 190,200 190,215 10,215"/><polyline class="ln" points="10,200 100,200 112,160 175,160 185,200 190,200"/>
+<polygon class="f8" points="210,200 300,200 312,160 375,160 385,200 390,200 390,215 210,215"/><polyline class="ln" points="210,200 300,200 312,160 375,160 385,200 390,200"/>
+<text class="ts" x="143" y="186" text-anchor="middle">Tibet</text><text class="ts" x="340" y="186" text-anchor="middle">Tibet</text>
+<text class="ts" x="55" y="194" text-anchor="middle">N India</text><text class="ts" x="250" y="194" text-anchor="middle">Peninsula</text>
+<circle class="F1" cx="75" cy="70" r="8"/><text class="tb" x="88" y="66">STJ</text><text class="ts" x="88" y="80">westerly</text>
+<line class="cool" x1="45" y1="95" x2="45" y2="170" marker-end="url(#arr)"/><text class="ts" x="54" y="135">dry, sinking</text>
+<circle class="F1" cx="365" cy="60" r="8"/><text class="tb" x="352" y="56" text-anchor="end">STJ</text><text class="ts" x="352" y="70" text-anchor="end">north of Tibet</text>
+<circle class="F4" cx="240" cy="60" r="8"/><text class="tb" x="253" y="56">TEJ</text><text class="ts" x="240" y="84" text-anchor="middle">easterly</text>
+<line class="hot" x1="350" y1="150" x2="350" y2="95" marker-end="url(#arr)"/><line class="hot" x1="270" y1="185" x2="270" y2="100" marker-end="url(#arr)"/>
+<text class="ts" x="102" y="232" text-anchor="middle">STJ south of Himalaya</text><text class="ts" x="298" y="232" text-anchor="middle">jet shift → monsoon burst</text>
+<text class="ts" x="14" y="246">S</text><text class="ts" x="190" y="246" text-anchor="end">N</text><text class="ts" x="214" y="246">S</text><text class="ts" x="386" y="246" text-anchor="end">N</text>
+</svg>`,
+        caption: {
+          en: `Winter: the subtropical westerly jet (STJ) flows south of the Himalaya and keeps dry, sinking air over north India. Summer: the STJ shifts north of Tibet, the heated plateau drives rising air, and the Tropical Easterly Jet (TEJ) forms over the peninsula; the shift coincides with the monsoon burst.`,
+          hi: `शीत: उपोष्ण पछुआ जेट (STJ) हिमालय के दक्षिण बहती है और उत्तर भारत पर शुष्क, नीचे बैठती वायु बनाए रखती है। ग्रीष्म: STJ तिब्बत के उत्तर खिसक जाती है, गरम पठार वायु को ऊपर उठाता है, और प्रायद्वीप पर उष्णकटिबंधीय पूर्वी जेट (TEJ) बनती है; यही खिसकाव मानसून प्रस्फोट (burst) के साथ होता है।`
+        }
+      },
+      {
+        title: { en: `Walker circulation: normal year and El Niño`, hi: `वॉकर परिसंचरण: सामान्य वर्ष और एल नीनो` },
+        svg: `<svg class="dg" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+<text class="tb" x="200" y="20" text-anchor="middle">Normal year (stronger in La Niña)</text>
+<rect class="f8" x="8" y="100" width="45" height="50"/><rect class="f8" x="347" y="100" width="45" height="50"/>
+<rect class="f7" x="53" y="110" width="294" height="40"/>
+<polygon class="f4" points="53,110 345,110 345,113 230,121 53,132"/>
+<path class="dash" d="M53 142 Q200 136 345 116"/>
+<ellipse class="f6" cx="90" cy="38" rx="32" ry="9"/>
+<line class="hot" x1="90" y1="95" x2="90" y2="50" marker-end="url(#arr)"/><line class="ln" x1="104" y1="40" x2="300" y2="40" marker-end="url(#arr)"/><line class="cool" x1="312" y1="45" x2="312" y2="92" marker-end="url(#arr)"/><line class="ln" x1="300" y1="100" x2="104" y2="100" marker-end="url(#arr)"/>
+<text class="ts" x="200" y="94" text-anchor="middle">strong easterly trades</text>
+<text class="ts" x="62" y="126">Warm pool</text><text class="ts" x="300" y="143" text-anchor="middle">cold upwelling</text>
+<text class="ts" x="10" y="92">Indonesia</text><text class="ts" x="390" y="92" text-anchor="end">Peru</text>
+<text class="ts" x="134" y="56">rain</text><text class="ts" x="320" y="70">dry</text>
+<g transform="translate(0,160)">
+<text class="tb" x="200" y="20" text-anchor="middle">El Niño year</text>
+<rect class="f8" x="8" y="100" width="45" height="50"/><rect class="f8" x="347" y="100" width="45" height="50"/>
+<rect class="f7" x="53" y="110" width="294" height="40"/>
+<polygon class="f4" points="53,110 345,110 345,128 200,124 53,118"/>
+<path class="dash" d="M53 135 L345 135"/>
+<ellipse class="f6" cx="270" cy="38" rx="32" ry="9"/>
+<line class="hot" x1="270" y1="95" x2="270" y2="50" marker-end="url(#arr)"/><line class="ln" x1="256" y1="40" x2="100" y2="40" marker-end="url(#arr)"/><line class="cool" x1="88" y1="45" x2="88" y2="92" marker-end="url(#arr)"/><line class="ln2" x1="110" y1="100" x2="250" y2="100" marker-end="url(#arr)"/>
+<text class="ts" x="180" y="94" text-anchor="middle">trades weak or reversed</text>
+<text class="ts" x="200" y="122" text-anchor="middle">warm water spreads east</text>
+<text class="ts" x="10" y="92">Indonesia</text><text class="ts" x="390" y="92" text-anchor="end">Peru</text>
+<text class="ts" x="96" y="70">sinking, dry</text><text class="ts" x="306" y="56">rain</text>
+<text class="ts" x="200" y="146" text-anchor="middle">thermocline flattens; upwelling stops</text>
+</g>
+</svg>`,
+        caption: {
+          en: `Normal: easterly trades pile warm water in the west; air rises over Indonesia and sinks over the cold east Pacific, where cold water wells up (dashed line = thermocline). El Niño: trades weaken, warm water spreads east, rising air moves to the central–east Pacific and air sinks over Indonesia, often weakening the Indian monsoon.`,
+          hi: `सामान्य: पूर्वी व्यापारिक पवनें गरम जल को पश्चिम में इकट्ठा करती हैं (Warm pool); इंडोनेशिया पर वायु उठती है और वर्षा होती है, ठंडे पूर्वी प्रशांत (पेरू) पर वायु बैठती है जहाँ ठंडा जल ऊपर आता है (cold upwelling; डैश रेखा = तापप्रवणता परत/thermocline)। एल नीनो: व्यापारिक पवनें कमज़ोर, गरम जल पूर्व फैलता है, उठती वायु मध्य–पूर्वी प्रशांत चली जाती है और इंडोनेशिया पर वायु बैठती है (sinking, dry), जिससे भारतीय मानसून प्रायः कमज़ोर होता है।`
+        }
+      },
+      {
+        title: { en: `Indian Ocean Dipole: positive and negative`, hi: `हिंद महासागर द्विध्रुव: धनात्मक और ऋणात्मक` },
+        svg: `<svg class="dg" viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg">
+<text class="tb" x="102" y="22" text-anchor="middle">Positive IOD</text><text class="tb" x="298" y="22" text-anchor="middle">Negative IOD</text>
+<rect class="f4" x="20" y="100" width="82" height="50"/><rect class="f1" x="102" y="100" width="83" height="50"/>
+<rect class="f1" x="215" y="100" width="83" height="50"/><rect class="f4" x="298" y="100" width="82" height="50"/>
+<rect class="ln" x="20" y="100" width="165" height="50"/><rect class="ln" x="215" y="100" width="165" height="50"/>
+<ellipse class="f6" cx="60" cy="52" rx="28" ry="9"/><ellipse class="f6" cx="340" cy="52" rx="28" ry="9"/>
+<line class="hot" x1="60" y1="95" x2="60" y2="64" marker-end="url(#arr)"/><line class="hot" x1="340" y1="95" x2="340" y2="64" marker-end="url(#arr)"/>
+<line class="ln" x1="170" y1="90" x2="110" y2="90" marker-end="url(#arr)"/><line class="ln" x1="232" y1="90" x2="290" y2="90" marker-end="url(#arr)"/>
+<text class="ts" x="61" y="130" text-anchor="middle">warmer</text><text class="ts" x="143" y="130" text-anchor="middle">cooler</text>
+<text class="ts" x="256" y="130" text-anchor="middle">cooler</text><text class="ts" x="339" y="130" text-anchor="middle">warmer</text>
+<text class="ts" x="22" y="166">Africa (W)</text><text class="ts" x="185" y="166" text-anchor="end">Sumatra (E)</text>
+<text class="ts" x="217" y="166">Africa (W)</text><text class="ts" x="380" y="166" text-anchor="end">Sumatra (E)</text>
+<text class="ts" x="102" y="190" text-anchor="middle">generally helps the monsoon</text><text class="ts" x="298" y="190" text-anchor="middle">generally weakens it</text>
+</svg>`,
+        caption: {
+          en: `Positive IOD: the western Indian Ocean is warmer than the east, convection shifts west and the Indian monsoon generally benefits. Negative IOD: the east is warmer and the monsoon tends to weaken.`,
+          hi: `धनात्मक IOD: पश्चिमी हिंद महासागर (अफ्रीका की ओर) पूर्व (सुमात्रा की ओर) से गरम होता है, संवहन पश्चिम खिसकता है और भारतीय मानसून को सामान्यतः लाभ होता है। ऋणात्मक IOD: पूर्व गरम होता है और मानसून कमज़ोर होने की प्रवृत्ति रहती है। warmer = गरम, cooler = ठंडा।`
+        }
+      }
+    ],
+    mistakes: [
+      { en: `The Mascarene High is in the southern Indian Ocean near Madagascar, not over Tibet or the Arabian Sea.`, hi: `मैस्करीन उच्च दाब मेडागास्कर के पास दक्षिणी हिंद महासागर में है, तिब्बत या अरब सागर पर नहीं।` },
+      { en: `SOI is Tahiti minus Darwin pressure; it is negative (not positive) during El Niño.`, hi: `SOI = ताहिती घटा डार्विन दाब; एल नीनो में यह ऋणात्मक होता है (धनात्मक नहीं)।` },
+      { en: `El Niño makes a weak monsoon likely, not certain; a positive IOD can offset it.`, hi: `एल नीनो कमज़ोर मानसून को संभावित बनाता है, निश्चित नहीं; धनात्मक IOD उसे संतुलित कर सकता है।` },
+      { en: `Tamil Nadu’s coast gets most of its rain from the north-east (retreating) monsoon in October–December, not from the south-west monsoon.`, hi: `तमिलनाडु तट को अधिकांश वर्षा अक्टूबर–दिसंबर में उत्तर-पूर्वी (लौटते) मानसून से मिलती है, दक्षिण-पश्चिम मानसून से नहीं।` }
+    ],
+    check: [
+      { q: { en: `Who gave the thermal theory of the monsoon, and when?`, hi: `मानसून का तापीय सिद्धांत किसने और कब दिया?` }, a: { en: `Edmund Halley, 1686.`, hi: `एडमंड हैली, 1686।` } },
+      { q: { en: `What happens to the subtropical westerly jet at monsoon onset?`, hi: `मानसून आगमन पर उपोष्ण पछुआ जेट का क्या होता है?` }, a: { en: `It shifts from south of the Himalaya to north of Tibet.`, hi: `यह हिमालय के दक्षिण से तिब्बत के उत्तर खिसक जाती है।` } },
+      { q: { en: `How is the SOI calculated?`, hi: `SOI कैसे निकाला जाता है?` }, a: { en: `Pressure difference: Tahiti minus Darwin.`, hi: `दाब का अंतर: ताहिती घटा डार्विन।` } },
+      { q: { en: `What is a positive IOD and how does it affect India?`, hi: `धनात्मक IOD क्या है और भारत पर कैसे प्रभाव डालता है?` }, a: { en: `West Indian Ocean warmer than east; generally helps the monsoon.`, hi: `पश्चिमी हिंद महासागर पूर्व से गरम; सामान्यतः मानसून की सहायता।` } },
+      { q: { en: `When does the monsoon normally reach Kerala and cover all India?`, hi: `मानसून सामान्यतः केरल कब पहुँचता है और पूरे भारत को कब ढकता है?` }, a: { en: `About 1 June; about 8 July.`, hi: `लगभग 1 जून; लगभग 8 जुलाई।` } }
+    ]
+  }
+});
