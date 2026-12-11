@@ -381,7 +381,7 @@ Object.assign(window.NETDATA.extra, {
 <line class="ln" x1="310" y1="280" x2="270" y2="235" marker-end="url(#arr)"/><line class="ln" x1="355" y1="280" x2="318" y2="238" marker-end="url(#arr)"/>
 <line class="ln" x1="230" y1="112" x2="262" y2="72" marker-end="url(#arr)"/><line class="ln" x1="280" y1="112" x2="310" y2="78" marker-end="url(#arr)"/>
 <line class="ln" x1="240" y1="324" x2="268" y2="356" marker-end="url(#arr)"/><line class="ln" x1="285" y1="324" x2="310" y2="350" marker-end="url(#arr)"/>
-<text class="ts" x="30" y="214" text-anchor="start">0°</text><text class="ts" x="48" y="116">30°N</text><text class="ts" x="48" y="314">30°S</text>
+<text class="ts" x="30" y="205">0°</text><text class="ts" x="50" y="114">30°N</text><text class="ts" x="50" y="294">30°S</text>
 </svg>`,
         caption: {
           en: `Four pressure belts in each hemisphere and the winds between them. Arrows show the direction the winds blow after Coriolis deflection: NE and SE trades towards the ITCZ, westerlies towards the subpolar lows.`,
@@ -444,6 +444,156 @@ Object.assign(window.NETDATA.extra, {
       { q: { en: `Why are westerlies stronger in the southern hemisphere?`, hi: `दक्षिणी गोलार्ध में पछुआ पवनें अधिक प्रबल क्यों हैं?` }, a: { en: `Less land (more ocean), so less friction and obstruction.`, hi: `कम स्थल (अधिक महासागर), इसलिए कम घर्षण और रुकावट।` } },
       { q: { en: `Which local wind is called the "snow eater"?`, hi: `किस स्थानीय पवन को "हिम भक्षक" कहते हैं?` }, a: { en: `Chinook (Rocky Mountains).`, hi: `चिनूक (रॉकी पर्वत)।` } },
       { q: { en: `What is a geostrophic wind?`, hi: `भूविक्षेपी पवन क्या है?` }, a: { en: `Upper-air wind blowing parallel to isobars when pressure gradient and Coriolis force balance.`, hi: `ऊपरी वायु की पवन जो दाब प्रवणता और कोरिऑलिस बल के संतुलन पर समदाब रेखाओं के समानांतर चलती है।` } }
+    ]
+  }
+});
+
+Object.assign(window.NETDATA.extra, {
+  'g2-t4': {
+    level: 2,
+    minutes: 30,
+    before: {
+      en: `Recall the pressure belts and the meeting of westerlies and polar easterlies at about 60° (Topic 3) — that meeting zone is the polar front.`,
+      hi: `वायुदाब पेटियाँ और लगभग 60° पर पछुआ तथा ध्रुवीय पूर्वी पवनों का मिलन (टॉपिक 3) याद करें — वही मिलन क्षेत्र ध्रुवीय वाताग्र है।`
+    },
+    goals: [
+      { en: `Define an air mass and the conditions of a source region.`, hi: `वायुराशि और उद्गम क्षेत्र की दशाएँ परिभाषित कर सकें।` },
+      { en: `Classify air masses (cP, mP, cT, mT) with source regions.`, hi: `वायुराशियों (cP, mP, cT, mT) का उद्गम क्षेत्रों सहित वर्गीकरण कर सकें।` },
+      { en: `Compare cold and warm fronts by slope, clouds and rainfall, and draw both.`, hi: `ठंडे और गरम वाताग्रों की ढाल, बादल और वर्षा के आधार पर तुलना कर सकें और दोनों के चित्र बना सकें।` }
+    ],
+    steps: [
+      {
+        title: { en: `Air with a home address`, hi: `घर के पते वाली वायु` },
+        body: {
+          en: `<p>In winter, north India sometimes shivers in a cold wave, and at other times feels mild and damp. The air is different because it <b>came from different places</b>. When a huge body of air sits for days over a large, uniform surface — the snowy plains of Siberia, the hot Sahara, a warm tropical ocean — it takes on that surface’s temperature and moisture. Such a body, hundreds to thousands of kilometres across and fairly uniform at each level, is an <b>air mass</b>. The area where it forms is its <b>source region</b>. A good source region must be <b>large, uniform</b> (all land or all sea) and have <b>calm, slowly sinking air</b>, as under a high-pressure area, so the air has time to adjust.</p>`,
+          hi: `<p>शीत ऋतु में उत्तर भारत कभी शीत लहर में काँपता है, तो कभी हल्की नम ठंड महसूस करता है। वायु अलग है क्योंकि वह <b>अलग-अलग स्थानों से आई</b> है। जब वायु का विशाल पिंड कई दिनों तक किसी बड़े, एकसमान धरातल पर टिकता है — साइबेरिया के बर्फ़ीले मैदान, गरम सहारा, गरम उष्णकटिबंधीय महासागर — तो वह उस धरातल का तापमान और नमी ग्रहण कर लेता है। सैकड़ों से हज़ारों किलोमीटर फैला और हर स्तर पर लगभग एकसमान ऐसा पिंड <b>वायुराशि (air mass)</b> है। जहाँ यह बनती है वह उसका <b>उद्गम क्षेत्र (source region)</b> है। अच्छा उद्गम क्षेत्र <b>विशाल, एकसमान</b> (पूरा स्थल या पूरा सागर) हो और वहाँ उच्च दाब की तरह <b>शांत, धीरे नीचे बैठती वायु</b> हो, ताकि वायु को समायोजित होने का समय मिले।</p>`
+        }
+      },
+      {
+        title: { en: `Naming air masses`, hi: `वायुराशियों का नामकरण` },
+        body: {
+          en: `<p>The Bergen school meteorologist <b>Tor Bergeron</b> gave a simple code (Diagram 3). The first small letter tells moisture: <b>c</b> = continental (dry), <b>m</b> = maritime (moist). The capital letter tells temperature: <b>T</b> = tropical, <b>P</b> = polar, <b>A</b> = Arctic/Antarctic, <b>E</b> = equatorial. So <b>cP</b> is cold and dry (Siberia, northern Canada); <b>mP</b> is cool and moist (northern Pacific and Atlantic); <b>cT</b> is hot and dry (Sahara, Arabia, Thar); <b>mT</b> is warm and moist (Gulf of Mexico, subtropical oceans). Extra letters: <b>k</b> means the air is colder than the surface it moves over, and <b>w</b> means it is warmer. Learn the four source regions — they appear in match-list questions.</p>`,
+          hi: `<p>बर्गेन संप्रदाय के मौसम वैज्ञानिक <b>टॉर बर्जरॉन</b> ने एक सरल कोड दिया (चित्र 3)। पहला छोटा अक्षर नमी बताता है: <b>c</b> = महाद्वीपीय (शुष्क), <b>m</b> = सामुद्रिक (नम)। बड़ा अक्षर तापमान बताता है: <b>T</b> = उष्णकटिबंधीय, <b>P</b> = ध्रुवीय, <b>A</b> = आर्कटिक/अंटार्कटिक, <b>E</b> = विषुवतीय। इसलिए <b>cP</b> ठंडी और शुष्क (साइबेरिया, उत्तरी कनाडा); <b>mP</b> ठंडी और नम (उत्तरी प्रशांत और अटलांटिक); <b>cT</b> गरम और शुष्क (सहारा, अरब, थार); <b>mT</b> गरम और नम (मेक्सिको की खाड़ी, उपोष्ण महासागर)। अतिरिक्त अक्षर: <b>k</b> का अर्थ है वायु जिस धरातल पर चल रही है उससे ठंडी है, और <b>w</b> का अर्थ गरम। चार उद्गम क्षेत्र याद करें — ये सुमेलन प्रश्नों में आते हैं।</p>`
+        }
+      },
+      {
+        title: { en: `Air masses change as they travel`, hi: `यात्रा में वायुराशियाँ बदलती हैं` },
+        body: {
+          en: `<p>An air mass does not stay at home. As it moves, the surface below changes it. If <b>cold air moves over a warmer surface</b> (k type), it is heated from below, becomes <b>unstable</b>, and rising currents give cumulus clouds and showers. If <b>warm air moves over a colder surface</b> (w type), its lower layer is chilled, it becomes <b>stable</b>, and we get fog, low stratus and drizzle rather than storms. Think of hot tea: put a cold lid over it and steam condenses on the lid. This idea of stability explains much everyday weather — and it explains what happens when two very different air masses meet.</p>`,
+          hi: `<p>वायुराशि घर पर नहीं रुकती। चलते हुए नीचे का धरातल उसे बदल देता है। यदि <b>ठंडी वायु गरम धरातल पर चले</b> (k प्रकार), तो वह नीचे से गरम होकर <b>अस्थिर</b> हो जाती है, और ऊपर उठती धाराएँ कपासी बादल और बौछारें देती हैं। यदि <b>गरम वायु ठंडे धरातल पर चले</b> (w प्रकार), तो उसकी निचली परत ठंडी होकर वह <b>स्थिर</b> हो जाती है, और तूफ़ान के बजाय कोहरा, नीचे स्तरी बादल और फुहार मिलती है। गरम चाय सोचिए: उस पर ठंडा ढक्कन रखें तो भाप ढक्कन पर संघनित होती है। स्थिरता का यह विचार रोज़ के बहुत से मौसम को समझाता है — और यह भी कि जब दो बहुत अलग वायुराशियाँ मिलती हैं तो क्या होता है।</p>`
+        }
+      },
+      {
+        title: { en: `Fronts and the cold front`, hi: `वाताग्र और ठंडा वाताग्र` },
+        body: {
+          en: `<p>Two air masses of different temperature and density do not mix easily; they meet along a sloping boundary called a <b>front</b>. Its formation is <b>frontogenesis</b> and its dying away is frontolysis. Fronts are mainly a <b>mid-latitude</b> feature, because tropical air masses are too similar to make sharp fronts. At a <b>cold front</b> (Diagram 1) heavy cold air pushes under warm air like a wedge or a snow-plough. The boundary is <b>steep</b>, so warm moist air is forced up quickly, building towering <b>cumulonimbus</b> clouds. The result is a narrow belt of <b>thunderstorms and short, heavy showers</b>, gusty winds, then a sharp drop in temperature and clearing skies after the front passes.</p>`,
+          hi: `<p>भिन्न तापमान और घनत्व वाली दो वायुराशियाँ आसानी से नहीं मिलतीं; वे एक ढलवाँ सीमा पर मिलती हैं जिसे <b>वाताग्र (front)</b> कहते हैं। इसका बनना <b>वाताग्र-जनन (frontogenesis)</b> और मिटना वाताग्र-क्षय है। वाताग्र मुख्यतः <b>मध्य अक्षांशों</b> की विशेषता हैं, क्योंकि उष्णकटिबंधीय वायुराशियाँ तीखे वाताग्र बनाने के लिए बहुत समान होती हैं। <b>ठंडे वाताग्र</b> (चित्र 1) पर भारी ठंडी वायु गरम वायु के नीचे फन्नी या बर्फ़-हल की तरह घुसती है। सीमा <b>खड़ी</b> होती है, इसलिए गरम नम वायु तेज़ी से ऊपर धकेली जाती है और ऊँचे <b>कपासी-वर्षी (cumulonimbus)</b> बादल बनते हैं। परिणाम: <b>गरज-तूफ़ान और छोटी, भारी बौछारों</b> की संकरी पट्टी, झोंकेदार पवन, फिर वाताग्र गुज़रने पर तापमान में तेज़ गिरावट और साफ़ आकाश।</p>`
+        }
+      },
+      {
+        title: { en: `The warm front`, hi: `गरम वाताग्र` },
+        body: {
+          en: `<p>At a <b>warm front</b> (Diagram 2) warm air advances and slides <b>gently up</b> over the retreating cold air, like a car driving slowly up a long ramp. Because the slope is gentle, clouds spread over hundreds of kilometres ahead of the surface front, in a regular sequence: high, thin <b>cirrus</b> first, then <b>cirrostratus</b> (which may make a halo round the Sun), then <b>altostratus</b>, and finally low, thick <b>nimbostratus</b> near the front. Rain is <b>light to moderate, steady and long-lasting</b>, falling over a wide area. So if you see cirrus thickening into a grey sheet over a day, a warm front and steady rain are probably on the way — an old forecasting rule.</p>`,
+          hi: `<p><b>गरम वाताग्र</b> (चित्र 2) पर गरम वायु आगे बढ़कर पीछे हटती ठंडी वायु के ऊपर <b>धीरे-धीरे</b> चढ़ती है, जैसे कार लंबी ढलान पर धीरे चढ़ती है। ढाल मंद होने से बादल सतही वाताग्र से सैकड़ों किलोमीटर आगे तक नियमित क्रम में फैलते हैं: पहले ऊँचे, पतले <b>पक्षाभ (cirrus)</b>, फिर <b>पक्षाभ-स्तरी (cirrostratus)</b> (जो सूर्य के चारों ओर प्रभामंडल बना सकते हैं), फिर <b>मध्य-स्तरी (altostratus)</b>, और अंत में वाताग्र के पास नीचे, मोटे <b>वर्षा-स्तरी (nimbostratus)</b>। वर्षा <b>हल्की से मध्यम, स्थिर और लंबी</b> होती है और विस्तृत क्षेत्र में गिरती है। इसलिए यदि एक दिन में पक्षाभ बादल मोटी धूसर चादर बनते दिखें, तो संभवतः गरम वाताग्र और लगातार वर्षा आने वाली है — एक पुराना पूर्वानुमान नियम।</p>`
+        }
+      },
+      {
+        title: { en: `Occluded and stationary fronts; the Bergen school`, hi: `अधिविष्ट और स्थिर वाताग्र; बर्गेन संप्रदाय` },
+        body: {
+          en: `<p>Cold fronts usually move faster than warm fronts. When a cold front catches up with a warm front, it lifts the warm air completely off the ground — an <b>occluded front</b>, the last stage of a temperate cyclone. When neither air mass advances, the boundary is a <b>stationary front</b>. On weather maps a cold front is drawn with blue triangles, a warm front with red semicircles, an occluded front with both on one line, and a stationary front with alternating triangles and semicircles on opposite sides. These ideas came from the <b>Bergen school</b> in Norway — Vilhelm and Jacob Bjerknes, Halvor Solberg and Tor Bergeron — around 1918–1922, whose <b>polar front theory</b> explained temperate cyclones as waves on the polar front (Topic 5).</p>`,
+          hi: `<p>ठंडे वाताग्र प्रायः गरम वाताग्रों से तेज़ चलते हैं। जब ठंडा वाताग्र गरम वाताग्र को पकड़ लेता है, तो वह गरम वायु को पूरी तरह धरातल से ऊपर उठा देता है — <b>अधिविष्ट वाताग्र (occluded front)</b>, शीतोष्ण चक्रवात की अंतिम अवस्था। जब कोई भी वायुराशि आगे न बढ़े, तो सीमा <b>स्थिर वाताग्र</b> है। मौसम मानचित्र पर ठंडा वाताग्र नीले त्रिकोणों से, गरम वाताग्र लाल अर्धवृत्तों से, अधिविष्ट वाताग्र एक ही रेखा पर दोनों से, और स्थिर वाताग्र विपरीत ओर बारी-बारी त्रिकोण और अर्धवृत्त से दिखाया जाता है। ये विचार नॉर्वे के <b>बर्गेन संप्रदाय</b> — विल्हेम और जैकब ब्यर्कनेस, हाल्वोर सोलबर्ग और टॉर बर्जरॉन — से लगभग 1918–1922 में आए, जिनके <b>ध्रुवीय वाताग्र सिद्धांत</b> ने शीतोष्ण चक्रवातों को ध्रुवीय वाताग्र पर लहरों के रूप में समझाया (टॉपिक 5)।</p>`
+        }
+      },
+      {
+        title: { en: `Remember this in the exam`, hi: `परीक्षा में यह याद रखें` },
+        body: {
+          en: `<p>Make a two-column table in your head. <b>Cold front</b>: steep slope, cold air undercuts, cumulonimbus, thunderstorms, short heavy rain, temperature falls after passage. <b>Warm front</b>: gentle slope, warm air overrides, cirrus → cirrostratus → altostratus → nimbostratus, long steady rain. Occlusion = cold front overtakes warm front. Air-mass pairs: cP–Siberia/Canada, cT–Sahara/Thar, mT–Gulf of Mexico, mP–northern Pacific and Atlantic. Polar front theory = Bergen school (Bjerknes). In a descriptive answer, draw both fronts side by side; label the slope, cloud types and type of rain.</p>`,
+          hi: `<p>मन में दो स्तंभ वाली तालिका बनाइए। <b>ठंडा वाताग्र</b>: खड़ी ढाल, ठंडी वायु नीचे घुसती है, कपासी-वर्षी, गरज-तूफ़ान, छोटी भारी वर्षा, गुज़रने के बाद तापमान गिरता है। <b>गरम वाताग्र</b>: मंद ढाल, गरम वायु ऊपर चढ़ती है, पक्षाभ → पक्षाभ-स्तरी → मध्य-स्तरी → वर्षा-स्तरी, लंबी स्थिर वर्षा। अधिविष्टन = ठंडा वाताग्र गरम को पकड़ लेता है। वायुराशि जोड़े: cP–साइबेरिया/कनाडा, cT–सहारा/थार, mT–मेक्सिको की खाड़ी, mP–उत्तरी प्रशांत और अटलांटिक। ध्रुवीय वाताग्र सिद्धांत = बर्गेन संप्रदाय (ब्यर्कनेस)। वर्णनात्मक उत्तर में दोनों वाताग्र साथ-साथ बनाइए; ढाल, बादलों के प्रकार और वर्षा का प्रकार नामांकित कीजिए।</p>`
+        }
+      }
+    ],
+    diagrams: [
+      {
+        title: { en: `Cold front in cross-section`, hi: `अनुप्रस्थ काट में ठंडा वाताग्र` },
+        svg: `<svg class="dg" viewBox="0 0 400 244" xmlns="http://www.w3.org/2000/svg">
+<rect class="f4" x="8" y="30" width="384" height="190"/>
+<path class="f1" d="M8 220 L225 220 Q190 212 170 160 L120 30 L8 30 Z"/>
+<path class="ln" d="M225 220 Q190 212 170 160 L120 30"/>
+<polygon class="f6" points="165,150 175,112 190,80 175,60 262,55 228,76 216,112 226,150"/>
+<line class="cool" x1="180" y1="160" x2="174" y2="196"/><line class="cool" x1="195" y1="160" x2="189" y2="200"/><line class="cool" x1="210" y1="160" x2="204" y2="204"/>
+<line class="ln" x1="40" y1="190" x2="130" y2="190" marker-end="url(#arr)"/>
+<path class="hot" d="M330 205 L250 190 Q215 170 205 130" marker-end="url(#arr)"/>
+<text class="tb" x="60" y="130" text-anchor="middle">Cold air</text><text class="ts" x="60" y="144" text-anchor="middle">(dense)</text>
+<text class="tb" x="320" y="110" text-anchor="middle">Warm, moist air</text>
+<text class="ts" x="215" y="46" text-anchor="middle">Cumulonimbus</text>
+<text class="ts" x="14" y="60">Steep front</text><line class="ln2" x1="72" y1="57" x2="130" y2="57"/>
+<text class="ts" x="320" y="160" text-anchor="middle">Heavy, short showers,</text><text class="ts" x="320" y="174" text-anchor="middle">thunderstorms</text>
+<line class="ln" x1="8" y1="220" x2="392" y2="220"/>
+<polygon class="F1" points="225,220 235,220 230,211"/>
+<text class="ts" x="120" y="236" text-anchor="middle">front moves →</text>
+</svg>`,
+        caption: {
+          en: `Dense cold air (blue) wedges under warm moist air (orange). The steep front forces rapid uplift, building cumulonimbus clouds with short, heavy showers and thunderstorms.`,
+          hi: `घनी ठंडी वायु (नीली) गरम नम वायु (नारंगी) के नीचे फन्नी की तरह घुसती है। खड़ा वाताग्र (Steep front) तेज़ उत्थान कराता है, जिससे कपासी-वर्षी (Cumulonimbus) बादल और छोटी भारी बौछारें व गरज-तूफ़ान आते हैं। नीला त्रिकोण = ठंडे वाताग्र का मानचित्र चिह्न।`
+        }
+      },
+      {
+        title: { en: `Warm front in cross-section`, hi: `अनुप्रस्थ काट में गरम वाताग्र` },
+        svg: `<svg class="dg" viewBox="0 0 400 244" xmlns="http://www.w3.org/2000/svg">
+<rect class="f4" x="8" y="30" width="384" height="190"/>
+<polygon class="f1" points="90,220 392,80 392,220"/>
+<line class="ln" x1="90" y1="220" x2="392" y2="80"/>
+<ellipse class="f6" cx="160" cy="165" rx="45" ry="14"/><ellipse class="f6" cx="240" cy="128" rx="40" ry="9"/><ellipse class="f6" cx="305" cy="98" rx="35" ry="6"/><ellipse class="f6" cx="355" cy="64" rx="28" ry="5"/>
+<text class="ts" x="160" y="169" text-anchor="middle">Nimbostratus</text><text class="ts" x="240" y="132" text-anchor="middle">Altostratus</text><text class="ts" x="305" y="86" text-anchor="middle">Cirrostratus</text><text class="ts" x="355" y="52" text-anchor="middle">Cirrus</text>
+<line class="cool" x1="130" y1="182" x2="128" y2="210"/><line class="cool" x1="145" y1="182" x2="143" y2="204"/><line class="cool" x1="160" y1="182" x2="158" y2="198"/><line class="cool" x1="175" y1="182" x2="173" y2="192"/>
+<path class="hot" d="M30 205 L95 200 L150 176" marker-end="url(#arr)"/>
+<text class="tb" x="70" y="80" text-anchor="middle">Warm air</text><text class="ts" x="70" y="94" text-anchor="middle">rises gently</text>
+<text class="tb" x="330" y="190" text-anchor="middle">Cold air (dense)</text>
+<line class="ln" x1="8" y1="220" x2="392" y2="220"/>
+<path class="F4" d="M84 220 A6 6 0 0 1 96 220 Z"/>
+<text class="ts" x="150" y="236" text-anchor="middle">Long, steady rain over a wide area</text>
+</svg>`,
+        caption: {
+          en: `Warm air slides gently up over the cold wedge. Ahead of the surface front the clouds lower and thicken in sequence: cirrus, cirrostratus, altostratus, nimbostratus, with long, steady rain near the front.`,
+          hi: `गरम वायु ठंडी फन्नी के ऊपर धीरे-धीरे चढ़ती है। सतही वाताग्र से आगे बादल क्रम से नीचे और मोटे होते हैं: पक्षाभ (Cirrus), पक्षाभ-स्तरी (Cirrostratus), मध्य-स्तरी (Altostratus), वर्षा-स्तरी (Nimbostratus); वाताग्र के पास लंबी, स्थिर वर्षा। लाल अर्धवृत्त = गरम वाताग्र का मानचित्र चिह्न।`
+        }
+      },
+      {
+        title: { en: `Air mass classification (Bergeron)`, hi: `वायुराशि वर्गीकरण (बर्जरॉन)` },
+        svg: `<svg class="dg" viewBox="0 0 400 244" xmlns="http://www.w3.org/2000/svg">
+<rect class="f6" x="90" y="30" width="150" height="30"/><rect class="f6" x="240" y="30" width="150" height="30"/>
+<rect class="f6" x="10" y="60" width="80" height="70"/><rect class="f6" x="10" y="130" width="80" height="70"/>
+<rect class="f1" x="90" y="60" width="150" height="70"/><rect class="f7" x="240" y="60" width="150" height="70"/>
+<rect class="f3" x="90" y="130" width="150" height="70"/><rect class="f4" x="240" y="130" width="150" height="70"/>
+<rect class="ln" x="90" y="30" width="300" height="170"/><rect class="ln" x="10" y="60" width="80" height="140"/>
+<line class="ln" x1="240" y1="30" x2="240" y2="200"/><line class="ln" x1="10" y1="130" x2="390" y2="130"/><line class="ln" x1="90" y1="60" x2="390" y2="60"/>
+<text class="tb" x="165" y="50" text-anchor="middle">c: continental (dry)</text><text class="tb" x="315" y="50" text-anchor="middle">m: maritime (moist)</text>
+<text class="tb" x="50" y="92" text-anchor="middle">P: Polar</text><text class="ts" x="50" y="106" text-anchor="middle">(cold)</text>
+<text class="tb" x="50" y="162" text-anchor="middle">T: Tropical</text><text class="ts" x="50" y="176" text-anchor="middle">(warm)</text>
+<text class="tb" x="165" y="90" text-anchor="middle">cP: cold, dry</text><text class="ts" x="165" y="108" text-anchor="middle">Siberia, N Canada</text>
+<text class="tb" x="315" y="90" text-anchor="middle">mP: cool, moist</text><text class="ts" x="315" y="108" text-anchor="middle">N Pacific, N Atlantic</text>
+<text class="tb" x="165" y="160" text-anchor="middle">cT: hot, dry</text><text class="ts" x="165" y="178" text-anchor="middle">Sahara, Arabia, Thar</text>
+<text class="tb" x="315" y="160" text-anchor="middle">mT: warm, moist</text><text class="ts" x="315" y="178" text-anchor="middle">Gulf of Mexico</text>
+<text class="ts" x="14" y="220">k: colder than surface</text><text class="ts" x="14" y="234">→ unstable, showers</text>
+<text class="ts" x="210" y="220">w: warmer than surface</text><text class="ts" x="210" y="234">→ stable, fog, drizzle</text>
+</svg>`,
+        caption: {
+          en: `First letter = moisture (c dry, m moist); capital letter = temperature (P polar, T tropical; also A Arctic, E equatorial). Each cell gives the character and a typical source region.`,
+          hi: `पहला अक्षर = नमी (c शुष्क/महाद्वीपीय, m नम/सामुद्रिक); बड़ा अक्षर = तापमान (P ध्रुवीय, T उष्णकटिबंधीय; A आर्कटिक, E विषुवतीय भी)। हर खाने में स्वभाव और विशिष्ट उद्गम क्षेत्र दिया है। k = धरातल से ठंडी (अस्थिर), w = धरातल से गरम (स्थिर)।`
+        }
+      }
+    ],
+    mistakes: [
+      { en: `A cold front has a steep slope and short heavy rain; a warm front has a gentle slope and long steady rain — not the other way round.`, hi: `ठंडे वाताग्र की ढाल खड़ी और वर्षा छोटी-भारी होती है; गरम वाताग्र की ढाल मंद और वर्षा लंबी-स्थिर — उलटा नहीं।` },
+      { en: `"c" stands for continental (dry), not cold; "m" for maritime (moist).`, hi: `"c" का अर्थ महाद्वीपीय (शुष्क) है, ठंडा नहीं; "m" का अर्थ सामुद्रिक (नम)।` },
+      { en: `Fronts are typical of middle latitudes, not the tropics.`, hi: `वाताग्र मध्य अक्षांशों की विशेषता हैं, उष्ण कटिबंध की नहीं।` }
+    ],
+    check: [
+      { q: { en: `What is the source region of cT air?`, hi: `cT वायु का उद्गम क्षेत्र क्या है?` }, a: { en: `Hot deserts: Sahara, Arabia, Thar.`, hi: `गरम मरुस्थल: सहारा, अरब, थार।` } },
+      { q: { en: `Which cloud dominates a cold front?`, hi: `ठंडे वाताग्र पर कौन-सा बादल प्रधान है?` }, a: { en: `Cumulonimbus.`, hi: `कपासी-वर्षी (cumulonimbus)।` } },
+      { q: { en: `Give the cloud sequence ahead of a warm front.`, hi: `गरम वाताग्र से आगे बादलों का क्रम बताइए।` }, a: { en: `Cirrus → cirrostratus → altostratus → nimbostratus.`, hi: `पक्षाभ → पक्षाभ-स्तरी → मध्य-स्तरी → वर्षा-स्तरी।` } },
+      { q: { en: `What is an occluded front?`, hi: `अधिविष्ट वाताग्र क्या है?` }, a: { en: `Where a cold front overtakes a warm front and lifts the warm air off the ground.`, hi: `जहाँ ठंडा वाताग्र गरम वाताग्र को पकड़कर गरम वायु को धरातल से ऊपर उठा दे।` } },
+      { q: { en: `Who proposed the polar front theory?`, hi: `ध्रुवीय वाताग्र सिद्धांत किसने दिया?` }, a: { en: `The Bergen school (V. and J. Bjerknes and colleagues).`, hi: `बर्गेन संप्रदाय (वी. और जे. ब्यर्कनेस और साथी)।` } }
     ]
   }
 });
