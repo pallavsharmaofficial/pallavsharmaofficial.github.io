@@ -292,3 +292,158 @@ Object.assign(window.NETDATA.extra, {
     ]
   }
 });
+
+Object.assign(window.NETDATA.extra, {
+  'g2-t3': {
+    level: 2,
+    minutes: 45,
+    before: {
+      en: `Recall the latitudinal heat surplus and deficit (Topic 2). Winds and pressure belts are the atmosphere’s way of moving that heat.`,
+      hi: `अक्षांशीय ऊष्मा अधिशेष और कमी (टॉपिक 2) याद करें। पवनें और वायुदाब पेटियाँ उस ऊष्मा को ले जाने का वायुमंडल का तरीका हैं।`
+    },
+    goals: [
+      { en: `Explain the forces that drive and steer winds.`, hi: `पवनों को चलाने और मोड़ने वाले बलों को समझा सकें।` },
+      { en: `Draw the pressure belts and planetary winds on a globe and the three-cell model.`, hi: `ग्लोब पर वायुदाब पेटियाँ व ग्रहीय पवनें और त्रि-कोशिकीय मॉडल बना सकें।` },
+      { en: `Match local winds with their regions and explain the föhn effect.`, hi: `स्थानीय पवनों को उनके क्षेत्रों से मिला सकें और फ़ॉन प्रभाव समझा सकें।` },
+      { en: `Describe the main jet streams and their importance.`, hi: `प्रमुख जेट धाराएँ और उनका महत्व बता सकें।` }
+    ],
+    steps: [
+      {
+        title: { en: `Air has weight`, hi: `वायु का भार होता है` },
+        body: {
+          en: `<p>The column of air above you presses down on every square centimetre of your body. This weight of air is <b>air pressure</b>. At sea level the average is about <b>1013.25 millibars</b>. Climb a hill and there is less air above you, so pressure falls — near the ground by roughly 1 mb for every 10 m. On weather maps, places of equal pressure are joined by <b>isobars</b>. Air always tries to move from <b>high pressure to low pressure</b>, just as water flows downhill; that moving air is <b>wind</b>. Think of a bicycle tyre: open the valve and air rushes out from high pressure inside to low pressure outside.</p>`,
+          hi: `<p>आपके ऊपर की वायु का स्तंभ आपके शरीर के हर वर्ग सेंटीमीटर पर दबाव डालता है। वायु का यह भार <b>वायुदाब</b> है। समुद्र तल पर औसत लगभग <b>1013.25 मिलीबार</b> है। पहाड़ी पर चढ़ें तो ऊपर वायु कम होती है, इसलिए दाब घटता है — धरातल के पास लगभग हर 10 मीटर पर 1 मिलीबार। मौसम मानचित्रों पर समान दाब वाले स्थान <b>समदाब रेखाओं (isobars)</b> से जोड़े जाते हैं। वायु सदा <b>उच्च दाब से निम्न दाब</b> की ओर जाना चाहती है, जैसे पानी ढलान पर बहता है; यही चलती वायु <b>पवन</b> है। साइकिल के टायर को सोचिए: वाल्व खोलते ही अंदर के उच्च दाब से हवा बाहर के निम्न दाब की ओर दौड़ती है।</p>`
+        }
+      },
+      {
+        title: { en: `Three forces on the wind`, hi: `पवन पर तीन बल` },
+        body: {
+          en: `<p>The <b>pressure gradient force</b> starts the wind; where isobars are close together the gradient is steep and winds are strong. The <b>Coriolis force</b>, caused by the Earth’s rotation, deflects moving air to the <b>right in the northern hemisphere</b> and to the <b>left in the southern</b> (Ferrel’s law). It is zero at the equator and greatest at the poles. <b>Friction</b> with the ground slows surface winds, so they cross isobars at an angle. High above the ground, where friction is absent, the pressure gradient and Coriolis force balance, and the wind blows <b>parallel to the isobars</b> — the <b>geostrophic wind</b>. Buys Ballot’s law: in the northern hemisphere, stand with your back to the wind and low pressure is on your left.</p>`,
+          hi: `<p><b>दाब प्रवणता बल</b> पवन को आरंभ करता है; जहाँ समदाब रेखाएँ पास-पास हों वहाँ प्रवणता तीव्र और पवनें तेज़ होती हैं। पृथ्वी के घूर्णन से उत्पन्न <b>कोरिऑलिस बल</b> चलती वायु को <b>उत्तरी गोलार्ध में दाईं ओर</b> और <b>दक्षिणी में बाईं ओर</b> मोड़ता है (फ़ेरल का नियम)। यह भूमध्य रेखा पर शून्य और ध्रुवों पर अधिकतम है। धरातल से <b>घर्षण</b> सतही पवनों को धीमा करता है, इसलिए वे समदाब रेखाओं को कोण पर काटती हैं। धरातल से बहुत ऊपर, जहाँ घर्षण नहीं, दाब प्रवणता और कोरिऑलिस बल संतुलित होते हैं और पवन <b>समदाब रेखाओं के समानांतर</b> चलती है — <b>भूविक्षेपी (geostrophic) पवन</b>। बाइज़ बैलट का नियम: उत्तरी गोलार्ध में पवन की ओर पीठ करके खड़े हों तो निम्न दाब बाईं ओर होता है।</p>`
+        }
+      },
+      {
+        title: { en: `The pressure belts`, hi: `वायुदाब पेटियाँ` },
+        body: {
+          en: `<p>Look at Diagram 1. At the equator, strong heating makes air rise, creating the <b>equatorial low</b> — a calm belt called the <b>doldrums</b>, where the trade winds meet in the <b>ITCZ</b>. This low is <b>thermal</b> (caused by heat). Around <b>30°–35°</b> the risen air sinks back, piling up as the <b>subtropical highs</b> — the <b>horse latitudes</b>, home of the world’s hot deserts. Around <b>60°–65°</b> lie the <b>subpolar lows</b>, where westerlies meet cold polar air. At the poles cold dense air forms the <b>polar highs</b>. Remember: equatorial low and polar high are thermal; subtropical high and subpolar low are <b>dynamic</b> (caused by air motion). All belts shift north in the northern summer and south in winter, following the Sun.</p>`,
+          hi: `<p>चित्र 1 देखिए। भूमध्य रेखा पर तीव्र तापन से वायु ऊपर उठती है और <b>विषुवतीय निम्न दाब</b> बनता है — शांत पेटी जिसे <b>डोलड्रम</b> कहते हैं, जहाँ व्यापारिक पवनें <b>ITCZ</b> में मिलती हैं। यह निम्न दाब <b>तापीय</b> (ऊष्मा से बना) है। लगभग <b>30°–35°</b> पर ऊपर उठी वायु नीचे बैठकर <b>उपोष्ण उच्च दाब</b> बनाती है — <b>अश्व अक्षांश</b>, जहाँ संसार के गरम मरुस्थल हैं। लगभग <b>60°–65°</b> पर <b>उपध्रुवीय निम्न दाब</b> है, जहाँ पछुआ पवनें ठंडी ध्रुवीय वायु से मिलती हैं। ध्रुवों पर ठंडी घनी वायु <b>ध्रुवीय उच्च दाब</b> बनाती है। याद रखें: विषुवतीय निम्न और ध्रुवीय उच्च तापीय हैं; उपोष्ण उच्च और उपध्रुवीय निम्न <b>गतिक (dynamic)</b> — वायु की गति से बने। सभी पेटियाँ सूर्य के साथ उत्तरी ग्रीष्म में उत्तर और शीत में दक्षिण खिसकती हैं।</p>`
+        }
+      },
+      {
+        title: { en: `Planetary winds and the three cells`, hi: `ग्रहीय पवनें और तीन कोशिकाएँ` },
+        body: {
+          en: `<p>Between the belts blow the <b>planetary winds</b>. From the subtropical highs towards the equator blow the <b>trade winds</b> — deflected to become north-east trades in the northern hemisphere and south-east trades in the southern. From the subtropical highs towards the subpolar lows blow the <b>westerlies</b>; they are stronger and steadier in the southern hemisphere because there is little land to slow them — the "Roaring Forties, Furious Fifties, Shrieking Sixties". From the poles blow the <b>polar easterlies</b>. In the vertical, these form three cells (Diagram 2): the thermally driven <b>Hadley cell</b> (George Hadley, 1735) in the tropics, the <b>Ferrel cell</b> in mid-latitudes (an indirect cell driven by its neighbours), and the <b>Polar cell</b>. An east–west cell over the equatorial Pacific is the <b>Walker circulation</b>.</p>`,
+          hi: `<p>पेटियों के बीच <b>ग्रहीय पवनें</b> चलती हैं। उपोष्ण उच्च दाब से भूमध्य रेखा की ओर <b>व्यापारिक पवनें</b> चलती हैं — मुड़कर उत्तरी गोलार्ध में उत्तर-पूर्वी और दक्षिणी में दक्षिण-पूर्वी व्यापारिक पवनें बनती हैं। उपोष्ण उच्च दाब से उपध्रुवीय निम्न दाब की ओर <b>पछुआ पवनें (westerlies)</b> चलती हैं; दक्षिणी गोलार्ध में ये अधिक तेज़ और स्थिर हैं क्योंकि उन्हें रोकने को स्थल कम है — "गरजता चालीसा, प्रचंड पचासा, चीखता साठा"। ध्रुवों से <b>ध्रुवीय पूर्वी पवनें</b> चलती हैं। ऊर्ध्वाधर रूप में ये तीन कोशिकाएँ बनाती हैं (चित्र 2): उष्ण कटिबंध में तापीय <b>हैडली कोशिका</b> (जॉर्ज हैडली, 1735), मध्य अक्षांशों में <b>फ़ेरल कोशिका</b> (पड़ोसी कोशिकाओं से चलने वाली अप्रत्यक्ष कोशिका), और <b>ध्रुवीय कोशिका</b>। विषुवतीय प्रशांत पर पूर्व–पश्चिम कोशिका <b>वॉकर परिसंचरण</b> है।</p>`
+        }
+      },
+      {
+        title: { en: `Local winds and the föhn effect`, hi: `स्थानीय पवनें और फ़ॉन प्रभाव` },
+        body: {
+          en: `<p>Local winds are favourite match-list items. <b>Hot, dry</b>: Loo (north India), Sirocco (Sahara to Italy), Khamsin (Egypt), Harmattan (dry north-east wind over West Africa, called "the doctor" because it relieves humid heat), Brickfielder (Australia), Santa Ana (California). <b>Warm, dry descending</b>: Föhn (Alps), <b>Chinook</b> ("snow eater", Rocky Mountains), Zonda (Argentina). Diagram 3 shows why they are warm: moist air rising on the windward side cools and drops its moisture as rain; descending on the lee side, the now-dry air is compressed and warms at the faster dry rate, so it arrives warmer and drier than it started. <b>Cold</b>: Mistral (Rhône valley, France), Bora (Adriatic coast), Blizzard (polar regions), Pampero (Argentina). Daily winds: land and sea breezes; valley breezes up-slope by day, mountain breezes down-slope at night.</p>`,
+          hi: `<p>स्थानीय पवनें सुमेलन की प्रिय सामग्री हैं। <b>गरम, शुष्क</b>: लू (उत्तर भारत), सिरोको (सहारा से इटली), खमसिन (मिस्र), हरमट्टन (पश्चिम अफ्रीका पर शुष्क उत्तर-पूर्वी पवन, आर्द्र गर्मी से राहत देने के कारण "डॉक्टर"), ब्रिकफ़ील्डर (ऑस्ट्रेलिया), सांता एना (कैलिफ़ोर्निया)। <b>गरम, शुष्क अवरोही</b>: फ़ॉन (आल्प्स), <b>चिनूक</b> ("हिम भक्षक", रॉकी पर्वत), ज़ोंडा (अर्जेंटीना)। चित्र 3 दिखाता है कि ये गरम क्यों होती हैं: पवनमुखी ढाल पर ऊपर उठती नम वायु ठंडी होकर नमी वर्षा के रूप में गिरा देती है; पवनविमुखी ढाल पर उतरते हुए अब शुष्क वायु दबकर तेज़ शुष्क दर से गरम होती है, इसलिए वह आरंभ से अधिक गरम और शुष्क पहुँचती है। <b>ठंडी</b>: मिस्ट्रल (रोन घाटी, फ़्रांस), बोरा (एड्रियाटिक तट), ब्लिज़र्ड (ध्रुवीय क्षेत्र), पैम्पेरो (अर्जेंटीना)। दैनिक पवनें: स्थल और समुद्री समीर; दिन में घाटी समीर ढाल पर ऊपर, रात में पर्वत समीर ढाल से नीचे।</p>`
+        }
+      },
+      {
+        title: { en: `Jet streams: rivers of fast air`, hi: `जेट धाराएँ: तेज़ वायु की नदियाँ` },
+        body: {
+          en: `<p>High up, near the tropopause (about 9–14 km), flow narrow bands of very fast wind called <b>jet streams</b>; most are <b>westerly</b>. The <b>subtropical westerly jet (STJ)</b> lies around 30° latitude at about 12 km, near the top of the Hadley cell (see Diagram 2). The <b>polar front jet (PFJ)</b> lies around 40°–60°, a little lower, and swings in large waves called <b>Rossby waves</b>. A special <b>tropical easterly jet (TEJ)</b> develops over peninsular India in summer, around 15°N. Why do we care? Jets steer cyclones and western disturbances, control the timing of monsoon onset (Topic 6), and aircraft use them to save fuel when flying eastward.</p>`,
+          hi: `<p>ऊपर, क्षोभसीमा के पास (लगभग 9–14 किमी), बहुत तेज़ पवन की संकरी पट्टियाँ बहती हैं जिन्हें <b>जेट धाराएँ</b> कहते हैं; अधिकांश <b>पछुआ (westerly)</b> हैं। <b>उपोष्ण पछुआ जेट (STJ)</b> लगभग 30° अक्षांश पर लगभग 12 किमी ऊँचाई पर, हैडली कोशिका के शीर्ष के पास है (चित्र 2)। <b>ध्रुवीय वाताग्र जेट (PFJ)</b> लगभग 40°–60° पर, थोड़ा नीचे, बड़ी लहरों में झूलती है जिन्हें <b>रॉस्बी तरंगें</b> कहते हैं। एक विशेष <b>उष्णकटिबंधीय पूर्वी जेट (TEJ)</b> ग्रीष्म में प्रायद्वीपीय भारत पर, लगभग 15°उ पर, बनती है। हमें क्यों परवाह है? जेट धाराएँ चक्रवातों और पश्चिमी विक्षोभों को दिशा देती हैं, मानसून के आगमन का समय नियंत्रित करती हैं (टॉपिक 6), और विमान पूर्व की ओर उड़ते समय ईंधन बचाने के लिए इनका उपयोग करते हैं।</p>`
+        }
+      },
+      {
+        title: { en: `Remember this in the exam`, hi: `परीक्षा में यह याद रखें` },
+        body: {
+          en: `<p>Four belts per hemisphere: <b>equatorial low (thermal) – subtropical high (dynamic) – subpolar low (dynamic) – polar high (thermal)</b>. Horse latitudes = subtropical high; doldrums = equatorial low. Coriolis: right in the north, left in the south, zero at the equator. Westerlies are stronger in the south because of less land — a classic Assertion–Reason pair where both are true and R explains A. Local-wind pairs: Chinook–Rockies, Mistral–Rhône, Harmattan–West Africa, Sirocco–Sahara/Italy. Jet streams are mostly westerly; the TEJ over India is the exception. In an answer, draw Diagram 1 or 2 — examiners expect a labelled globe or cell diagram here.</p>`,
+          hi: `<p>हर गोलार्ध में चार पेटियाँ: <b>विषुवतीय निम्न (तापीय) – उपोष्ण उच्च (गतिक) – उपध्रुवीय निम्न (गतिक) – ध्रुवीय उच्च (तापीय)</b>। अश्व अक्षांश = उपोष्ण उच्च; डोलड्रम = विषुवतीय निम्न। कोरिऑलिस: उत्तर में दाएँ, दक्षिण में बाएँ, भूमध्य रेखा पर शून्य। कम स्थल के कारण दक्षिण में पछुआ अधिक प्रबल — अभिकथन–कारण का क्लासिक जोड़ा जहाँ दोनों सही हैं और R, A की व्याख्या करता है। स्थानीय पवन जोड़े: चिनूक–रॉकी, मिस्ट्रल–रोन, हरमट्टन–पश्चिम अफ्रीका, सिरोको–सहारा/इटली। जेट धाराएँ अधिकतर पछुआ हैं; भारत पर TEJ अपवाद है। उत्तर में चित्र 1 या 2 बनाइए — यहाँ परीक्षक नामांकित ग्लोब या कोशिका चित्र की अपेक्षा करते हैं।</p>`
+        }
+      }
+    ],
+    diagrams: [
+      {
+        title: { en: `Pressure belts and planetary winds`, hi: `वायुदाब पेटियाँ और ग्रहीय पवनें` },
+        svg: `<svg class="dg" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+<circle class="f1" cx="200" cy="210" r="180"/><circle class="ln" cx="200" cy="210" r="180"/>
+<line class="ln" x1="20" y1="210" x2="122" y2="210"/><line class="ln" x1="278" y1="210" x2="380" y2="210"/>
+<line class="dash" x1="44" y1="120" x2="140" y2="120"/><line class="dash" x1="260" y1="120" x2="356" y2="120"/>
+<line class="dash" x1="44" y1="300" x2="140" y2="300"/><line class="dash" x1="260" y1="300" x2="356" y2="300"/>
+<line class="dash" x1="110" y1="54" x2="155" y2="54"/><line class="dash" x1="245" y1="54" x2="290" y2="54"/>
+<line class="dash" x1="110" y1="366" x2="155" y2="366"/><line class="dash" x1="245" y1="366" x2="290" y2="366"/>
+<text class="tb" x="200" y="214" text-anchor="middle">Equatorial Low (ITCZ)</text>
+<text class="ts" x="200" y="228" text-anchor="middle">(doldrums)</text>
+<text class="tb" x="200" y="124" text-anchor="middle">Subtropical High</text><text class="ts" x="200" y="137" text-anchor="middle">(horse latitudes)</text>
+<text class="tb" x="200" y="304" text-anchor="middle">Subtropical High</text><text class="ts" x="200" y="317" text-anchor="middle">(horse latitudes)</text>
+<text class="tb" x="200" y="58" text-anchor="middle">Subpolar Low</text><text class="tb" x="200" y="370" text-anchor="middle">Subpolar Low</text>
+<text class="ts" x="200" y="22" text-anchor="middle">Polar High (90°N)</text><text class="ts" x="200" y="406" text-anchor="middle">Polar High (90°S)</text>
+<text class="ts" x="200" y="42" text-anchor="middle">Easterlies</text><text class="ts" x="200" y="386" text-anchor="middle">Easterlies</text>
+<text class="tb" x="110" y="172" text-anchor="middle">NE Trades</text><text class="tb" x="110" y="258" text-anchor="middle">SE Trades</text>
+<text class="tb" x="130" y="95" text-anchor="middle">Westerlies</text><text class="tb" x="130" y="340" text-anchor="middle">Westerlies</text>
+<line class="ln" x1="310" y1="145" x2="270" y2="192" marker-end="url(#arr)"/><line class="ln" x1="260" y1="145" x2="220" y2="192" marker-end="url(#arr)"/>
+<line class="ln" x1="310" y1="280" x2="270" y2="235" marker-end="url(#arr)"/><line class="ln" x1="355" y1="280" x2="318" y2="238" marker-end="url(#arr)"/>
+<line class="ln" x1="230" y1="112" x2="262" y2="72" marker-end="url(#arr)"/><line class="ln" x1="280" y1="112" x2="310" y2="78" marker-end="url(#arr)"/>
+<line class="ln" x1="240" y1="324" x2="268" y2="356" marker-end="url(#arr)"/><line class="ln" x1="285" y1="324" x2="310" y2="350" marker-end="url(#arr)"/>
+<text class="ts" x="30" y="214" text-anchor="start">0°</text><text class="ts" x="48" y="116">30°N</text><text class="ts" x="48" y="314">30°S</text>
+</svg>`,
+        caption: {
+          en: `Four pressure belts in each hemisphere and the winds between them. Arrows show the direction the winds blow after Coriolis deflection: NE and SE trades towards the ITCZ, westerlies towards the subpolar lows.`,
+          hi: `हर गोलार्ध में चार वायुदाब पेटियाँ और उनके बीच की पवनें। तीर कोरिऑलिस विक्षेपण के बाद पवनों की दिशा दिखाते हैं: उत्तर-पूर्वी और दक्षिण-पूर्वी व्यापारिक पवनें (NE/SE Trades) ITCZ की ओर, पछुआ पवनें (Westerlies) उपध्रुवीय निम्न दाब (Subpolar Low) की ओर। Equatorial Low = विषुवतीय निम्न, Subtropical High = उपोष्ण उच्च (अश्व अक्षांश), Polar High = ध्रुवीय उच्च, Easterlies = ध्रुवीय पूर्वी पवनें।`
+        }
+      },
+      {
+        title: { en: `Three-cell model of general circulation (northern hemisphere)`, hi: `सामान्य परिसंचरण का त्रि-कोशिकीय मॉडल (उत्तरी गोलार्ध)` },
+        svg: `<svg class="dg" viewBox="0 0 400 310" xmlns="http://www.w3.org/2000/svg">
+<path class="dash" d="M30 40 L146 50"/><path class="dash" d="M150 75 L380 120"/>
+<text class="ts" x="326" y="100">Tropopause</text>
+<line class="ln" x1="30" y1="250" x2="388" y2="250"/>
+<path class="hot" d="M45 225 L45 85" marker-end="url(#arr)"/><path class="ln" d="M52 72 L118 72" marker-end="url(#arr)"/><path class="ln" d="M132 85 L132 225" marker-end="url(#arr)"/><path class="ln" d="M120 238 L58 238" marker-end="url(#arr)"/>
+<path class="ln" d="M160 112 L160 225" marker-end="url(#arr)"/><path class="ln" d="M172 238 L238 238" marker-end="url(#arr)"/><path class="hot" d="M250 225 L250 112" marker-end="url(#arr)"/><path class="ln" d="M238 100 L172 100" marker-end="url(#arr)"/>
+<path class="hot" d="M276 225 L276 142" marker-end="url(#arr)"/><path class="ln" d="M288 130 L356 130" marker-end="url(#arr)"/><path class="cool" d="M368 142 L368 225" marker-end="url(#arr)"/><path class="ln" d="M356 238 L288 238" marker-end="url(#arr)"/>
+<text class="tb" x="88" y="150" text-anchor="middle">Hadley</text><text class="ts" x="88" y="164" text-anchor="middle">cell</text>
+<text class="tb" x="205" y="170" text-anchor="middle">Ferrel</text><text class="ts" x="205" y="184" text-anchor="middle">cell</text>
+<text class="tb" x="322" y="185" text-anchor="middle">Polar</text><text class="ts" x="322" y="199" text-anchor="middle">cell</text>
+<circle class="F4" cx="147" cy="56" r="6"/><text class="ts" x="157" y="52">STJ</text>
+<circle class="F1" cx="263" cy="92" r="6"/><text class="ts" x="273" y="88">PFJ</text>
+<text class="ts" x="88" y="264" text-anchor="middle">NE trades</text><text class="ts" x="205" y="264" text-anchor="middle">Westerlies</text><text class="ts" x="322" y="264" text-anchor="middle">Polar easterlies</text>
+<text class="ts" x="30" y="282" text-anchor="middle">0°</text><text class="ts" x="147" y="282" text-anchor="middle">30°</text><text class="ts" x="263" y="282" text-anchor="middle">60°</text><text class="ts" x="386" y="282" text-anchor="end">90°N</text>
+<text class="ts" x="14" y="298">ITCZ (Low)</text><text class="ts" x="147" y="298" text-anchor="middle">High</text><text class="ts" x="263" y="298" text-anchor="middle">Low</text><text class="ts" x="386" y="298" text-anchor="end">High</text>
+</svg>`,
+        caption: {
+          en: `Air rises at the equator and at 60° (red arrows) and sinks at 30° and at the pole. The Hadley and Polar cells are thermally direct; the Ferrel cell in between turns the opposite way. Jet streams (STJ, PFJ) blow near the tropopause breaks.`,
+          hi: `वायु भूमध्य रेखा और 60° पर ऊपर उठती है (लाल तीर) और 30° तथा ध्रुव पर नीचे बैठती है। हैडली (Hadley) और ध्रुवीय (Polar) कोशिकाएँ तापीय प्रत्यक्ष हैं; बीच की फ़ेरल (Ferrel) कोशिका उलटी दिशा में घूमती है। सतह पर: व्यापारिक पवनें, पछुआ, ध्रुवीय पूर्वी पवनें। जेट धाराएँ (STJ = उपोष्ण जेट, PFJ = ध्रुवीय वाताग्र जेट) क्षोभसीमा (Tropopause) के टूटने के पास बहती हैं।`
+        }
+      },
+      {
+        title: { en: `Föhn / Chinook effect`, hi: `फ़ॉन / चिनूक प्रभाव` },
+        svg: `<svg class="dg" viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+<polygon class="f8" points="100,220 200,60 300,220"/><polygon class="ln" points="100,220 200,60 300,220"/>
+<line class="ln" x1="8" y1="220" x2="392" y2="220"/>
+<ellipse class="f6" cx="150" cy="110" rx="40" ry="18"/>
+<line class="cool" x1="132" y1="132" x2="126" y2="152"/><line class="cool" x1="148" y1="132" x2="142" y2="152"/><line class="cool" x1="164" y1="132" x2="158" y2="152"/>
+<path class="cool" d="M20 200 L95 196 Q150 140 196 52"/>
+<path class="hot" d="M204 52 Q250 140 305 196 L384 200" marker-end="url(#arr)"/>
+<text class="ts" x="140" y="86" text-anchor="middle">Clouds + rain</text>
+<text class="ts" x="20" y="170">Moist air rises,</text><text class="ts" x="20" y="184">cools, condenses</text>
+<text class="tb" x="386" y="120" text-anchor="end">Föhn / Chinook</text>
+<text class="ts" x="386" y="140" text-anchor="end">Dry air sinks,</text><text class="ts" x="386" y="154" text-anchor="end">warms (compression)</text>
+<text class="ts" x="14" y="234">Windward side</text><text class="ts" x="386" y="234" text-anchor="end">Leeward: rain shadow</text>
+</svg>`,
+        caption: {
+          en: `Moist air cools as it rises on the windward side and loses moisture as rain. On the lee side the dry air sinks and warms by compression at the faster dry rate, arriving as a warm, dry wind — Föhn in the Alps, Chinook in the Rockies.`,
+          hi: `पवनमुखी ढाल (Windward side) पर ऊपर उठती नम वायु ठंडी होकर नमी वर्षा के रूप में खो देती है। पवनविमुखी ढाल (Leeward) पर शुष्क वायु नीचे उतरते हुए दबाव से तेज़ शुष्क दर पर गरम होती है और गरम, शुष्क पवन बनकर पहुँचती है — आल्प्स में फ़ॉन, रॉकी में चिनूक। Rain shadow = वृष्टि छाया।`
+        }
+      }
+    ],
+    mistakes: [
+      { en: `Subtropical highs and subpolar lows are dynamic; equatorial low and polar highs are thermal.`, hi: `उपोष्ण उच्च और उपध्रुवीय निम्न गतिक हैं; विषुवतीय निम्न और ध्रुवीय उच्च तापीय हैं।` },
+      { en: `Horse latitudes are the subtropical highs (~30°–35°), not the equatorial calms (doldrums).`, hi: `अश्व अक्षांश उपोष्ण उच्च दाब (~30°–35°) हैं, विषुवतीय शांत पेटी (डोलड्रम) नहीं।` },
+      { en: `Chinook is a warm wind of the Rockies; Mistral is a cold wind of the Rhône valley. Do not mix hot and cold winds.`, hi: `चिनूक रॉकी की गरम पवन है; मिस्ट्रल रोन घाटी की ठंडी पवन। गरम और ठंडी पवनों को न मिलाएँ।` },
+      { en: `Most jet streams are westerly; only the tropical easterly jet (TEJ) over India in summer is easterly.`, hi: `अधिकांश जेट धाराएँ पछुआ हैं; केवल ग्रीष्म में भारत पर उष्णकटिबंधीय पूर्वी जेट (TEJ) पूर्वी है।` }
+    ],
+    check: [
+      { q: { en: `What is the average sea-level pressure?`, hi: `समुद्र तल पर औसत वायुदाब कितना है?` }, a: { en: `About 1013.25 mb.`, hi: `लगभग 1013.25 मिलीबार।` } },
+      { q: { en: `Where is the Coriolis force zero?`, hi: `कोरिऑलिस बल कहाँ शून्य है?` }, a: { en: `At the equator.`, hi: `भूमध्य रेखा पर।` } },
+      { q: { en: `Why are westerlies stronger in the southern hemisphere?`, hi: `दक्षिणी गोलार्ध में पछुआ पवनें अधिक प्रबल क्यों हैं?` }, a: { en: `Less land (more ocean), so less friction and obstruction.`, hi: `कम स्थल (अधिक महासागर), इसलिए कम घर्षण और रुकावट।` } },
+      { q: { en: `Which local wind is called the "snow eater"?`, hi: `किस स्थानीय पवन को "हिम भक्षक" कहते हैं?` }, a: { en: `Chinook (Rocky Mountains).`, hi: `चिनूक (रॉकी पर्वत)।` } },
+      { q: { en: `What is a geostrophic wind?`, hi: `भूविक्षेपी पवन क्या है?` }, a: { en: `Upper-air wind blowing parallel to isobars when pressure gradient and Coriolis force balance.`, hi: `ऊपरी वायु की पवन जो दाब प्रवणता और कोरिऑलिस बल के संतुलन पर समदाब रेखाओं के समानांतर चलती है।` } }
+    ]
+  }
+});
