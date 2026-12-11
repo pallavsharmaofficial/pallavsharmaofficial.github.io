@@ -382,3 +382,189 @@ window.NETDATA.units.push({
     }
   ]
 });
+
+(function () {
+  var AR = [
+    { en: 'Both (A) and (R) are true and (R) is the correct explanation of (A)', hi: '(A) और (R) दोनों सही हैं तथा (R), (A) की सही व्याख्या है' },
+    { en: 'Both (A) and (R) are true but (R) is NOT the correct explanation of (A)', hi: '(A) और (R) दोनों सही हैं, किंतु (R), (A) की सही व्याख्या नहीं है' },
+    { en: '(A) is true but (R) is false', hi: '(A) सही है, किंतु (R) गलत है' },
+    { en: '(A) is false but (R) is true', hi: '(A) गलत है, किंतु (R) सही है' }
+  ];
+  window.NETDATA.questions.push(
+    {
+      id: 'g3-q1', unit: 'g3', topic: 'g3-t1', kind: 'pyq',
+      q: { en: 'The Challenger Deep, the deepest known point of the oceans, lies in the:', hi: 'महासागरों का सबसे गहरा ज्ञात बिंदु चैलेंजर गर्त किसमें स्थित है?' },
+      options: [ { en: 'Puerto Rico Trench', hi: 'प्यूर्टो रिको खाई' }, { en: 'Java (Sunda) Trench', hi: 'जावा (सुंडा) खाई' }, { en: 'Mariana Trench', hi: 'मारियाना खाई' }, { en: 'Tonga Trench', hi: 'टोंगा खाई' } ],
+      answer: 2,
+      explain: { en: 'Challenger Deep (~11,000 m) is in the Mariana Trench, western Pacific. Puerto Rico Trench is the deepest in the Atlantic, Java Trench the deepest in the Indian Ocean, and Tonga is another deep Pacific trench but shallower than the Mariana.', hi: 'चैलेंजर गर्त (~11,000 मीटर) पश्चिमी प्रशांत की मारियाना खाई में है। प्यूर्टो रिको अटलांटिक की, जावा हिंद महासागर की सबसे गहरी खाई है, और टोंगा प्रशांत की एक अन्य गहरी खाई है पर मारियाना से कम गहरी।' }
+    },
+    {
+      id: 'g3-q2', unit: 'g3', topic: 'g3-t1', kind: 'pyq',
+      q: { en: 'Arrange the following ocean-floor features from the coast towards the deep ocean:<br>A. Abyssal plain<br>B. Continental slope<br>C. Continental shelf<br>D. Continental rise', hi: 'निम्नलिखित महासागरीय तल आकृतियों को तट से गहरे महासागर की ओर व्यवस्थित कीजिए:<br>A. वितलीय मैदान<br>B. महाद्वीपीय ढाल<br>C. महाद्वीपीय मग्नतट<br>D. महाद्वीपीय उभार' },
+      options: [ 'C, D, B, A', 'C, B, D, A', 'B, C, D, A', 'C, B, A, D' ],
+      answer: 1,
+      explain: { en: 'Shelf (shallow, gentle) → slope (steeper) → rise (sediment apron at the foot of the slope) → abyssal plain (deep, flat). Option 1 puts the rise before the slope; option 4 puts the abyssal plain before the rise.', hi: 'मग्नतट (उथला, मंद) → ढाल (अधिक खड़ा) → उभार (ढाल के तल पर अवसाद आवरण) → वितलीय मैदान (गहरा, समतल)। विकल्प 1 उभार को ढाल से पहले रखता है; विकल्प 4 वितलीय मैदान को उभार से पहले।' }
+    },
+    {
+      id: 'g3-q3', unit: 'g3', topic: 'g3-t1', kind: 'pyq',
+      q: { en: 'Which one of the following statements about the continental shelf is NOT correct?', hi: 'महाद्वीपीय मग्नतट के बारे में निम्नलिखित में से कौन-सा कथन सही नहीं है?' },
+      options: [ { en: 'It is the gently sloping submerged extension of the continent', hi: 'यह महाद्वीप का मंद ढाल वाला जलमग्न विस्तार है' }, { en: 'It is rich in fishing grounds and petroleum', hi: 'यह मत्स्य क्षेत्रों और पेट्रोलियम से समृद्ध है' }, { en: 'Its width varies greatly from coast to coast', hi: 'इसकी चौड़ाई तट-दर-तट बहुत भिन्न होती है' }, { en: 'It is the steepest part of the ocean-floor relief', hi: 'यह महासागरीय तल उच्चावच का सबसे खड़ा भाग है' } ],
+      answer: 3,
+      explain: { en: 'The shelf is the GENTLEST part (≤1°); the continental slope (2°–5°) is much steeper, and trench walls are steeper still. The other three statements are true.', hi: 'मग्नतट सबसे मंद भाग है (≤1°); महाद्वीपीय ढाल (2°–5°) कहीं अधिक खड़ा है, और खाइयों की दीवारें उससे भी खड़ी। बाकी तीनों कथन सही हैं।' }
+    },
+    {
+      id: 'g3-q4', unit: 'g3', topic: 'g3-t1', kind: 'practice',
+      q: { en: 'A flat-topped submarine mountain (seamount) is called a:', hi: 'सपाट शीर्ष वाला अंतःसमुद्री पर्वत (समुद्री टीला) कहलाता है:' },
+      options: [ { en: 'Guyot', hi: 'गयोट' }, { en: 'Atoll', hi: 'एटॉल' }, { en: 'Abyssal hill', hi: 'वितलीय पहाड़ी' }, { en: 'Submarine canyon', hi: 'अंतःसमुद्री कैनियन' } ],
+      answer: 0,
+      explain: { en: 'A guyot is a seamount whose top was flattened by waves when it was near sea level and which later subsided. An atoll is a ring-shaped coral reef, an abyssal hill is a small hill on the deep floor, and a canyon is a valley cut into the continental slope.', hi: 'गयोट वह समुद्री टीला है जिसका शीर्ष समुद्र-तल के पास रहते समय लहरों से समतल हुआ और बाद में वह धँस गया। एटॉल वलयाकार प्रवाल भित्ति है, वितलीय पहाड़ी गहरे तल की छोटी पहाड़ी है, और कैनियन महाद्वीपीय ढाल में कटी घाटी है।' }
+    },
+    {
+      id: 'g3-q5', unit: 'g3', topic: 'g3-t2', kind: 'pyq',
+      q: { en: 'The average salinity of ocean water is about:', hi: 'महासागरीय जल की औसत लवणता लगभग है:' },
+      options: [ '25‰', '30‰', '35‰', '40‰' ],
+      answer: 2,
+      explain: { en: 'Average salinity is ~35‰ (35 g of salt in 1000 g of sea water). 40‰ is typical of very saline seas like the northern Red Sea; values near 25–30‰ occur where rivers or melting ice dilute the sea.', hi: 'औसत लवणता ~35‰ (1000 ग्राम समुद्री जल में 35 ग्राम लवण) है। 40‰ उत्तरी लाल सागर जैसे अति-लवणीय सागरों में; 25–30‰ जैसे मान वहाँ जहाँ नदियाँ या पिघलती बर्फ़ समुद्र को पतला करती हैं।' }
+    },
+    {
+      id: 'g3-q6', unit: 'g3', topic: 'g3-t2', kind: 'pyq',
+      q: { en: 'Match List-I with List-II:<br>List-I (Water body) — A. Lake Van, B. Dead Sea, C. Great Salt Lake, D. Red Sea (northern part)<br>List-II (Approx. salinity ‰) — i. 238, ii. 220, iii. 41, iv. 330', hi: 'सूची-I को सूची-II से सुमेलित कीजिए:<br>सूची-I (जलाशय) — A. वान झील, B. मृत सागर, C. ग्रेट साल्ट लेक, D. लाल सागर (उत्तरी भाग)<br>सूची-II (लगभग लवणता ‰) — i. 238, ii. 220, iii. 41, iv. 330' },
+      options: [ 'A-i, B-iv, C-ii, D-iii', 'A-iv, B-ii, C-i, D-iii', 'A-iv, B-i, C-iii, D-ii', 'A-iv, B-i, C-ii, D-iii' ],
+      answer: 3,
+      explain: { en: 'NCERT values: Lake Van 330‰, Dead Sea 238‰, Great Salt Lake 220‰; the northern Red Sea ~41‰. Option 1 swaps Van and Dead Sea; option 2 swaps Dead Sea and Great Salt Lake.', hi: 'NCERT मान: वान झील 330‰, मृत सागर 238‰, ग्रेट साल्ट लेक 220‰; उत्तरी लाल सागर ~41‰। विकल्प 1 वान व मृत सागर उलटता है; विकल्प 2 मृत सागर व ग्रेट साल्ट लेक।' }
+    },
+    {
+      id: 'g3-q7', unit: 'g3', topic: 'g3-t2', kind: 'pyq',
+      q: { en: 'Assertion (A): The Bay of Bengal has lower surface salinity than the Arabian Sea.<br>Reason (R): The Bay of Bengal receives a large inflow of fresh water from the Ganga, Brahmaputra and other rivers.', hi: 'अभिकथन (A): बंगाल की खाड़ी की सतही लवणता अरब सागर से कम है।<br>कारण (R): बंगाल की खाड़ी में गंगा, ब्रह्मपुत्र तथा अन्य नदियों से भारी मात्रा में मीठा जल आता है।' },
+      options: AR,
+      answer: 0,
+      explain: { en: 'Both true and R explains A. Fresh river water dilutes the Bay. The Arabian Sea gets fewer big rivers and has higher evaporation (dry winds from Arabia), so it is saltier.', hi: 'दोनों सही और R, A की व्याख्या करता है। नदियों का मीठा जल खाड़ी को पतला करता है। अरब सागर में बड़ी नदियाँ कम और वाष्पीकरण अधिक (अरब की शुष्क पवनें), इसलिए वह अधिक लवणीय है।' }
+    },
+    {
+      id: 'g3-q8', unit: 'g3', topic: 'g3-t2', kind: 'practice',
+      q: { en: 'Which one of the following statements about ocean temperature is NOT correct?', hi: 'महासागरीय तापमान के बारे में निम्नलिखित में से कौन-सा कथन सही नहीं है?' },
+      options: [ { en: 'The surface layer in low latitudes is warm and well mixed', hi: 'निम्न अक्षांशों में सतही परत गर्म और भली-भाँति मिश्रित होती है' }, { en: 'The thermocline is a layer in which temperature increases rapidly with depth', hi: 'थर्मोक्लाइन वह परत है जिसमें गहराई के साथ तापमान तेज़ी से बढ़ता है' }, { en: 'Deep water below the thermocline is very cold', hi: 'थर्मोक्लाइन के नीचे का गहरा जल बहुत ठंडा होता है' }, { en: 'Highest surface temperatures are found slightly north of the equator', hi: 'उच्चतम सतही तापमान विषुवत के थोड़ा उत्तर में मिलता है' } ],
+      answer: 1,
+      explain: { en: 'In the thermocline temperature DECREASES rapidly with depth — warm surface water above, cold deep water below. The other statements are correct.', hi: 'थर्मोक्लाइन में गहराई के साथ तापमान तेज़ी से घटता है — ऊपर गर्म सतही जल, नीचे ठंडा गहरा जल। बाकी कथन सही हैं।' }
+    },
+    {
+      id: 'g3-q9', unit: 'g3', topic: 'g3-t2', kind: 'practice',
+      q: { en: 'Which salt forms the largest share of the dissolved salts in sea water?', hi: 'समुद्री जल में घुले लवणों में सबसे बड़ा भाग किस लवण का है?' },
+      options: [ { en: 'Sodium chloride', hi: 'सोडियम क्लोराइड' }, { en: 'Magnesium chloride', hi: 'मैग्नीशियम क्लोराइड' }, { en: 'Magnesium sulphate', hi: 'मैग्नीशियम सल्फ़ेट' }, { en: 'Calcium sulphate', hi: 'कैल्शियम सल्फ़ेट' } ],
+      answer: 0,
+      explain: { en: 'Sodium chloride is ~77.7% of all dissolved salts. Next come magnesium chloride (~10.9%), magnesium sulphate and calcium sulphate.', hi: 'सोडियम क्लोराइड सभी घुले लवणों का ~77.7% है। इसके बाद मैग्नीशियम क्लोराइड (~10.9%), मैग्नीशियम सल्फ़ेट और कैल्शियम सल्फ़ेट आते हैं।' }
+    },
+    {
+      id: 'g3-q10', unit: 'g3', topic: 'g3-t3', kind: 'pyq',
+      q: { en: 'Match List-I with List-II:<br>List-I (Current) — A. Kuroshio, B. Benguela, C. Agulhas, D. Labrador<br>List-II (Ocean) — i. Indian Ocean, ii. North Atlantic, iii. South Atlantic, iv. North Pacific', hi: 'सूची-I को सूची-II से सुमेलित कीजिए:<br>सूची-I (धारा) — A. क्यूरोशियो, B. बेंगुएला, C. अगुलहास, D. लैब्राडोर<br>सूची-II (महासागर) — i. हिंद महासागर, ii. उत्तरी अटलांटिक, iii. दक्षिणी अटलांटिक, iv. उत्तरी प्रशांत' },
+      options: [ 'A-iv, B-iii, C-i, D-ii', 'A-iv, B-i, C-iii, D-ii', 'A-ii, B-iii, C-i, D-iv', 'A-iii, B-iv, C-i, D-ii' ],
+      answer: 0,
+      explain: { en: 'Kuroshio = warm current off Japan (N. Pacific); Benguela = cold current off Namibia (S. Atlantic); Agulhas = warm current off SE Africa (Indian Ocean); Labrador = cold current off Canada (N. Atlantic). Option 2 swaps Benguela and Agulhas — both near southern Africa but on opposite coasts.', hi: 'क्यूरोशियो = जापान के पास गर्म धारा (उ. प्रशांत); बेंगुएला = नामीबिया के पास ठंडी धारा (द. अटलांटिक); अगुलहास = दक्षिण-पूर्व अफ्रीका के पास गर्म धारा (हिंद महासागर); लैब्राडोर = कनाडा के पास ठंडी धारा (उ. अटलांटिक)। विकल्प 2 बेंगुएला व अगुलहास उलटता है — दोनों दक्षिणी अफ्रीका के पास पर विपरीत तटों पर।' }
+    },
+    {
+      id: 'g3-q11', unit: 'g3', topic: 'g3-t3', kind: 'pyq',
+      q: { en: 'Which one of the following is NOT a cold current?', hi: 'निम्नलिखित में से कौन-सी ठंडी धारा नहीं है?' },
+      options: [ { en: 'Canary current', hi: 'कैनरी धारा' }, { en: 'California current', hi: 'कैलिफ़ोर्निया धारा' }, { en: 'Brazil current', hi: 'ब्राज़ील धारा' }, { en: 'Humboldt (Peru) current', hi: 'हम्बोल्ट (पेरू) धारा' } ],
+      answer: 2,
+      explain: { en: 'The Brazil current flows south along the EAST coast of South America — a warm current. Canary, California and Humboldt all flow towards the equator along WEST coasts and are cold.', hi: 'ब्राज़ील धारा दक्षिण अमेरिका के पूर्वी तट के साथ दक्षिण की ओर बहती है — गर्म धारा। कैनरी, कैलिफ़ोर्निया व हम्बोल्ट तीनों पश्चिमी तटों के साथ विषुवत की ओर बहती ठंडी धाराएँ हैं।' }
+    },
+    {
+      id: 'g3-q12', unit: 'g3', topic: 'g3-t3', kind: 'practice',
+      q: { en: 'Assertion (A): Many hot deserts lie along the western coasts of continents in the subtropics.<br>Reason (R): Warm ocean currents flow along the western coasts of continents in the subtropics.', hi: 'अभिकथन (A): उपोष्ण क्षेत्र में अनेक गर्म मरुस्थल महाद्वीपों के पश्चिमी तटों के साथ स्थित हैं।<br>कारण (R): उपोष्ण क्षेत्र में महाद्वीपों के पश्चिमी तटों के साथ गर्म महासागरीय धाराएँ बहती हैं।' },
+      options: AR,
+      answer: 2,
+      explain: { en: 'A is true (Atacama, Namib, Sahara’s west coast, Baja California). R is false — COLD currents (Peru, Benguela, Canary, California) flow along these coasts; they cool the air from below, make it stable and prevent rain.', hi: 'A सही है (अटाकामा, नामिब, सहारा का पश्चिमी तट, बाजा कैलिफ़ोर्निया)। R गलत है — इन तटों पर ठंडी धाराएँ (पेरू, बेंगुएला, कैनरी, कैलिफ़ोर्निया) बहती हैं; ये वायु को नीचे से ठंडा कर स्थिर बनाती हैं और वर्षा नहीं होने देतीं।' }
+    },
+    {
+      id: 'g3-q13', unit: 'g3', topic: 'g3-t3', kind: 'pyq',
+      q: { en: 'The rich fishing ground of the Grand Banks near Newfoundland is formed by the meeting of:', hi: 'न्यूफ़ाउंडलैंड के पास ग्रैंड बैंक्स का समृद्ध मत्स्य क्षेत्र किनके मिलन से बना है?' },
+      options: [ { en: 'Kuroshio and Oyashio currents', hi: 'क्यूरोशियो और ओयाशियो धाराएँ' }, { en: 'Gulf Stream and Labrador current', hi: 'गल्फ़ स्ट्रीम और लैब्राडोर धारा' }, { en: 'Canary and North Equatorial currents', hi: 'कैनरी और उत्तरी विषुवतीय धाराएँ' }, { en: 'Brazil and Falkland currents', hi: 'ब्राज़ील और फ़ॉकलैंड धाराएँ' } ],
+      answer: 1,
+      explain: { en: 'At the Grand Banks the warm Gulf Stream meets the cold Labrador current, encouraging plankton (and also dense fog). Kuroshio–Oyashio meet off Japan; Brazil–Falkland meet off Argentina; Canary and N. Equatorial are part of the same gyre, not a warm–cold meeting point.', hi: 'ग्रैंड बैंक्स पर गर्म गल्फ़ स्ट्रीम ठंडी लैब्राडोर धारा से मिलती है, जिससे प्लवक पनपते हैं (और घना कोहरा भी)। क्यूरोशियो–ओयाशियो जापान के पास मिलती हैं; ब्राज़ील–फ़ॉकलैंड अर्जेंटीना के पास; कैनरी व उ. विषुवतीय एक ही गायर के भाग हैं, गर्म–ठंडी मिलन-स्थल नहीं।' }
+    },
+    {
+      id: 'g3-q14', unit: 'g3', topic: 'g3-t3', kind: 'practice',
+      q: { en: 'The large circular current systems (gyres) of the Northern Hemisphere oceans move:', hi: 'उत्तरी गोलार्ध के महासागरों के बड़े वृत्ताकार धारा तंत्र (गायर) किस दिशा में चलते हैं?' },
+      options: [ { en: 'Clockwise', hi: 'घड़ी की दिशा में (दक्षिणावर्त)' }, { en: 'Anticlockwise', hi: 'घड़ी की विपरीत दिशा में (वामावर्त)' }, { en: 'Only from east to west', hi: 'केवल पूर्व से पश्चिम' }, { en: 'In a direction that reverses every six months', hi: 'हर छह महीने में उलटने वाली दिशा में' } ],
+      answer: 0,
+      explain: { en: 'Because the Coriolis force deflects water to the right in the NH, gyres turn clockwise there and anticlockwise in the SH. Seasonal reversal happens only in the north Indian Ocean (monsoon), not in the general gyre pattern.', hi: 'उत्तरी गोलार्ध में कोरिऑलिस बल जल को दाईं ओर मोड़ता है, इसलिए वहाँ गायर दक्षिणावर्त और दक्षिणी गोलार्ध में वामावर्त घूमते हैं। मौसमी उत्क्रमण केवल उत्तरी हिंद महासागर (मानसून) में होता है, सामान्य गायर प्रतिरूप में नहीं।' }
+    },
+    {
+      id: 'g3-q15', unit: 'g3', topic: 'g3-t4', kind: 'pyq',
+      q: { en: 'Spring tides occur on:', hi: 'दीर्घ ज्वार (Spring tides) कब आते हैं?' },
+      options: [ { en: 'New moon and full moon days', hi: 'अमावस्या और पूर्णिमा को' }, { en: 'First and last quarter of the moon', hi: 'चंद्रमा की शुक्ल व कृष्ण अष्टमी को' }, { en: 'Only when the Moon is at perigee', hi: 'केवल जब चंद्रमा उपभू पर हो' }, { en: 'Only when the Earth is at aphelion', hi: 'केवल जब पृथ्वी अपसौर पर हो' } ],
+      answer: 0,
+      explain: { en: 'At new and full moon the Sun, Moon and Earth are in a line (syzygy), so their pulls add up — spring tides. At the quarters they are at right angles — neap tides. Perigee makes tides a bit higher but is not what defines spring tides; aphelion is unrelated.', hi: 'अमावस्या व पूर्णिमा को सूर्य, चंद्रमा व पृथ्वी एक सीध में (युति-वियुति) होते हैं, इसलिए आकर्षण जुड़ जाता है — दीर्घ ज्वार। अष्टमी को वे समकोण पर होते हैं — लघु ज्वार। उपभू ज्वार को थोड़ा ऊँचा करता है पर दीर्घ ज्वार की परिभाषा नहीं; अपसौर असंबंधित है।' }
+    },
+    {
+      id: 'g3-q16', unit: 'g3', topic: 'g3-t4', kind: 'pyq',
+      q: { en: 'Arrange the following theories of tides in chronological order:<br>A. Progressive wave theory (Whewell)<br>B. Equilibrium theory (Newton)<br>C. Stationary wave theory (Harris)<br>D. Dynamic theory (Laplace)', hi: 'ज्वार के निम्नलिखित सिद्धांतों को कालक्रम में व्यवस्थित कीजिए:<br>A. प्रगामी तरंग सिद्धांत (व्हेवेल)<br>B. संतुलन सिद्धांत (न्यूटन)<br>C. स्थैतिक तरंग सिद्धांत (हैरिस)<br>D. गतिक सिद्धांत (लाप्लास)' },
+      options: [ 'B, A, D, C', 'D, B, A, C', 'B, D, C, A', 'B, D, A, C' ],
+      answer: 3,
+      explain: { en: 'Newton (1687) → Laplace (1775) → Whewell (1833) → Harris (early 20th century). Option 1 puts Whewell before Laplace; option 3 puts Harris before Whewell.', hi: 'न्यूटन (1687) → लाप्लास (1775) → व्हेवेल (1833) → हैरिस (20वीं शताब्दी का आरंभ)। विकल्प 1 व्हेवेल को लाप्लास से पहले रखता है; विकल्प 3 हैरिस को व्हेवेल से पहले।' }
+    },
+    {
+      id: 'g3-q17', unit: 'g3', topic: 'g3-t4', kind: 'practice',
+      q: { en: 'Assertion (A): Neap tides are higher than normal high tides.<br>Reason (R): Neap tides occur when the Sun and the Moon are at right angles to each other with respect to the Earth.', hi: 'अभिकथन (A): लघु ज्वार सामान्य उच्च ज्वार से अधिक ऊँचे होते हैं।<br>कारण (R): लघु ज्वार तब आते हैं जब पृथ्वी के सापेक्ष सूर्य और चंद्रमा एक-दूसरे से समकोण पर होते हैं।' },
+      options: AR,
+      answer: 3,
+      explain: { en: 'R is true — neap tides occur at quadrature. But because the Sun’s pull partly cancels the Moon’s, neap high tides are LOWER than normal, so A is false.', hi: 'R सही है — लघु ज्वार समकोणिक स्थिति में आते हैं। पर सूर्य का आकर्षण चंद्रमा के आकर्षण को आंशिक रूप से काटता है, इसलिए लघु ज्वार सामान्य से नीचे होते हैं — अतः A गलत है।' }
+    },
+    {
+      id: 'g3-q18', unit: 'g3', topic: 'g3-t4', kind: 'practice',
+      q: { en: 'Which one of the following statements about tsunamis is NOT correct?', hi: 'सुनामी के बारे में निम्नलिखित में से कौन-सा कथन सही नहीं है?' },
+      options: [ { en: 'They are mainly generated by submarine earthquakes', hi: 'ये मुख्यतः समुद्र के नीचे भूकंपों से उत्पन्न होती हैं' }, { en: 'They have very long wavelengths', hi: 'इनका तरंगदैर्ध्य बहुत लंबा होता है' }, { en: 'They travel very fast in the deep ocean', hi: 'ये गहरे महासागर में बहुत तेज़ चलती हैं' }, { en: 'They have great height in the open ocean', hi: 'खुले महासागर में इनकी ऊँचाई बहुत अधिक होती है' } ],
+      answer: 3,
+      explain: { en: 'In the open ocean a tsunami is often less than a metre high and ships may not notice it; it grows tall only when it slows down in shallow coastal water. The other statements are true.', hi: 'खुले महासागर में सुनामी प्रायः एक मीटर से भी कम ऊँची होती है और जहाज़ों को पता भी नहीं चलता; उथले तटीय जल में धीमी होने पर ही यह ऊँची उठती है। बाकी कथन सही हैं।' }
+    },
+    {
+      id: 'g3-q19', unit: 'g3', topic: 'g3-t4', kind: 'practice',
+      q: { en: 'The time interval between two successive high tides at a place is about:', hi: 'किसी स्थान पर दो क्रमिक उच्च ज्वारों के बीच समय अंतराल लगभग होता है:' },
+      options: [ { en: '12 hours', hi: '12 घंटे' }, { en: '12 hours 25 minutes', hi: '12 घंटे 25 मिनट' }, { en: '24 hours', hi: '24 घंटे' }, { en: '6 hours 13 minutes', hi: '6 घंटे 13 मिनट' } ],
+      answer: 1,
+      explain: { en: 'A lunar day is ~24 h 50 min, with two high tides in it, so they are ~12 h 25 min apart. About 6 h 13 min is the gap between a high tide and the next low tide; exactly 12 or 24 hours would ignore the Moon’s movement.', hi: 'चंद्र दिवस ~24 घंटे 50 मिनट का है जिसमें दो उच्च ज्वार आते हैं, अतः अंतराल ~12 घंटे 25 मिनट। लगभग 6 घंटे 13 मिनट उच्च ज्वार और अगले भाटे के बीच का अंतर है; ठीक 12 या 24 घंटे चंद्रमा की गति की उपेक्षा करते हैं।' }
+    },
+    {
+      id: 'g3-q20', unit: 'g3', topic: 'g3-t5', kind: 'pyq',
+      q: { en: 'Match List-I with List-II:<br>List-I (Scholar) — A. Charles Darwin, B. R.A. Daly, C. John Murray, D. W.M. Davis<br>List-II (Contribution on coral reefs) — i. Glacial control theory, ii. Subsidence theory, iii. Antecedent platform (stand-still) theory, iv. “The Coral Reef Problem” supporting subsidence', hi: 'सूची-I को सूची-II से सुमेलित कीजिए:<br>सूची-I (विद्वान) — A. चार्ल्स डार्विन, B. आर.ए. डेली, C. जॉन मरे, D. डब्ल्यू.एम. डेविस<br>सूची-II (प्रवाल भित्ति पर योगदान) — i. हिमानी नियंत्रण सिद्धांत, ii. अवतलन सिद्धांत, iii. पूर्ववर्ती चबूतरा (स्थिरता) सिद्धांत, iv. अवतलन के समर्थन में "द कोरल रीफ़ प्रॉब्लम"' },
+      options: [ 'A-ii, B-iii, C-i, D-iv', 'A-i, B-ii, C-iii, D-iv', 'A-ii, B-i, C-iii, D-iv', 'A-iv, B-i, C-iii, D-ii' ],
+      answer: 2,
+      explain: { en: 'Darwin = subsidence (1842); Daly = glacial control (1910/1915); Murray = antecedent platform/stand-still (c. 1880); Davis = “The Coral Reef Problem” (1928) supporting Darwin. Option 1 swaps Daly and Murray — the most common confusion.', hi: 'डार्विन = अवतलन (1842); डेली = हिमानी नियंत्रण (1910/1915); मरे = पूर्ववर्ती चबूतरा/स्थिरता (लगभग 1880); डेविस = डार्विन के समर्थन में "द कोरल रीफ़ प्रॉब्लम" (1928)। विकल्प 1 डेली व मरे को उलटता है — सबसे आम भ्रम।' }
+    },
+    {
+      id: 'g3-q21', unit: 'g3', topic: 'g3-t5', kind: 'pyq',
+      q: { en: 'Arrange the following explanations of coral reef formation in chronological order:<br>A. Daly’s glacial control theory<br>B. Darwin’s subsidence theory<br>C. Murray’s antecedent platform theory<br>D. Davis’s “The Coral Reef Problem”', hi: 'प्रवाल भित्ति निर्माण की निम्नलिखित व्याख्याओं को कालक्रम में व्यवस्थित कीजिए:<br>A. डेली का हिमानी नियंत्रण सिद्धांत<br>B. डार्विन का अवतलन सिद्धांत<br>C. मरे का पूर्ववर्ती चबूतरा सिद्धांत<br>D. डेविस की "द कोरल रीफ़ प्रॉब्लम"' },
+      options: [ 'B, C, A, D', 'C, B, A, D', 'B, A, C, D', 'B, C, D, A' ],
+      answer: 0,
+      explain: { en: 'Darwin (1842) → Murray (c. 1880) → Daly (1910/1915) → Davis (1928). Option 2 puts Murray before Darwin; option 4 puts Davis before Daly.', hi: 'डार्विन (1842) → मरे (लगभग 1880) → डेली (1910/1915) → डेविस (1928)। विकल्प 2 मरे को डार्विन से पहले रखता है; विकल्प 4 डेविस को डेली से पहले।' }
+    },
+    {
+      id: 'g3-q22', unit: 'g3', topic: 'g3-t5', kind: 'practice',
+      q: { en: 'Which one of the following is NOT a favourable condition for the growth of coral reefs?', hi: 'निम्नलिखित में से कौन-सी प्रवाल भित्तियों की वृद्धि के लिए अनुकूल दशा नहीं है?' },
+      options: [ { en: 'Water temperature above about 20°C', hi: 'लगभग 20°C से अधिक जल तापमान' }, { en: 'Shallow depth within the sunlit zone', hi: 'सूर्य-प्रकाशित क्षेत्र के भीतर उथली गहराई' }, { en: 'Muddy water with heavy sediment from rivers', hi: 'नदियों के भारी अवसाद वाला गादयुक्त जल' }, { en: 'Normal sea-water salinity', hi: 'सामान्य समुद्री जल लवणता' } ],
+      answer: 2,
+      explain: { en: 'Sediment clouds the water and smothers polyps, blocking sunlight for their algae — so reefs are absent at the mouths of muddy rivers like the Ganga. Warm, shallow, saline water is exactly what corals need.', hi: 'अवसाद जल को धुँधला कर पॉलिपों को ढक देता है और उनके शैवाल तक प्रकाश नहीं पहुँचता — इसलिए गंगा जैसी गादयुक्त नदियों के मुहानों पर भित्तियाँ नहीं होतीं। गर्म, उथला, लवणीय जल ही प्रवाल की आवश्यकता है।' }
+    },
+    {
+      id: 'g3-q23', unit: 'g3', topic: 'g3-t6', kind: 'pyq',
+      q: { en: 'Match List-I with List-II:<br>List-I (Deposit) — A. Globigerina ooze, B. Diatom ooze, C. Radiolarian ooze, D. Red clay<br>List-II (Feature) — i. Most extensive deep-sea deposit, deepest Pacific, ii. Calcareous; most widespread ooze, iii. Siliceous; cold high latitudes, iv. Siliceous; deep tropical Pacific and Indian Ocean', hi: 'सूची-I को सूची-II से सुमेलित कीजिए:<br>सूची-I (निक्षेप) — A. ग्लोबिजेराइना ऊज़, B. डायटम ऊज़, C. रेडियोलेरियन ऊज़, D. लाल मृत्तिका<br>सूची-II (विशेषता) — i. सबसे विस्तृत गहरा सागरीय निक्षेप, गहनतम प्रशांत, ii. चूनेदार; सबसे व्यापक ऊज़, iii. सिलिकामय; ठंडे उच्च अक्षांश, iv. सिलिकामय; गहरा उष्णकटिबंधीय प्रशांत व हिंद महासागर' },
+      options: [ 'A-ii, B-iv, C-iii, D-i', 'A-i, B-iii, C-iv, D-ii', 'A-iii, B-ii, C-iv, D-i', 'A-ii, B-iii, C-iv, D-i' ],
+      answer: 3,
+      explain: { en: 'Globigerina = calcareous, most widespread ooze; diatom = siliceous, cold high latitudes (Southern Ocean belt); radiolarian = siliceous, deep tropical waters; red clay = most extensive deep-sea deposit in the deepest Pacific. Option 1 swaps the two siliceous oozes.', hi: 'ग्लोबिजेराइना = चूनेदार, सबसे व्यापक ऊज़; डायटम = सिलिकामय, ठंडे उच्च अक्षांश (दक्षिणी महासागर पेटी); रेडियोलेरियन = सिलिकामय, गहरे उष्णकटिबंधीय जल; लाल मृत्तिका = गहनतम प्रशांत में सबसे विस्तृत गहरा सागरीय निक्षेप। विकल्प 1 दोनों सिलिकामय ऊज़ उलटता है।' }
+    },
+    {
+      id: 'g3-q24', unit: 'g3', topic: 'g3-t6', kind: 'pyq',
+      q: { en: 'Under UNCLOS (1982), the contiguous zone of a coastal state extends up to how many nautical miles from the baseline?', hi: 'UNCLOS (1982) के अंतर्गत किसी तटीय राज्य का संलग्न क्षेत्र आधार रेखा से कितने समुद्री मील तक फैला होता है?' },
+      options: [ '12', '24', '200', '350' ],
+      answer: 1,
+      explain: { en: 'Contiguous zone = up to 24 nm (customs, fiscal, immigration, sanitary control). 12 nm is the territorial sea, 200 nm the EEZ, and 350 nm the maximum outer limit of an extended continental shelf.', hi: 'संलग्न क्षेत्र = 24 समुद्री मील तक (सीमा शुल्क, राजकोषीय, आप्रवासन, स्वच्छता नियंत्रण)। 12 समुद्री मील प्रादेशिक समुद्र, 200 EEZ, और 350 विस्तारित महाद्वीपीय मग्नतट की अधिकतम बाहरी सीमा है।' }
+    },
+    {
+      id: 'g3-q25', unit: 'g3', topic: 'g3-t6', kind: 'practice',
+      q: { en: 'Assertion (A): Calcareous oozes are absent from the deepest parts of the ocean floor.<br>Reason (R): Red clay is the most extensive deep-sea deposit in the Pacific Ocean.', hi: 'अभिकथन (A): महासागरीय तल के सबसे गहरे भागों में चूनेदार ऊज़ अनुपस्थित होते हैं।<br>कारण (R): लाल मृत्तिका प्रशांत महासागर का सबसे विस्तृत गहरा सागरीय निक्षेप है।' },
+      options: AR,
+      answer: 1,
+      explain: { en: 'Both statements are true, but R does not explain A. Calcareous oozes are missing at great depth because calcium carbonate shells DISSOLVE below the carbonate compensation depth (CCD) — that is the real reason. Red clay being widespread is a separate fact.', hi: 'दोनों कथन सही हैं, पर R, A की व्याख्या नहीं करता। अधिक गहराई पर चूनेदार ऊज़ इसलिए नहीं मिलते क्योंकि कार्बोनेट क्षतिपूर्ति गहराई (CCD) के नीचे कैल्शियम कार्बोनेट के खोल घुल जाते हैं — यही वास्तविक कारण है। लाल मृत्तिका का व्यापक होना अलग तथ्य है।' }
+    }
+  );
+})();
