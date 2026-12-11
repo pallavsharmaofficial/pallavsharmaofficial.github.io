@@ -932,3 +932,308 @@ Object.assign(window.NETDATA.extra, {
     ]
   }
 });
+
+Object.assign(window.NETDATA.extra, {
+  'g2-t7': {
+    level: 2,
+    minutes: 40,
+    before: {
+      en: `You should know what mean monthly temperature and annual precipitation mean, and have a rough idea of the world’s vegetation zones. Evapotranspiration (Topic 2 and hydrology) helps for Thornthwaite.`,
+      hi: `आपको माध्य मासिक तापमान और वार्षिक वर्षण का अर्थ पता होना चाहिए, और विश्व के वनस्पति क्षेत्रों का मोटा अंदाज़ा होना चाहिए। थॉर्नथ्वेट के लिए वाष्पोत्सर्जन (टॉपिक 2 और जल-विज्ञान) सहायक है।`
+    },
+    goals: [
+      { en: `State the criteria for Köppen’s five main groups A, B, C, D and E.`, hi: `कोपेन के पाँच मुख्य समूहों A, B, C, D और E की कसौटियाँ बता सकें।` },
+      { en: `Decode Köppen symbols such as Amw, BWhw, Cwg and Dfc, with Indian examples.`, hi: `Amw, BWhw, Cwg और Dfc जैसे कोपेन प्रतीकों को भारतीय उदाहरणों सहित पढ़ सकें।` },
+      { en: `Explain Thornthwaite’s 1931 and 1948 schemes and how they differ from Köppen.`, hi: `थॉर्नथ्वेट की 1931 और 1948 योजनाएँ और वे कोपेन से कैसे भिन्न हैं, समझा सकें।` }
+    ],
+    steps: [
+      {
+        title: { en: `Why classify climates at all?`, hi: `जलवायु का वर्गीकरण क्यों?` },
+        body: {
+          en: `<p>The world has countless local climates. To compare places, map them and link them to soils, vegetation and farming, we group them into a few types. There are two broad approaches. An <b>empirical</b> classification uses observed numbers such as temperature and rainfall; <b>Köppen</b> and <b>Thornthwaite</b> are both empirical. A <b>genetic</b> classification groups climates by their causes, such as air masses or wind systems. Köppen, a German botanist-climatologist, first published his scheme in 1900 and later revised it; its strength is that its boundaries were chosen to match the limits of major <b>vegetation</b> types. It uses only mean monthly temperature and precipitation, which are recorded almost everywhere, so it is easy to apply worldwide.</p>`,
+          hi: `<p>विश्व में असंख्य स्थानीय जलवायु हैं। स्थानों की तुलना करने, मानचित्र बनाने और उन्हें मिट्टी, वनस्पति व खेती से जोड़ने के लिए हम उन्हें कुछ प्रकारों में बाँटते हैं। दो व्यापक दृष्टिकोण हैं। <b>आनुभविक (empirical)</b> वर्गीकरण तापमान और वर्षा जैसे प्रेक्षित आँकड़ों का उपयोग करता है; <b>कोपेन</b> और <b>थॉर्नथ्वेट</b> दोनों आनुभविक हैं। <b>जननिक (genetic)</b> वर्गीकरण जलवायु को उनके कारणों, जैसे वायुराशियों या पवन तंत्रों, के आधार पर बाँटता है। जर्मन वनस्पति-जलवायुविद् कोपेन ने अपनी योजना पहली बार 1900 में प्रकाशित की और बाद में संशोधित की; इसकी शक्ति यह है कि इसकी सीमाएँ प्रमुख <b>वनस्पति</b> प्रकारों की सीमाओं से मेल खाने के लिए चुनी गईं। यह केवल माध्य मासिक तापमान और वर्षण का उपयोग करती है, जो लगभग हर जगह दर्ज होते हैं, इसलिए इसे पूरे विश्व में लगाना आसान है।</p>`
+        }
+      },
+      {
+        title: { en: `Köppen’s five main groups`, hi: `कोपेन के पाँच मुख्य समूह` },
+        body: {
+          en: `<p>Follow Diagram 1 from top to bottom. First ask: is the place <b>dry</b>, with potential evaporation greater than precipitation? If yes, it is <b>B</b> (dry), whatever its temperature. If not, look at temperature. <b>A</b> (tropical humid): the coldest month is <b>18°C or more</b> — no real winter. <b>C</b> (warm temperate, mild winter): the coldest month is between <b>−3°C and 18°C</b>. <b>D</b> (cold, snowy forest): the coldest month is <b>−3°C or below</b> but the warmest month is above <b>10°C</b>. <b>E</b> (polar): the warmest month is <b>below 10°C</b>, so trees cannot grow. The 10°C summer line roughly matches the poleward limit of forest, and 18°C matches where certain tropical plants survive. A highland group <b>H</b> was added later for mountains.</p>`,
+          hi: `<p>चित्र 1 को ऊपर से नीचे पढ़िए। पहले पूछिए: क्या स्थान <b>शुष्क</b> है, यानी संभावित वाष्पीकरण वर्षण से अधिक है? हाँ तो वह <b>B</b> (शुष्क) है, तापमान चाहे जो हो। नहीं तो तापमान देखिए। <b>A</b> (उष्णकटिबंधीय आर्द्र): सबसे ठंडा महीना <b>18°C या अधिक</b> — कोई वास्तविक शीत ऋतु नहीं। <b>C</b> (गर्म शीतोष्ण, मृदु शीत): सबसे ठंडा महीना <b>−3°C और 18°C</b> के बीच। <b>D</b> (ठंडे, हिमयुक्त वन): सबसे ठंडा महीना <b>−3°C या कम</b> पर सबसे गर्म महीना <b>10°C</b> से अधिक। <b>E</b> (ध्रुवीय): सबसे गर्म महीना <b>10°C से कम</b>, इसलिए पेड़ नहीं उग सकते। 10°C की ग्रीष्म रेखा लगभग वनों की ध्रुवीय सीमा से मेल खाती है, और 18°C वहाँ से जहाँ कुछ उष्णकटिबंधीय पौधे जीवित रहते हैं। पर्वतों के लिए उच्चभूमि समूह <b>H</b> बाद में जोड़ा गया।</p>`
+        }
+      },
+      {
+        title: { en: `Second letters: when does it rain?`, hi: `दूसरा अक्षर: वर्षा कब होती है?` },
+        body: {
+          en: `<p>The second letter usually describes the <b>rainfall season</b>. <b>f</b> (from German <i>feucht</i>, moist) means no dry season — rain in every month. <b>m</b> means monsoon: a short dry season, but so much rain overall that rainforest-like conditions persist. <b>w</b> means a dry <b>winter</b>. <b>s</b> means a dry <b>summer</b>. For the dry group B the second letter is different: <b>W</b> (from <i>Wüste</i>, desert) for arid and <b>S</b> for steppe or semi-arid. For the polar group, <b>T</b> means tundra (warmest month between 0°C and 10°C) and <b>F</b> means ice cap (warmest month below 0°C). So Af is tropical rainforest, Aw is tropical savanna, BWh is hot desert and Cs is the Mediterranean type.</p>`,
+          hi: `<p>दूसरा अक्षर प्रायः <b>वर्षा ऋतु</b> बताता है। <b>f</b> (जर्मन <i>feucht</i> = नम) का अर्थ कोई शुष्क ऋतु नहीं — हर महीने वर्षा। <b>m</b> का अर्थ मानसून: छोटी शुष्क ऋतु, पर कुल वर्षा इतनी अधिक कि वर्षावन जैसी दशा बनी रहती है। <b>w</b> का अर्थ शुष्क <b>शीत ऋतु</b>। <b>s</b> का अर्थ शुष्क <b>ग्रीष्म ऋतु</b>। शुष्क समूह B के लिए दूसरा अक्षर अलग है: शुष्क (मरुस्थल) के लिए <b>W</b> (<i>Wüste</i> = मरुस्थल) और स्टेपी या अर्ध-शुष्क के लिए <b>S</b>। ध्रुवीय समूह में <b>T</b> = टुंड्रा (सबसे गर्म महीना 0°C और 10°C के बीच) और <b>F</b> = हिम टोपी (सबसे गर्म महीना 0°C से कम)। अतः Af उष्णकटिबंधीय वर्षावन, Aw उष्णकटिबंधीय सवाना, BWh गर्म मरुस्थल और Cs भूमध्यसागरीय प्रकार है।</p>`
+        }
+      },
+      {
+        title: { en: `Third letters and India’s Köppen map`, hi: `तीसरा अक्षर और भारत का कोपेन मानचित्र` },
+        body: {
+          en: `<p>Third letters add detail. <b>h</b> (<i>heiss</i>) means hot dry climate, <b>k</b> (<i>kalt</i>) cold dry climate. <b>g</b> (Ganges type) means the hottest month comes <b>before</b> the summer solstice and the monsoon. India’s main types, as given in NCERT (Diagram 2): <b>Amw</b> — monsoon with short dry season, west coast south of Goa; <b>As</b> — dry summer, Coromandel coast of Tamil Nadu, which gets its rain in the winter (north-east monsoon); <b>Aw</b> — tropical savanna, most of the peninsula; <b>BShw</b> — semi-arid steppe, parts of Rajasthan, Gujarat and the rain-shadow Deccan; <b>BWhw</b> — hot desert, extreme western Rajasthan; <b>Cwg</b> — dry winter, Ganga plain and much of north India; <b>Dfc</b> — cold humid winter, Arunachal Pradesh; <b>E</b> — polar type in the high Himalaya (Jammu and Kashmir, Ladakh, Himachal).</p>`,
+          hi: `<p>तीसरा अक्षर विवरण जोड़ता है। <b>h</b> (<i>heiss</i>) = गर्म शुष्क जलवायु, <b>k</b> (<i>kalt</i>) = ठंडी शुष्क जलवायु। <b>g</b> (गंगा प्रकार) का अर्थ है सबसे गर्म महीना ग्रीष्म संक्रांति और मानसून से <b>पहले</b> आता है। NCERT के अनुसार भारत के मुख्य प्रकार (चित्र 2): <b>Amw</b> — छोटी शुष्क ऋतु वाला मानसून, गोवा के दक्षिण पश्चिमी तट; <b>As</b> — शुष्क ग्रीष्म, तमिलनाडु का कोरोमंडल तट, जिसे वर्षा शीत ऋतु में (उत्तर-पूर्वी मानसून से) मिलती है; <b>Aw</b> — उष्णकटिबंधीय सवाना, अधिकांश प्रायद्वीप; <b>BShw</b> — अर्ध-शुष्क स्टेपी, राजस्थान, गुजरात के भाग और वृष्टि-छाया वाला दक्कन; <b>BWhw</b> — गर्म मरुस्थल, सुदूर पश्चिमी राजस्थान; <b>Cwg</b> — शुष्क शीत, गंगा मैदान और अधिकांश उत्तर भारत; <b>Dfc</b> — ठंडी आर्द्र शीत, अरुणाचल प्रदेश; <b>E</b> — ऊँचे हिमालय (जम्मू-कश्मीर, लद्दाख, हिमाचल) में ध्रुवीय प्रकार।</p>`
+        }
+      },
+      {
+        title: { en: `Thornthwaite 1931: efficiency of rainfall`, hi: `थॉर्नथ्वेट 1931: वर्षा की प्रभाविता` },
+        body: {
+          en: `<p>C. W. Thornthwaite, an American climatologist, felt that the same rainfall means different things in a hot and a cold place, because much more is lost to evaporation in heat. In <b>1931</b> he used <b>precipitation effectiveness (P/E)</b>, comparing precipitation with evaporation month by month, and a <b>temperature efficiency (T/E)</b> index. By P/E he defined five humidity provinces with matching vegetation: <b>A wet</b> (rainforest), <b>B humid</b> (forest), <b>C subhumid</b> (grassland), <b>D semi-arid</b> (steppe) and <b>E arid</b> (desert). He also added letters for the season of rainfall. Combining humidity and temperature gave many climate types. The scheme was applied first to North America and was criticised for being complicated and for needing data that many stations did not have.</p>`,
+          hi: `<p>अमेरिकी जलवायुविद् सी. डब्ल्यू. थॉर्नथ्वेट का मानना था कि एक ही वर्षा गर्म और ठंडे स्थान पर अलग अर्थ रखती है, क्योंकि गर्मी में बहुत अधिक जल वाष्पीकरण में खो जाता है। <b>1931</b> में उन्होंने <b>वर्षण प्रभाविता (P/E)</b>, यानी महीने-दर-महीने वर्षण की वाष्पीकरण से तुलना, और <b>तापीय प्रभाविता (T/E)</b> सूचकांक का उपयोग किया। P/E से उन्होंने मेल खाती वनस्पति सहित पाँच आर्द्रता प्रदेश बनाए: <b>A आर्द्र/wet</b> (वर्षावन), <b>B नम/humid</b> (वन), <b>C उप-आर्द्र</b> (घासभूमि), <b>D अर्ध-शुष्क</b> (स्टेपी) और <b>E शुष्क</b> (मरुस्थल)। उन्होंने वर्षा की ऋतु के लिए भी अक्षर जोड़े। आर्द्रता और तापमान को मिलाकर अनेक जलवायु प्रकार बने। यह योजना पहले उत्तरी अमेरिका पर लागू हुई और जटिल होने तथा ऐसे आँकड़े माँगने के लिए आलोचित हुई जो अनेक केंद्रों के पास नहीं थे।</p>`
+        }
+      },
+      {
+        title: { en: `Thornthwaite 1948: potential evapotranspiration`, hi: `थॉर्नथ्वेट 1948: संभावित वाष्पोत्सर्जन` },
+        body: {
+          en: `<p>In <b>1948</b> Thornthwaite introduced a new, more rational idea: <b>potential evapotranspiration (PE)</b> — the water that would be lost by evaporation and plant transpiration if water were always available. PE depends mainly on temperature and day length. Comparing precipitation with PE through a <b>water balance</b> gives a <b>moisture index</b>: positive where there is water surplus, negative where there is deficit. Moisture regions run from <b>A perhumid</b>, <b>B humid</b> (with sub-divisions), <b>C2 moist subhumid</b>, <b>C1 dry subhumid</b>, <b>D semi-arid</b>, to <b>E arid</b> (Diagram 3). A separate <b>thermal efficiency</b> index, based on PE itself, gives temperature types. The 1948 scheme’s great value is the water-balance method, now widely used in agriculture and hydrology, though its climatic boundaries are not linked to vegetation as directly as Köppen’s.</p>`,
+          hi: `<p><b>1948</b> में थॉर्नथ्वेट ने नया, अधिक तर्कसंगत विचार दिया: <b>संभावित वाष्पोत्सर्जन (PE)</b> — वह जल जो वाष्पीकरण और पौधों के वाष्पोत्सर्जन से खोया जाएगा यदि जल सदा उपलब्ध हो। PE मुख्यतः तापमान और दिन की लंबाई पर निर्भर है। <b>जल संतुलन</b> द्वारा वर्षण की PE से तुलना करने पर <b>आर्द्रता सूचकांक</b> मिलता है: जहाँ जल अधिशेष है वहाँ धनात्मक, जहाँ कमी है वहाँ ऋणात्मक। आर्द्रता प्रदेश हैं <b>A अति-आर्द्र</b>, <b>B आर्द्र</b> (उप-विभाजनों सहित), <b>C2 नम उप-आर्द्र</b>, <b>C1 शुष्क उप-आर्द्र</b>, <b>D अर्ध-शुष्क</b>, और <b>E शुष्क</b> (चित्र 3)। PE पर ही आधारित अलग <b>तापीय प्रभाविता</b> सूचकांक तापमान प्रकार देता है। 1948 योजना का बड़ा मूल्य जल-संतुलन विधि है, जो अब कृषि और जल-विज्ञान में व्यापक रूप से प्रयुक्त है, यद्यपि इसकी जलवायु सीमाएँ कोपेन जितनी सीधे वनस्पति से नहीं जुड़ी हैं।</p>`
+        }
+      },
+      {
+        title: { en: `Köppen vs Thornthwaite: exam summary`, hi: `कोपेन बनाम थॉर्नथ्वेट: परीक्षा सार` },
+        body: {
+          en: `<p>Köppen: empirical, based on vegetation limits, uses mean monthly temperature and precipitation, letter codes, simple and the most widely used. Thornthwaite: empirical too, but focuses on the <b>efficiency</b> of moisture; 1931 used P/E and T/E indices; 1948 used potential evapotranspiration and a moisture index from a water balance. Remember the key thresholds: A coldest month ≥18°C; C coldest month between −3°C and 18°C; D coldest ≤−3°C and warmest >10°C; E warmest <10°C; ET warmest 0–10°C; EF warmest below 0°C. Typical exam trap: <b>As</b> in India is the Coromandel coast because its rain falls in winter, leaving summer relatively dry; and <b>g</b> means the hottest month comes before the solstice, as in the Ganga plain where May–June is hotter than July.</p>`,
+          hi: `<p>कोपेन: आनुभविक, वनस्पति सीमाओं पर आधारित, माध्य मासिक तापमान और वर्षण का उपयोग, अक्षर कोड, सरल और सबसे अधिक प्रयुक्त। थॉर्नथ्वेट: यह भी आनुभविक, पर नमी की <b>प्रभाविता</b> पर केंद्रित; 1931 में P/E और T/E सूचकांक; 1948 में संभावित वाष्पोत्सर्जन और जल संतुलन से आर्द्रता सूचकांक। मुख्य सीमाएँ याद रखें: A सबसे ठंडा महीना ≥18°C; C सबसे ठंडा −3°C से 18°C; D सबसे ठंडा ≤−3°C और सबसे गर्म >10°C; E सबसे गर्म <10°C; ET सबसे गर्म 0–10°C; EF सबसे गर्म 0°C से कम। सामान्य परीक्षा जाल: भारत में <b>As</b> कोरोमंडल तट है क्योंकि वहाँ वर्षा शीत में होती है और ग्रीष्म अपेक्षाकृत शुष्क रहता है; और <b>g</b> का अर्थ सबसे गर्म महीना संक्रांति से पहले, जैसे गंगा मैदान में जहाँ मई–जून जुलाई से अधिक गर्म हैं।</p>`
+        }
+      }
+    ],
+    diagrams: [
+      {
+        title: { en: `Köppen main groups: decision chart`, hi: `कोपेन के मुख्य समूह: निर्णय चार्ट` },
+        svg: `<svg class="dg" viewBox="0 0 400 330" xmlns="http://www.w3.org/2000/svg">
+<rect class="f6" x="110" y="12" width="180" height="36" rx="6"/><text class="t" x="200" y="28" text-anchor="middle">Evaporation more than</text><text class="t" x="200" y="42" text-anchor="middle">precipitation?</text>
+<line class="ln" x1="290" y1="30" x2="322" y2="30" marker-end="url(#arr)"/><text class="ts" x="306" y="24" text-anchor="middle">yes</text>
+<rect class="f3" x="326" y="14" width="64" height="32" rx="6"/><text class="tb" x="358" y="35" text-anchor="middle">B dry</text>
+<line class="ln" x1="200" y1="48" x2="200" y2="74" marker-end="url(#arr)"/><text class="ts" x="208" y="66">no</text>
+<rect class="f6" x="110" y="78" width="180" height="36" rx="6"/><text class="t" x="200" y="94" text-anchor="middle">Coldest month</text><text class="t" x="200" y="108" text-anchor="middle">18°C or more?</text>
+<line class="ln" x1="290" y1="96" x2="322" y2="96" marker-end="url(#arr)"/><text class="ts" x="306" y="90" text-anchor="middle">yes</text>
+<rect class="f1" x="326" y="80" width="64" height="32" rx="6"/><text class="tb" x="358" y="101" text-anchor="middle">A tropical</text>
+<line class="ln" x1="200" y1="114" x2="200" y2="140" marker-end="url(#arr)"/><text class="ts" x="208" y="132">no</text>
+<rect class="f6" x="110" y="144" width="180" height="36" rx="6"/><text class="t" x="200" y="160" text-anchor="middle">Coldest month</text><text class="t" x="200" y="174" text-anchor="middle">above −3°C?</text>
+<line class="ln" x1="290" y1="162" x2="322" y2="162" marker-end="url(#arr)"/><text class="ts" x="306" y="156" text-anchor="middle">yes</text>
+<rect class="f2" x="326" y="146" width="64" height="32" rx="6"/><text class="tb" x="358" y="167" text-anchor="middle">C mild</text>
+<line class="ln" x1="200" y1="180" x2="200" y2="206" marker-end="url(#arr)"/><text class="ts" x="208" y="198">no</text>
+<rect class="f6" x="110" y="210" width="180" height="36" rx="6"/><text class="t" x="200" y="226" text-anchor="middle">Warmest month</text><text class="t" x="200" y="240" text-anchor="middle">above 10°C?</text>
+<line class="ln" x1="290" y1="228" x2="322" y2="228" marker-end="url(#arr)"/><text class="ts" x="306" y="222" text-anchor="middle">yes</text>
+<rect class="f5" x="326" y="212" width="64" height="32" rx="6"/><text class="tb" x="358" y="233" text-anchor="middle">D cold</text>
+<line class="ln" x1="200" y1="246" x2="200" y2="272" marker-end="url(#arr)"/><text class="ts" x="208" y="264">no</text>
+<rect class="f4" x="140" y="276" width="120" height="32" rx="6"/><text class="tb" x="200" y="297" text-anchor="middle">E polar</text>
+<text class="ts" x="270" y="290">ET: warmest 0–10°C</text><text class="ts" x="270" y="304">EF: warmest below 0°C</text>
+<text class="ts" x="14" y="100">A: no winter</text><text class="ts" x="14" y="166">C: −3 to 18°C</text><text class="ts" x="14" y="232">D: snowy forest</text>
+<text class="ts" x="14" y="322">H (highland) added later</text>
+</svg>`,
+        caption: {
+          en: `Test dryness first: if evaporation exceeds precipitation the climate is B. Otherwise the coldest month separates A (18°C or more), C (between −3°C and 18°C) and D/E; the warmest month separates D (above 10°C) from E (below 10°C).`,
+          hi: `पहले शुष्कता जाँचें: यदि वाष्पीकरण वर्षण से अधिक है तो जलवायु B है। अन्यथा सबसे ठंडा महीना A (18°C या अधिक), C (−3°C और 18°C के बीच) और D/E को अलग करता है; सबसे गर्म महीना D (10°C से अधिक) को E (10°C से कम) से अलग करता है। yes = हाँ, no = नहीं।`
+        }
+      },
+      {
+        title: { en: `Köppen letters and Indian examples`, hi: `कोपेन अक्षर और भारतीय उदाहरण` },
+        svg: `<svg class="dg" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+<rect class="f6" x="8" y="10" width="384" height="24"/>
+<text class="tb" x="16" y="27">Type</text><text class="tb" x="70" y="27">Meaning</text><text class="tb" x="230" y="27">Region in India</text>
+<line class="ln2" x1="8" y1="34" x2="392" y2="34"/>
+<rect class="f1" x="8" y="38" width="52" height="28"/><text class="tb" x="16" y="57">Amw</text><text class="ts" x="70" y="57">monsoon, short dry season</text><text class="ts" x="230" y="57">West coast south of Goa</text>
+<rect class="f1" x="8" y="70" width="52" height="28"/><text class="tb" x="16" y="89">As</text><text class="ts" x="70" y="89">dry summer, winter rain</text><text class="ts" x="230" y="89">Coromandel coast (TN)</text>
+<rect class="f1" x="8" y="102" width="52" height="28"/><text class="tb" x="16" y="121">Aw</text><text class="ts" x="70" y="121">tropical savanna</text><text class="ts" x="230" y="121">Most of peninsula</text>
+<rect class="f3" x="8" y="134" width="52" height="28"/><text class="tb" x="16" y="153">BShw</text><text class="ts" x="70" y="153">semi-arid steppe</text><text class="ts" x="230" y="153">Rajasthan, Gujarat, Deccan</text>
+<rect class="f3" x="8" y="166" width="52" height="28"/><text class="tb" x="16" y="185">BWhw</text><text class="ts" x="70" y="185">hot desert</text><text class="ts" x="230" y="185">Extreme west Rajasthan</text>
+<rect class="f2" x="8" y="198" width="52" height="28"/><text class="tb" x="16" y="217">Cwg</text><text class="ts" x="70" y="217">dry winter, hot pre-monsoon</text><text class="ts" x="230" y="217">Ganga plain</text>
+<rect class="f5" x="8" y="230" width="52" height="28"/><text class="tb" x="16" y="249">Dfc</text><text class="ts" x="70" y="249">cold, humid winter</text><text class="ts" x="230" y="249">Arunachal Pradesh</text>
+<rect class="f4" x="8" y="262" width="52" height="28"/><text class="tb" x="16" y="281">E</text><text class="ts" x="70" y="281">polar (ET/EF)</text><text class="ts" x="230" y="281">High Himalaya, Ladakh</text>
+<text class="ts" x="16" y="310">f wet all year · m monsoon · w dry winter · s dry summer</text>
+</svg>`,
+        caption: {
+          en: `Köppen types found in India (after NCERT). Capital letter = main group; second letter = rainfall season (or W/S for dry climates); third letter = extra detail (h hot, g hottest month before the solstice, c cool short summer).`,
+          hi: `भारत में मिलने वाले कोपेन प्रकार (NCERT के अनुसार)। बड़ा अक्षर = मुख्य समूह; दूसरा अक्षर = वर्षा ऋतु (या शुष्क जलवायु के लिए W/S); तीसरा अक्षर = अतिरिक्त विवरण (h गर्म, g सबसे गर्म महीना संक्रांति से पहले, c ठंडा छोटा ग्रीष्म)। f सालभर वर्षा, m मानसून, w शुष्क शीत, s शुष्क ग्रीष्म।`
+        }
+      },
+      {
+        title: { en: `Thornthwaite’s two schemes compared`, hi: `थॉर्नथ्वेट की दो योजनाओं की तुलना` },
+        svg: `<svg class="dg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+<text class="tb" x="102" y="22" text-anchor="middle">1931: P/E index</text><text class="tb" x="298" y="22" text-anchor="middle">1948: moisture index (PE)</text>
+<line class="dash" x1="200" y1="30" x2="200" y2="286"/>
+<rect class="f4" x="20" y="34" width="164" height="34"/><text class="ts" x="30" y="55">A wet — rainforest</text>
+<rect class="f5" x="20" y="72" width="164" height="34"/><text class="ts" x="30" y="93">B humid — forest</text>
+<rect class="f2" x="20" y="110" width="164" height="34"/><text class="ts" x="30" y="131">C subhumid — grassland</text>
+<rect class="f3" x="20" y="148" width="164" height="34"/><text class="ts" x="30" y="169">D semi-arid — steppe</text>
+<rect class="f1" x="20" y="186" width="164" height="34"/><text class="ts" x="30" y="207">E arid — desert</text>
+<rect class="f4" x="216" y="34" width="164" height="28"/><text class="ts" x="226" y="52">A perhumid</text>
+<rect class="f5" x="216" y="66" width="164" height="28"/><text class="ts" x="226" y="84">B humid (B1–B4)</text>
+<rect class="f2" x="216" y="98" width="164" height="28"/><text class="ts" x="226" y="116">C2 moist subhumid</text>
+<rect class="f2" x="216" y="130" width="164" height="28"/><text class="ts" x="226" y="148">C1 dry subhumid</text>
+<rect class="f3" x="216" y="162" width="164" height="28"/><text class="ts" x="226" y="180">D semi-arid</text>
+<rect class="f1" x="216" y="194" width="164" height="28"/><text class="ts" x="226" y="212">E arid</text>
+<line class="ln" x1="10" y1="40" x2="10" y2="214" marker-end="url(#arr)"/><line class="ln" x1="392" y1="40" x2="392" y2="216" marker-end="url(#arr)"/>
+<text class="ts" x="102" y="244" text-anchor="middle">precipitation vs evaporation</text><text class="ts" x="102" y="258" text-anchor="middle">plus T/E for temperature</text>
+<text class="ts" x="298" y="244" text-anchor="middle">precipitation vs potential</text><text class="ts" x="298" y="258" text-anchor="middle">evapotranspiration (water</text><text class="ts" x="298" y="272" text-anchor="middle">balance: surplus, deficit)</text>
+</svg>`,
+        caption: {
+          en: `Left: the 1931 scheme ranks humidity by precipitation effectiveness, each province tied to a vegetation type. Right: the 1948 scheme uses a moisture index from a water balance of precipitation against potential evapotranspiration. Arrows point towards drier climates.`,
+          hi: `बायाँ: 1931 योजना वर्षण प्रभाविता से आर्द्रता का क्रम बनाती है, हर प्रदेश एक वनस्पति प्रकार से जुड़ा (wet आर्द्र, humid नम, subhumid उप-आर्द्र, semi-arid अर्ध-शुष्क, arid शुष्क)। दायाँ: 1948 योजना वर्षण और संभावित वाष्पोत्सर्जन के जल संतुलन से बने आर्द्रता सूचकांक का उपयोग करती है (perhumid = अति-आर्द्र)। तीर अधिक शुष्क जलवायु की ओर संकेत करते हैं।`
+        }
+      }
+    ],
+    mistakes: [
+      { en: `B is decided by dryness, not temperature; a hot desert is B, not A.`, hi: `B शुष्कता से तय होता है, तापमान से नहीं; गर्म मरुस्थल B है, A नहीं।` },
+      { en: `As (dry summer) in India is the Coromandel coast, not the west coast.`, hi: `भारत में As (शुष्क ग्रीष्म) कोरोमंडल तट है, पश्चिमी तट नहीं।` },
+      { en: `Potential evapotranspiration belongs to Thornthwaite’s 1948 scheme; the 1931 scheme used P/E and T/E indices.`, hi: `संभावित वाष्पोत्सर्जन थॉर्नथ्वेट की 1948 योजना का है; 1931 योजना में P/E और T/E सूचकांक थे।` }
+    ],
+    check: [
+      { q: { en: `What is the coldest-month limit for Köppen’s A group?`, hi: `कोपेन के A समूह के लिए सबसे ठंडे महीने की सीमा क्या है?` }, a: { en: `18°C or more.`, hi: `18°C या अधिक।` } },
+      { q: { en: `What does "g" mean in Cwg?`, hi: `Cwg में "g" का क्या अर्थ है?` }, a: { en: `The hottest month comes before the summer solstice (Ganges type).`, hi: `सबसे गर्म महीना ग्रीष्म संक्रांति से पहले आता है (गंगा प्रकार)।` } },
+      { q: { en: `Which Köppen type covers Arunachal Pradesh?`, hi: `अरुणाचल प्रदेश पर कौन सा कोपेन प्रकार है?` }, a: { en: `Dfc.`, hi: `Dfc।` } },
+      { q: { en: `What new concept did Thornthwaite introduce in 1948?`, hi: `थॉर्नथ्वेट ने 1948 में कौन सी नई अवधारणा दी?` }, a: { en: `Potential evapotranspiration and a water-balance moisture index.`, hi: `संभावित वाष्पोत्सर्जन और जल-संतुलन आर्द्रता सूचकांक।` } }
+    ]
+  }
+});
+
+Object.assign(window.NETDATA.extra, {
+  'g2-t8': {
+    level: 2,
+    minutes: 40,
+    before: {
+      en: `Revise the heat budget (Topic 2): short-wave radiation in, long-wave radiation out, and how the atmosphere absorbs terrestrial radiation.`,
+      hi: `ऊष्मा बजट (टॉपिक 2) दोहरा लें: लघु तरंग विकिरण अंदर, दीर्घ तरंग विकिरण बाहर, और वायुमंडल पार्थिव विकिरण को कैसे अवशोषित करता है।`
+    },
+    goals: [
+      { en: `Explain the greenhouse effect and name the main greenhouse gases.`, hi: `ग्रीनहाउस प्रभाव समझा सकें और मुख्य ग्रीनहाउस गैसों के नाम बता सकें।` },
+      { en: `Distinguish natural causes of climate change (Milankovitch cycles, solar output, volcanoes) from human causes.`, hi: `जलवायु परिवर्तन के प्राकृतिक कारणों (मिलांकोविच चक्र, सौर उत्पादन, ज्वालामुखी) को मानवीय कारणों से अलग कर सकें।` },
+      { en: `List the major international agreements on ozone and climate in order.`, hi: `ओज़ोन और जलवायु पर प्रमुख अंतरराष्ट्रीय समझौतों को क्रम से बता सकें।` },
+      { en: `Describe likely impacts of warming on India.`, hi: `भारत पर तापन के संभावित प्रभाव बता सकें।` }
+    ],
+    steps: [
+      {
+        title: { en: `Weather changes daily; climate changes slowly`, hi: `मौसम रोज़ बदलता है; जलवायु धीरे बदलती है` },
+        body: {
+          en: `<p>Climate is the long-term average of weather, usually over 30 years or more. It has always changed. In the geological past, the Earth went through warm periods and long <b>ice ages</b>; the most recent glacial period ended roughly 10,000 years ago, and since then we have lived in the warmer <b>Holocene</b>. Evidence comes from <b>ice cores</b> (trapped air bubbles record old atmospheres), <b>tree rings</b>, <b>pollen</b> in lake sediments, ocean sediments, corals and old glacial landforms. What worries scientists now is the <b>speed</b> of present warming and its clear link to human activity. To understand it, we first need the greenhouse effect, then the natural causes, and then the human ones.</p>`,
+          hi: `<p>जलवायु मौसम का दीर्घकालिक औसत है, प्रायः 30 वर्ष या अधिक का। यह सदा बदलती रही है। भूवैज्ञानिक अतीत में पृथ्वी गर्म कालों और लंबे <b>हिमयुगों</b> से गुज़री; सबसे हाल का हिमनद काल लगभग 10,000 वर्ष पहले समाप्त हुआ, और तब से हम गर्म <b>होलोसीन</b> में रह रहे हैं। प्रमाण <b>हिम क्रोड (ice cores)</b> (फँसे वायु बुलबुले पुराने वायुमंडल को दर्ज करते हैं), <b>वृक्ष वलय</b>, झील अवसादों में <b>परागकण</b>, महासागरीय अवसाद, प्रवाल और पुराने हिमनदीय भू-आकृतियों से मिलते हैं। आज वैज्ञानिकों की चिंता वर्तमान तापन की <b>गति</b> और मानव गतिविधि से इसका स्पष्ट संबंध है। इसे समझने के लिए पहले ग्रीनहाउस प्रभाव, फिर प्राकृतिक कारण, और फिर मानवीय कारण समझने होंगे।</p>`
+        }
+      },
+      {
+        title: { en: `The greenhouse effect: a blanket, not a mirror`, hi: `ग्रीनहाउस प्रभाव: कंबल, दर्पण नहीं` },
+        body: {
+          en: `<p>Look at Diagram 1. Sunlight arrives mostly as <b>short-wave</b> radiation, which passes easily through the atmosphere and warms the ground. The warm ground gives off <b>long-wave (infrared)</b> radiation. Certain gases — <b>water vapour</b>, <b>carbon dioxide</b>, <b>methane</b>, <b>nitrous oxide</b>, <b>ozone</b> and the man-made <b>CFCs</b> — absorb much of this outgoing infrared and send part of it back down. So the lower atmosphere and surface stay warmer than they otherwise would. This <b>natural greenhouse effect</b> is good: without it, the Earth would be far too cold for most life. The problem is the <b>enhanced</b> greenhouse effect — adding extra gases thickens the blanket, so more heat is held and the planet warms.</p>`,
+          hi: `<p>चित्र 1 देखिए। सूर्य का प्रकाश अधिकतर <b>लघु तरंग</b> विकिरण के रूप में आता है, जो वायुमंडल से आसानी से गुज़रकर भूमि को गरम करता है। गरम भूमि <b>दीर्घ तरंग (अवरक्त)</b> विकिरण छोड़ती है। कुछ गैसें — <b>जलवाष्प</b>, <b>कार्बन डाइऑक्साइड</b>, <b>मीथेन</b>, <b>नाइट्रस ऑक्साइड</b>, <b>ओज़ोन</b> और मानव-निर्मित <b>CFC</b> — इस बाहर जाते अवरक्त का बड़ा भाग अवशोषित कर उसका कुछ अंश वापस नीचे भेजती हैं। इसलिए निचला वायुमंडल और सतह अन्यथा की तुलना में अधिक गरम रहते हैं। यह <b>प्राकृतिक ग्रीनहाउस प्रभाव</b> अच्छा है: इसके बिना पृथ्वी अधिकांश जीवन के लिए बहुत ठंडी होती। समस्या <b>संवर्धित (enhanced)</b> ग्रीनहाउस प्रभाव है — अतिरिक्त गैसें जोड़ने से कंबल मोटा होता है, अधिक ऊष्मा रुकती है और ग्रह गरम होता है।</p>`
+        }
+      },
+      {
+        title: { en: `Natural causes: orbit, Sun and volcanoes`, hi: `प्राकृतिक कारण: कक्षा, सूर्य और ज्वालामुखी` },
+        body: {
+          en: `<p>The Serbian scientist <b>Milutin Milankovitch</b> showed that slow changes in the Earth’s orbit alter how sunlight is spread over the seasons (Diagram 2). <b>Eccentricity</b> — the orbit changes from nearly circular to more elliptical over about <b>100,000 years</b>. <b>Obliquity</b> — the tilt of the axis varies between about <b>22.1° and 24.5°</b> over about <b>41,000 years</b>. <b>Precession</b> — the axis wobbles like a spinning top over about <b>26,000 years</b>. Together these cycles pace the ice ages. Changes in <b>solar output</b>, such as sunspot activity, also matter. Large <b>volcanic eruptions</b> throw sulphur gases into the stratosphere, forming aerosols that reflect sunlight and cool the Earth for a year or two; Mount Pinatubo in 1991 is the classic example.</p>`,
+          hi: `<p>सर्बियाई वैज्ञानिक <b>मिलुटिन मिलांकोविच</b> ने दिखाया कि पृथ्वी की कक्षा में धीमे परिवर्तन ऋतुओं में सूर्य प्रकाश के वितरण को बदलते हैं (चित्र 2)। <b>उत्केंद्रता (eccentricity)</b> — लगभग <b>1,00,000 वर्षों</b> में कक्षा लगभग वृत्ताकार से अधिक दीर्घवृत्ताकार होती है। <b>अक्षीय झुकाव (obliquity)</b> — अक्ष का झुकाव लगभग <b>41,000 वर्षों</b> में लगभग <b>22.1° और 24.5°</b> के बीच बदलता है। <b>पुरस्सरण (precession)</b> — अक्ष लगभग <b>26,000 वर्षों</b> में घूमते लट्टू की तरह डगमगाता है। ये चक्र मिलकर हिमयुगों की लय तय करते हैं। <b>सौर उत्पादन</b> में परिवर्तन, जैसे सौर कलंक गतिविधि, भी महत्त्वपूर्ण हैं। बड़े <b>ज्वालामुखी विस्फोट</b> सल्फ़र गैसें समतापमंडल में फेंकते हैं, जो एरोसोल बनाकर सूर्य प्रकाश परावर्तित करते हैं और पृथ्वी को एक-दो वर्ष ठंडा करते हैं; 1991 का माउंट पिनातुबो उत्कृष्ट उदाहरण है।</p>`
+        }
+      },
+      {
+        title: { en: `Human causes: the enhanced greenhouse effect`, hi: `मानवीय कारण: संवर्धित ग्रीनहाउस प्रभाव` },
+        body: {
+          en: `<p>Since the Industrial Revolution, people have burned coal, oil and gas, releasing <b>carbon dioxide</b>, the most important human-added greenhouse gas. <b>Deforestation</b> removes trees that would absorb CO₂. <b>Methane</b> comes from rice paddies, cattle, landfills and leaks from fossil-fuel use; <b>nitrous oxide</b> comes largely from fertilisers. Methane and nitrous oxide are present in smaller amounts but trap much more heat per molecule than CO₂. <b>CFCs</b>, once used in refrigerators and sprays, are both greenhouse gases and destroyers of stratospheric ozone. Land-use change also alters albedo, and cities create <b>urban heat islands</b>, though these are local. According to the IPCC’s Sixth Assessment Report, human activity has warmed the planet by about <b>1.1°C</b> above pre-industrial levels.</p>`,
+          hi: `<p>औद्योगिक क्रांति के बाद से लोग कोयला, तेल और गैस जलाकर <b>कार्बन डाइऑक्साइड</b> छोड़ रहे हैं, जो मानव द्वारा जोड़ी गई सबसे महत्त्वपूर्ण ग्रीनहाउस गैस है। <b>वनोन्मूलन</b> उन पेड़ों को हटाता है जो CO₂ सोखते। <b>मीथेन</b> धान के खेतों, मवेशियों, कचरा भराव स्थलों और जीवाश्म ईंधन के रिसाव से आती है; <b>नाइट्रस ऑक्साइड</b> मुख्यतः उर्वरकों से। मीथेन और नाइट्रस ऑक्साइड कम मात्रा में हैं पर प्रति अणु CO₂ से कहीं अधिक ऊष्मा रोकती हैं। <b>CFC</b>, जो कभी रेफ़्रिजरेटरों और स्प्रे में प्रयुक्त होते थे, ग्रीनहाउस गैस भी हैं और समतापमंडलीय ओज़ोन के विनाशक भी। भूमि-उपयोग परिवर्तन ऐल्बिडो भी बदलता है, और शहर <b>नगरीय ऊष्मा द्वीप</b> बनाते हैं, यद्यपि ये स्थानीय हैं। IPCC की छठी आकलन रिपोर्ट के अनुसार मानव गतिविधि ने ग्रह को पूर्व-औद्योगिक स्तर से लगभग <b>1.1°C</b> गरम किया है।</p>`
+        }
+      },
+      {
+        title: { en: `Impacts, with India in focus`, hi: `प्रभाव, भारत पर ध्यान` },
+        body: {
+          en: `<p>A warmer world means more than higher temperatures. Glaciers and ice sheets melt and the oceans expand as they warm, so <b>sea level rises</b>, threatening low coasts and islands — for India, the Sundarbans, Mumbai, Kolkata and the Lakshadweep islands are often cited. <b>Himalayan glaciers</b> retreat, affecting rivers fed by snow and ice. Heavy-rain events and <b>heat waves</b> become more frequent, while monsoon rainfall becomes more erratic. Warmer seas favour stronger cyclones and cause <b>coral bleaching</b>. Agriculture faces heat stress and water shortages; diseases like malaria may spread to new areas. Oceans absorb CO₂ and become more acidic. The poor, who contribute least, often suffer most — the basis of the principle of <b>common but differentiated responsibilities</b>.</p>`,
+          hi: `<p>गरम विश्व का अर्थ केवल ऊँचा तापमान नहीं। हिमनद और हिम चादरें पिघलती हैं और गरम होने पर महासागर फैलते हैं, इसलिए <b>समुद्र तल ऊपर उठता</b> है, जिससे निचले तटों और द्वीपों को ख़तरा है — भारत के लिए सुंदरबन, मुंबई, कोलकाता और लक्षद्वीप प्रायः उद्धृत होते हैं। <b>हिमालयी हिमनद</b> पीछे हटते हैं, जिससे हिम-पोषित नदियाँ प्रभावित होती हैं। भारी वर्षा की घटनाएँ और <b>लू (heat waves)</b> अधिक बार होती हैं, जबकि मानसून वर्षा अधिक अनियमित हो जाती है। गरम सागर प्रबल चक्रवातों को बढ़ावा देते हैं और <b>प्रवाल विरंजन</b> करते हैं। कृषि को ताप तनाव और जल कमी झेलनी पड़ती है; मलेरिया जैसे रोग नए क्षेत्रों में फैल सकते हैं। महासागर CO₂ सोखकर अधिक अम्लीय होते हैं। ग़रीब, जिनका योगदान सबसे कम है, प्रायः सबसे अधिक भुगतते हैं — यही <b>साझा पर विभेदित उत्तरदायित्व</b> के सिद्धांत का आधार है।</p>`
+        }
+      },
+      {
+        title: { en: `The world responds: a timeline`, hi: `विश्व की प्रतिक्रिया: एक समयरेखा` },
+        body: {
+          en: `<p>Follow Diagram 3. <b>1987 Montreal Protocol</b> — to phase out ozone-depleting substances such as CFCs; it is often called the most successful environmental treaty. <b>1988 IPCC</b> — the Intergovernmental Panel on Climate Change, set up by WMO and UNEP to assess the science. <b>1992 UNFCCC</b> — the climate convention signed at the Rio Earth Summit. <b>1997 Kyoto Protocol</b> — legally binding emission cuts for developed countries; it came into force in <b>2005</b>. <b>2008</b> — India’s <b>National Action Plan on Climate Change</b> with eight national missions, including the solar mission. <b>2015 Paris Agreement</b> — all countries submit their own pledges (Nationally Determined Contributions), aiming to keep warming well below 2°C and to pursue 1.5°C. <b>2021 COP26, Glasgow</b> — India announced a net-zero target for <b>2070</b>.</p>`,
+          hi: `<p>चित्र 3 देखिए। <b>1987 मॉन्ट्रियल प्रोटोकॉल</b> — CFC जैसे ओज़ोन-क्षयकारी पदार्थों को चरणबद्ध रूप से समाप्त करने के लिए; इसे प्रायः सबसे सफल पर्यावरण संधि कहा जाता है। <b>1988 IPCC</b> — जलवायु परिवर्तन पर अंतर-सरकारी पैनल, विज्ञान के आकलन हेतु WMO और UNEP द्वारा स्थापित। <b>1992 UNFCCC</b> — रियो पृथ्वी सम्मेलन में हस्ताक्षरित जलवायु अभिसमय। <b>1997 क्योटो प्रोटोकॉल</b> — विकसित देशों के लिए क़ानूनी रूप से बाध्यकारी उत्सर्जन कटौती; यह <b>2005</b> में लागू हुआ। <b>2008</b> — सौर मिशन सहित आठ राष्ट्रीय मिशनों वाली भारत की <b>जलवायु परिवर्तन पर राष्ट्रीय कार्य योजना</b>। <b>2015 पेरिस समझौता</b> — सभी देश अपने संकल्प (राष्ट्रीय स्तर पर निर्धारित योगदान) देते हैं, तापन को 2°C से काफ़ी नीचे रखने और 1.5°C का प्रयास करने का लक्ष्य। <b>2021 COP26, ग्लासगो</b> — भारत ने <b>2070</b> तक नेट-ज़ीरो का लक्ष्य घोषित किया।</p>`
+        }
+      },
+      {
+        title: { en: `Mitigation, adaptation and exam summary`, hi: `शमन, अनुकूलन और परीक्षा सार` },
+        body: {
+          en: `<p>Responses are of two kinds. <b>Mitigation</b> reduces the cause: renewable energy, energy efficiency, protecting and planting forests (carbon sinks), cleaner transport, carbon pricing. <b>Adaptation</b> reduces the harm: drought-tolerant crops, early warning for cyclones and heat waves, coastal protection, better water storage. Exam summary: natural greenhouse effect is essential, the enhanced one is the problem; main gases CO₂, CH₄, N₂O, O₃, water vapour, CFCs; Milankovitch cycles ~100,000 (eccentricity), ~41,000 (tilt), ~26,000 years (precession); volcanic aerosols cool (Pinatubo 1991); Montreal 1987 is about ozone, not climate; Kyoto 1997, in force 2005; Paris 2015 uses NDCs; India net-zero 2070. Do not confuse the <b>ozone hole</b> (more UV reaching the ground) with <b>global warming</b> (more heat trapped) — linked by CFCs, but different processes.</p>`,
+          hi: `<p>प्रतिक्रियाएँ दो प्रकार की हैं। <b>शमन (mitigation)</b> कारण घटाता है: नवीकरणीय ऊर्जा, ऊर्जा दक्षता, वनों की रक्षा और रोपण (कार्बन सिंक), स्वच्छ परिवहन, कार्बन मूल्य निर्धारण। <b>अनुकूलन (adaptation)</b> हानि घटाता है: सूखा-सहिष्णु फ़सलें, चक्रवात और लू की पूर्व चेतावनी, तटीय सुरक्षा, बेहतर जल भंडारण। परीक्षा सार: प्राकृतिक ग्रीनहाउस प्रभाव आवश्यक है, संवर्धित प्रभाव समस्या है; मुख्य गैसें CO₂, CH₄, N₂O, O₃, जलवाष्प, CFC; मिलांकोविच चक्र ~1,00,000 (उत्केंद्रता), ~41,000 (झुकाव), ~26,000 वर्ष (पुरस्सरण); ज्वालामुखी एरोसोल ठंडा करते हैं (पिनातुबो 1991); मॉन्ट्रियल 1987 ओज़ोन के बारे में है, जलवायु के नहीं; क्योटो 1997, लागू 2005; पेरिस 2015 में NDC; भारत नेट-ज़ीरो 2070। <b>ओज़ोन छिद्र</b> (भूमि तक अधिक UV) को <b>वैश्विक तापन</b> (अधिक ऊष्मा का रुकना) से न मिलाएँ — CFC से जुड़े हैं, पर प्रक्रियाएँ अलग हैं।</p>`
+        }
+      }
+    ],
+    diagrams: [
+      {
+        title: { en: `The greenhouse effect`, hi: `ग्रीनहाउस प्रभाव` },
+        svg: `<svg class="dg" viewBox="0 0 400 270" xmlns="http://www.w3.org/2000/svg">
+<circle class="F3" cx="40" cy="36" r="20"/><text class="ts" x="40" y="72" text-anchor="middle">Sun</text>
+<rect class="f6" x="8" y="96" width="384" height="56"/>
+<text class="tb" x="384" y="114" text-anchor="end">Greenhouse gases</text><text class="ts" x="384" y="128" text-anchor="end">CO₂, CH₄, N₂O, H₂O</text>
+<rect class="f8" x="8" y="220" width="384" height="36"/><line class="ln" x1="8" y1="220" x2="392" y2="220"/>
+<text class="tb" x="200" y="244" text-anchor="middle">Earth’s surface warms</text>
+<line class="hot" x1="70" y1="50" x2="140" y2="214" marker-end="url(#arr)"/>
+<text class="ts" x="122" y="200" text-anchor="end">short-wave in</text>
+<line class="cool" x1="200" y1="214" x2="200" y2="20" marker-end="url(#arr)"/><text class="ts" x="208" y="30">some escapes to space</text>
+<line class="cool" x1="260" y1="214" x2="276" y2="132" marker-end="url(#arr)"/>
+<line class="cool" x1="290" y1="132" x2="306" y2="210" marker-end="url(#arr)"/>
+<text class="ts" x="256" y="200" text-anchor="end">long-wave</text><text class="ts" x="256" y="212" text-anchor="end">out</text>
+<text class="ts" x="312" y="180">sent back down</text>
+<line class="ln2" x1="100" y1="96" x2="118" y2="70" marker-end="url(#arrs)"/><text class="ts" x="126" y="66">some reflected</text>
+</svg>`,
+        caption: {
+          en: `Short-wave sunlight passes through the atmosphere and warms the surface. The surface emits long-wave (infrared) radiation; greenhouse gases absorb much of it and re-radiate part back down, keeping the surface warmer. Adding more gases strengthens this effect.`,
+          hi: `लघु तरंग सूर्य प्रकाश (short-wave in) वायुमंडल से गुज़रकर सतह को गरम करता है। सतह दीर्घ तरंग (अवरक्त) विकिरण छोड़ती है (long-wave out); ग्रीनहाउस गैसें उसका बड़ा भाग अवशोषित कर कुछ अंश वापस नीचे भेजती हैं (sent back down), जिससे सतह अधिक गरम रहती है। कुछ विकिरण अंतरिक्ष में निकल जाता है। अधिक गैसें जोड़ने से यह प्रभाव बढ़ता है।`
+        }
+      },
+      {
+        title: { en: `Milankovitch cycles`, hi: `मिलांकोविच चक्र` },
+        svg: `<svg class="dg" viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg">
+<text class="tb" x="70" y="22" text-anchor="middle">Eccentricity</text><text class="tb" x="200" y="22" text-anchor="middle">Obliquity (tilt)</text><text class="tb" x="330" y="22" text-anchor="middle">Precession</text>
+<line class="dash" x1="135" y1="30" x2="135" y2="204"/><line class="dash" x1="265" y1="30" x2="265" y2="204"/>
+<circle class="ln" cx="70" cy="100" r="44"/><ellipse class="ln2" cx="70" cy="100" rx="58" ry="34"/><circle class="F3" cx="70" cy="100" r="7"/>
+<text class="ts" x="70" y="160" text-anchor="middle">circle ↔ ellipse</text><text class="tb" x="70" y="190" text-anchor="middle">~100,000 yr</text>
+<circle class="F1" cx="200" cy="110" r="26"/><line class="ln" x1="200" y1="62" x2="200" y2="158"/><line class="ln2" x1="184" y1="66" x2="216" y2="154"/><line class="ln2" x1="179" y1="70" x2="221" y2="150"/>
+<text class="ts" x="200" y="174" text-anchor="middle">22.1° to 24.5°</text><text class="tb" x="200" y="190" text-anchor="middle">~41,000 yr</text>
+<circle class="F1" cx="330" cy="116" r="24"/><line class="ln" x1="318" y1="64" x2="342" y2="168"/><ellipse class="ln2" cx="318" cy="64" rx="22" ry="7"/>
+<line class="ln2" x1="306" y1="60" x2="298" y2="66" marker-end="url(#arrs)"/>
+<text class="ts" x="330" y="182" text-anchor="middle">axis wobbles</text><text class="tb" x="330" y="200" text-anchor="middle">~26,000 yr</text>
+<text class="ts" x="200" y="222" text-anchor="middle">Together they pace the ice ages</text>
+</svg>`,
+        caption: {
+          en: `Three slow orbital cycles change how sunlight is spread over the year: the orbit’s shape (eccentricity, about 100,000 years), the tilt of the axis between about 22.1° and 24.5° (about 41,000 years) and the wobble of the axis (precession, about 26,000 years).`,
+          hi: `तीन धीमे कक्षीय चक्र वर्ष भर सूर्य प्रकाश के वितरण को बदलते हैं: कक्षा का आकार (उत्केंद्रता, लगभग 1,00,000 वर्ष; circle ↔ ellipse = वृत्त ↔ दीर्घवृत्त), अक्ष का झुकाव लगभग 22.1° से 24.5° (लगभग 41,000 वर्ष) और अक्ष का डगमगाना (पुरस्सरण, लगभग 26,000 वर्ष)। ये मिलकर हिमयुगों की लय तय करते हैं।`
+        }
+      },
+      {
+        title: { en: `Timeline of global action on ozone and climate`, hi: `ओज़ोन और जलवायु पर वैश्विक कार्रवाई की समयरेखा` },
+        svg: `<svg class="dg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<line class="ln" x1="14" y1="110" x2="390" y2="110" marker-end="url(#arr)"/>
+<circle class="F1" cx="24" cy="110" r="5"/><text class="tb" x="18" y="86">1987</text><text class="ts" x="18" y="72">Montreal</text>
+<circle class="F1" cx="70" cy="110" r="5"/><text class="tb" x="64" y="134">1988</text><text class="ts" x="64" y="148">IPCC</text>
+<circle class="F1" cx="116" cy="110" r="5"/><text class="tb" x="108" y="86">1992</text><text class="ts" x="108" y="72">UNFCCC Rio</text><line class="ln2" x1="116" y1="90" x2="116" y2="105"/>
+<circle class="F1" cx="164" cy="110" r="5"/><text class="tb" x="156" y="134">1997</text><text class="ts" x="156" y="148">Kyoto</text>
+<circle class="F1" cx="212" cy="110" r="5"/><text class="tb" x="200" y="86">2005</text><text class="ts" x="200" y="72">Kyoto in force</text><line class="ln2" x1="212" y1="90" x2="212" y2="105"/>
+<circle class="F1" cx="256" cy="110" r="5"/><text class="tb" x="246" y="134">2008</text><text class="ts" x="246" y="148">India NAPCC</text>
+<circle class="F1" cx="308" cy="110" r="5"/><text class="tb" x="296" y="86">2015</text><text class="ts" x="296" y="72">Paris</text><line class="ln2" x1="308" y1="90" x2="308" y2="105"/>
+<circle class="F1" cx="352" cy="110" r="5"/><text class="tb" x="386" y="134" text-anchor="end">2021</text><text class="ts" x="386" y="148" text-anchor="end">COP26: India</text><text class="ts" x="386" y="162" text-anchor="end">net zero 2070</text>
+<text class="ts" x="18" y="196">Montreal = ozone (CFCs); the rest = climate</text>
+</svg>`,
+        caption: {
+          en: `Key milestones: Montreal Protocol on ozone-depleting substances (1987), IPCC set up (1988), UNFCCC at Rio (1992), Kyoto Protocol (1997, in force 2005), India’s National Action Plan on Climate Change (2008), Paris Agreement (2015) and COP26 Glasgow where India announced net zero by 2070 (2021).`,
+          hi: `मुख्य पड़ाव: ओज़ोन-क्षयकारी पदार्थों पर मॉन्ट्रियल प्रोटोकॉल (1987), IPCC की स्थापना (1988), रियो में UNFCCC (1992), क्योटो प्रोटोकॉल (1997, लागू 2005), भारत की जलवायु परिवर्तन पर राष्ट्रीय कार्य योजना (2008), पेरिस समझौता (2015) और COP26 ग्लासगो जहाँ भारत ने 2070 तक नेट-ज़ीरो की घोषणा की (2021)।`
+        }
+      }
+    ],
+    mistakes: [
+      { en: `The greenhouse effect itself is natural and necessary; the problem is its enhancement by human emissions.`, hi: `ग्रीनहाउस प्रभाव स्वयं प्राकृतिक और आवश्यक है; समस्या मानवीय उत्सर्जन से इसका संवर्धन है।` },
+      { en: `The Montreal Protocol deals with ozone-depleting substances, not with carbon dioxide.`, hi: `मॉन्ट्रियल प्रोटोकॉल ओज़ोन-क्षयकारी पदार्थों से संबंधित है, कार्बन डाइऑक्साइड से नहीं।` },
+      { en: `Big volcanic eruptions cool the climate for a short time (sulphate aerosols), rather than warming it.`, hi: `बड़े ज्वालामुखी विस्फोट जलवायु को थोड़े समय के लिए ठंडा करते हैं (सल्फ़ेट एरोसोल), गरम नहीं।` },
+      { en: `Obliquity is about 41,000 years and precession about 26,000 years; do not swap them.`, hi: `झुकाव (obliquity) लगभग 41,000 वर्ष और पुरस्सरण लगभग 26,000 वर्ष है; इन्हें आपस में न बदलें।` }
+    ],
+    check: [
+      { q: { en: `Which radiation do greenhouse gases mainly absorb?`, hi: `ग्रीनहाउस गैसें मुख्यतः कौन सा विकिरण अवशोषित करती हैं?` }, a: { en: `Outgoing long-wave (infrared) radiation from the Earth.`, hi: `पृथ्वी से बाहर जाता दीर्घ तरंग (अवरक्त) विकिरण।` } },
+      { q: { en: `Name the three Milankovitch cycles with their periods.`, hi: `तीनों मिलांकोविच चक्र उनकी अवधि सहित बताइए।` }, a: { en: `Eccentricity ~100,000 yr; obliquity ~41,000 yr; precession ~26,000 yr.`, hi: `उत्केंद्रता ~1,00,000 वर्ष; झुकाव ~41,000 वर्ष; पुरस्सरण ~26,000 वर्ष।` } },
+      { q: { en: `When did the Kyoto Protocol come into force?`, hi: `क्योटो प्रोटोकॉल कब लागू हुआ?` }, a: { en: `2005 (adopted 1997).`, hi: `2005 (स्वीकृत 1997)।` } },
+      { q: { en: `What net-zero year did India announce at COP26?`, hi: `भारत ने COP26 में कौन सा नेट-ज़ीरो वर्ष घोषित किया?` }, a: { en: `2070.`, hi: `2070।` } }
+    ]
+  }
+});
+
+Object.assign(window.NETDATA.qlevel, {
+  'g2-q1': 1, 'g2-q2': 1, 'g2-q3': 2, 'g2-q4': 1, 'g2-q5': 3,
+  'g2-q6': 2, 'g2-q7': 3, 'g2-q8': 1, 'g2-q9': 3, 'g2-q10': 2,
+  'g2-q11': 3, 'g2-q12': 2, 'g2-q13': 1, 'g2-q14': 3, 'g2-q15': 3,
+  'g2-q16': 2, 'g2-q17': 1, 'g2-q18': 3, 'g2-q19': 2, 'g2-q20': 1,
+  'g2-q21': 3, 'g2-q22': 1, 'g2-q23': 1, 'g2-q24': 2, 'g2-q25': 2
+});

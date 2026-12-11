@@ -11,8 +11,17 @@
   const U = {}, T = {}, QU = {}, QT = {}, QID = {};
   D.units.forEach(u => { U[u.id] = u; u.topics.forEach((t, i) => { T[t.id] = Object.assign(t, { unit: u.id, idx: i }); }); });
   D.questions.forEach(q => { QID[q.id] = q; (QU[q.unit] = QU[q.unit] || []).push(q); if (q.topic) (QT[q.topic] = QT[q.topic] || []).push(q); });
-  const X = D.extra || {}, QL = D.qlevel || {};
-  Object.keys(X).forEach(id => { if (T[id]) T[id].x = X[id]; });
+  const QL = D.qlevel || {};
+  // teacher layer (lessons, diagrams) is loaded per unit, on first open
+  const XL = {}, XP = {};
+  const attachX = () => { const X = D.extra || {}; Object.keys(X).forEach(id => { if (T[id]) T[id].x = X[id]; }); };
+  function loadX(uids) {
+    return Promise.all(uids.filter(u => U[u]).map(u => XP[u] = XP[u] || new Promise(res => {
+      const sc = document.createElement('script'); sc.src = 'data/x/' + u + '.js';
+      sc.onload = sc.onerror = () => { XL[u] = 'done'; attachX(); res(); };
+      document.head.appendChild(sc);
+    })));
+  }
   const GEO = D.units.filter(u => u.paper === 2).map(u => u.id);
   const GP1 = D.units.filter(u => u.paper === 1).map(u => u.id);
 
@@ -162,6 +171,12 @@
     document.body.classList.remove('focus');
     if (!S.profile && parts[0] !== 'setup' && parts[0] !== 'more') { location.replace('#/setup'); return; }
     fixTrack();
+    const need = parts[0] === 'topic' && T[parts[1]] ? [T[parts[1]].unit] : parts[0] === 'unit' ? [parts[1]]
+      : parts[0] === 'revise' && ['dg', 'flash', 'mist'].includes(q.tab) ? (q.units ? q.units.split(',') : trackUnits()) : [];
+    if (need.some(u => U[u] && XL[u] !== 'done')) {
+      renderChrome(parts[0]); view.innerHTML = '<p class="empty">Loading lesson…</p>';
+      loadX(need).then(() => route()); return;
+    }
     renderChrome(parts[0]);
     const fn = routes[parts[0]] || routes.today;
     if (parts[0] !== 'mock') stopTimer();
