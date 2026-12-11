@@ -82,14 +82,14 @@ Object.assign(window.NETDATA.extra, {
 <text class="ts" x="54" y="394" text-anchor="end">0</text><text class="ts" x="54" y="358" text-anchor="end">12</text><text class="ts" x="54" y="244" text-anchor="end">50</text><text class="ts" x="54" y="154" text-anchor="end">80</text><text class="ts" x="54" y="34" text-anchor="end">120</text>
 <text class="ts" x="80" y="404" text-anchor="middle">−100</text><text class="ts" x="180" y="404" text-anchor="middle">−50</text><text class="ts" x="280" y="404" text-anchor="middle">0</text><text class="ts" x="360" y="404" text-anchor="middle">+40</text>
 <text class="ts" x="226" y="420" text-anchor="middle">Temperature (°C)</text>
-<text class="tb" x="386" y="370" text-anchor="end">Troposphere</text><text class="ts" x="386" y="383" text-anchor="end">weather; −6.5°C per km</text>
+<text class="tb" x="386" y="368" text-anchor="end">Troposphere</text><text class="ts" x="386" y="382" text-anchor="end">−6.5°C/km</text>
 <text class="tb" x="386" y="262" text-anchor="end">Stratosphere</text><text class="ts" x="386" y="276" text-anchor="end">calm; warms upward</text>
 <text class="ts" x="386" y="312" text-anchor="end">Ozone layer</text><text class="ts" x="386" y="324" text-anchor="end">(~15–35 km)</text>
 <text class="tb" x="386" y="196" text-anchor="end">Mesosphere</text><text class="ts" x="386" y="210" text-anchor="end">coldest; meteors burn</text>
 <text class="tb" x="386" y="90" text-anchor="end">Thermosphere</text><text class="ts" x="386" y="104" text-anchor="end">ionosphere; auroras</text>
-<text class="ts" x="66" y="350">Tropopause (8–18 km)</text>
+<text class="ts" x="66" y="350">Tropopause</text>
 <text class="ts" x="66" y="236">Stratopause</text>
-<text class="ts" x="96" y="146">Mesopause</text>
+<text class="ts" x="130" y="146">Mesopause</text>
 <text class="ts" x="236" y="46">temperature curve</text>
 </svg>`,
         caption: {
@@ -131,6 +131,164 @@ Object.assign(window.NETDATA.extra, {
       { q: { en: `In which layer do meteors burn?`, hi: `उल्काएँ किस परत में जलती हैं?` }, a: { en: `Mesosphere.`, hi: `मध्यमंडल।` } },
       { q: { en: `Which part of the atmosphere reflects radio waves?`, hi: `वायुमंडल का कौन-सा भाग रेडियो तरंगें परावर्तित करता है?` }, a: { en: `The ionosphere (in the thermosphere).`, hi: `आयनमंडल (तापमंडल में)।` } },
       { q: { en: `What is the role of dust particles in rainfall?`, hi: `वर्षा में धूलकणों की क्या भूमिका है?` }, a: { en: `They act as nuclei for condensation of water vapour.`, hi: `वे जलवाष्प के संघनन के लिए नाभिक का काम करते हैं।` } }
+    ]
+  }
+});
+
+Object.assign(window.NETDATA.extra, {
+  'g2-t2': {
+    level: 1,
+    minutes: 35,
+    before: {
+      en: `Read the layers of the atmosphere (Topic 1) first. Remember: the Sun sends short waves, the Earth sends back long waves.`,
+      hi: `पहले वायुमंडल की परतें (टॉपिक 1) पढ़ें। याद रखें: सूर्य लघु तरंगें भेजता है, पृथ्वी दीर्घ तरंगें लौटाती है।`
+    },
+    goals: [
+      { en: `Explain insolation and the factors that control it.`, hi: `सूर्यातप (insolation) और उसे नियंत्रित करने वाले कारक समझा सकें।` },
+      { en: `Draw and explain the NCERT heat budget of 100 units.`, hi: `NCERT का 100 इकाई वाला ऊष्मा बजट बनाकर समझा सकें।` },
+      { en: `Explain the latitudinal heat surplus and deficit and how heat is transferred.`, hi: `अक्षांशीय ऊष्मा अधिशेष और कमी तथा ऊष्मा स्थानांतरण समझा सकें।` },
+      { en: `Describe temperature distribution and temperature inversion.`, hi: `तापमान वितरण और तापमान व्युत्क्रमण (inversion) बता सकें।` }
+    ],
+    steps: [
+      {
+        title: { en: `A puzzle about July`, hi: `जुलाई की एक पहेली` },
+        body: {
+          en: `<p>The Earth is <b>nearest</b> to the Sun around <b>3 January</b> (perihelion, about 147 million km) and <b>farthest</b> around <b>4 July</b> (aphelion, about 152 million km). Yet Delhi is hot in June–July and cold in January. So distance is not the main control. The energy we receive from the Sun is called <b>insolation</b> (incoming solar radiation). At the top of the atmosphere a surface facing the Sun receives about <b>1361–1367 W/m²</b>, roughly 2 calories per cm² per minute — the <b>solar constant</b>. What changes from place to place and season to season is how much of this reaches the ground, and how concentrated it is.</p>`,
+          hi: `<p>पृथ्वी लगभग <b>3 जनवरी</b> को सूर्य के <b>सबसे निकट</b> (उपसौर, लगभग 14.7 करोड़ किमी) और लगभग <b>4 जुलाई</b> को <b>सबसे दूर</b> (अपसौर, लगभग 15.2 करोड़ किमी) होती है। फिर भी दिल्ली जून–जुलाई में गरम और जनवरी में ठंडी है। तो दूरी मुख्य नियंत्रक नहीं है। सूर्य से मिलने वाली ऊर्जा को <b>सूर्यातप (insolation)</b> कहते हैं। वायुमंडल के शीर्ष पर सूर्य की ओर मुख वाली सतह लगभग <b>1361–1367 वाट/मी²</b>, यानी लगभग 2 कैलोरी प्रति सेमी² प्रति मिनट पाती है — यह <b>सौर स्थिरांक</b> है। जगह और ऋतु के साथ जो बदलता है, वह है कि इसमें से कितना धरातल तक पहुँचता है और कितना केंद्रित होता है।</p>`
+        }
+      },
+      {
+        title: { en: `What controls insolation`, hi: `सूर्यातप को क्या नियंत्रित करता है` },
+        body: {
+          en: `<p>Shine a torch straight down on a table: you get a small, bright circle. Tilt it: the same light spreads over a larger, dimmer oval. Sun rays behave the same way. The most important factor is the <b>angle of the Sun’s rays</b>: vertical rays near the tropics concentrate energy and pass through less air; slanting rays near the poles spread it out and lose more in the atmosphere. Other factors: <b>length of day</b> (long summer days add up), <b>transparency of the atmosphere</b> (clouds, dust, humidity), <b>distance from the Sun</b> (minor), the nature of the surface (land or water, snow or forest), and <b>slope aspect</b> — in the northern hemisphere, south-facing slopes are sunnier and warmer.</p>`,
+          hi: `<p>टॉर्च को मेज़ पर सीधा नीचे चमकाइए: छोटा, चमकीला गोला बनता है। उसे तिरछा कीजिए: वही प्रकाश बड़े, धुँधले अंडाकार में फैलता है। सूर्य किरणें भी ऐसे ही व्यवहार करती हैं। सबसे महत्वपूर्ण कारक है <b>सूर्य किरणों का कोण</b>: उष्ण कटिबंध के पास लंबवत किरणें ऊर्जा केंद्रित करती हैं और कम वायु से गुज़रती हैं; ध्रुवों के पास तिरछी किरणें उसे फैला देती हैं और वायुमंडल में अधिक खोती हैं। अन्य कारक: <b>दिन की लंबाई</b> (लंबे ग्रीष्म दिन ऊर्जा जोड़ते हैं), <b>वायुमंडल की पारदर्शिता</b> (बादल, धूल, आर्द्रता), <b>सूर्य से दूरी</b> (गौण), सतह का स्वभाव (स्थल या जल, हिम या वन), और <b>ढाल का दिशामुख</b> — उत्तरी गोलार्ध में दक्षिणमुखी ढाल अधिक धूप वाले और गरम होते हैं।</p>`
+        }
+      },
+      {
+        title: { en: `The atmosphere is heated from below`, hi: `वायुमंडल नीचे से गरम होता है` },
+        body: {
+          en: `<p>Here is a key idea. Short-wave sunlight passes through the air quite easily, so the air is not heated much directly. Instead the <b>ground</b> absorbs it, warms up, and then gives off <b>long-wave terrestrial radiation</b>, which the air (especially water vapour and CO₂) absorbs well. So the atmosphere is heated mainly <b>from below</b> — that is why it is colder on a mountain top. Heat moves by <b>conduction</b> (contact with warm ground), <b>convection</b> (warm air rising), <b>advection</b> (horizontal movement of air — the hot <b>Loo</b> of north India is advection), and radiation. Trapping of long waves by the air is the natural <b>greenhouse effect</b>.</p>`,
+          hi: `<p>यह मुख्य विचार है। लघु-तरंग सूर्य-प्रकाश वायु से काफ़ी आसानी से गुज़र जाता है, इसलिए वायु सीधे अधिक गरम नहीं होती। इसके बजाय <b>धरातल</b> उसे सोखकर गरम होता है और फिर <b>दीर्घ-तरंग पार्थिव विकिरण</b> छोड़ता है, जिसे वायु (विशेषकर जलवाष्प और CO₂) अच्छी तरह सोखती है। इसलिए वायुमंडल मुख्यतः <b>नीचे से</b> गरम होता है — इसीलिए पर्वत शिखर पर अधिक ठंड होती है। ऊष्मा <b>चालन (conduction)</b> — गरम धरातल के संपर्क से, <b>संवहन (convection)</b> — गरम वायु के ऊपर उठने से, <b>अभिवहन (advection)</b> — वायु की क्षैतिज गति से (उत्तर भारत की गरम <b>लू</b> अभिवहन है), और विकिरण से चलती है। वायु द्वारा दीर्घ तरंगों को रोकना प्राकृतिक <b>ग्रीनहाउस प्रभाव</b> है।</p>`
+        }
+      },
+      {
+        title: { en: `The heat budget: 100 units in, 100 out`, hi: `ऊष्मा बजट: 100 इकाई अंदर, 100 बाहर` },
+        body: {
+          en: `<p>Over many years the Earth neither keeps warming nor keeps cooling much, so incoming and outgoing energy must balance. NCERT explains this with 100 units of insolation (Diagram 1). <b>35 units</b> are reflected straight back to space — 27 by clouds, 2 by snow and ice, 6 by scattering; this is the Earth’s <b>albedo</b>. <b>14 units</b> are absorbed by the atmosphere and <b>51 units</b> by the surface. The surface sends its 51 units back: <b>17</b> go directly to space and <b>34</b> are absorbed by the atmosphere (6 by radiation, 9 by convection and turbulence, 19 as latent heat of condensation). The atmosphere then radiates <b>48 units</b> (14 + 34) to space. Out: 35 + 17 + 48 = <b>100</b>. Balanced.</p>`,
+          hi: `<p>लंबे समय में पृथ्वी न लगातार गरम होती है न लगातार ठंडी, इसलिए आने और जाने वाली ऊर्जा बराबर होनी चाहिए। NCERT इसे सूर्यातप की 100 इकाइयों से समझाता है (चित्र 1)। <b>35 इकाइयाँ</b> सीधे अंतरिक्ष में परावर्तित होती हैं — 27 बादलों से, 2 हिम और बर्फ़ से, 6 प्रकीर्णन से; यह पृथ्वी का <b>एल्बिडो</b> है। <b>14 इकाइयाँ</b> वायुमंडल और <b>51 इकाइयाँ</b> धरातल सोखता है। धरातल अपनी 51 इकाइयाँ लौटाता है: <b>17</b> सीधे अंतरिक्ष में जाती हैं और <b>34</b> वायुमंडल सोखता है (6 विकिरण से, 9 संवहन और विक्षोभ से, 19 संघनन की गुप्त ऊष्मा के रूप में)। फिर वायुमंडल <b>48 इकाइयाँ</b> (14 + 34) अंतरिक्ष में विकिरित करता है। बाहर: 35 + 17 + 48 = <b>100</b>। संतुलित।</p>`
+        }
+      },
+      {
+        title: { en: `Surplus in the tropics, deficit at the poles`, hi: `उष्ण कटिबंध में अधिशेष, ध्रुवों पर कमी` },
+        body: {
+          en: `<p>The global budget balances, but not every latitude does. Look at Diagram 2. Between about <b>40°N and 40°S</b>, incoming solar energy is greater than outgoing terrestrial radiation — a <b>surplus</b>. Poleward of 40°, outgoing exceeds incoming — a <b>deficit</b>. If nothing moved heat, the tropics would get hotter every year and the poles colder. They do not, because <b>winds</b> (including cyclones) and <b>ocean currents</b> carry heat from the tropics towards the poles. This heat transfer is the engine behind the general circulation of the atmosphere, which you will study in the next topic on pressure and winds.</p>`,
+          hi: `<p>वैश्विक बजट संतुलित है, पर हर अक्षांश नहीं। चित्र 2 देखिए। लगभग <b>40°उ और 40°द</b> के बीच आने वाली सौर ऊर्जा जाने वाले पार्थिव विकिरण से अधिक है — <b>अधिशेष (surplus)</b>। 40° से ध्रुवों की ओर जाने वाली ऊर्जा आने वाली से अधिक है — <b>कमी (deficit)</b>। यदि ऊष्मा का स्थानांतरण न होता तो उष्ण कटिबंध हर वर्ष और गरम तथा ध्रुव और ठंडे होते। ऐसा नहीं होता क्योंकि <b>पवनें</b> (चक्रवात सहित) और <b>महासागरीय धाराएँ</b> ऊष्मा को उष्ण कटिबंध से ध्रुवों की ओर ले जाती हैं। यही ऊष्मा स्थानांतरण वायुमंडल के सामान्य परिसंचरण का इंजन है, जिसे आप अगले टॉपिक (वायुदाब और पवनें) में पढ़ेंगे।</p>`
+        }
+      },
+      {
+        title: { en: `How temperature is spread over the globe`, hi: `पृथ्वी पर तापमान कैसे फैला है` },
+        body: {
+          en: `<p>Temperature is shown by <b>isotherms</b>, lines joining places of equal temperature. They run roughly east–west but bend where land meets sea, because land heats and cools faster than water. In <b>January</b> (northern winter) isotherms bend <b>equatorward over the continents</b> (land is colder) and poleward over the oceans; in <b>July</b> the pattern reverses. The <b>thermal equator</b>, the belt of highest temperature, lies <b>north of the geographic equator</b> because the northern hemisphere has much more land. The largest annual range is in the interior of Siberia (Verkhoyansk); the smallest is over equatorial oceans. Record extremes: Death Valley, USA (56.7°C) and Vostok, Antarctica (−89.2°C).</p>`,
+          hi: `<p>तापमान <b>समताप रेखाओं (isotherms)</b> से दिखाया जाता है — समान तापमान वाले स्थानों को जोड़ने वाली रेखाएँ। ये लगभग पूर्व–पश्चिम चलती हैं पर स्थल और सागर के मिलन पर मुड़ती हैं, क्योंकि स्थल जल से जल्दी गरम और ठंडा होता है। <b>जनवरी</b> (उत्तरी शीत ऋतु) में समताप रेखाएँ <b>महाद्वीपों पर भूमध्य रेखा की ओर</b> (स्थल ठंडा) और महासागरों पर ध्रुवों की ओर मुड़ती हैं; <b>जुलाई</b> में उलटा। <b>तापीय विषुवत रेखा</b>, अधिकतम तापमान की पेटी, <b>भौगोलिक भूमध्य रेखा के उत्तर</b> में है क्योंकि उत्तरी गोलार्ध में स्थल बहुत अधिक है। सबसे अधिक वार्षिक तापांतर साइबेरिया के भीतरी भाग (वर्खोयांस्क) में, सबसे कम भूमध्यरेखीय महासागरों पर। रिकॉर्ड: डेथ वैली, अमेरिका (56.7°C) और वोस्तोक, अंटार्कटिका (−89.2°C)।</p>`
+        }
+      },
+      {
+        title: { en: `When the rule breaks: temperature inversion`, hi: `जब नियम टूटता है: तापमान व्युत्क्रमण` },
+        body: {
+          en: `<p>Normally temperature falls with height. Sometimes, near the ground, it <b>rises with height</b> instead — a <b>temperature inversion</b> (Diagram 3). It happens on <b>long winter nights</b> with <b>clear skies</b>, <b>calm</b> and <b>dry</b> air, especially over <b>snow</b>: the ground loses heat fast by radiation and chills the air touching it. In hilly areas, cold heavy air drains down slopes at night and collects in valley bottoms, causing <b>fog and frost</b> there — "frost pockets" — while the slopes above stay warmer; that is why orchards and tea gardens are planted on slopes. Inversions also trap smoke and dust near the ground, worsening winter smog in cities like Delhi. Exam trap: the thermal equator is north because of more land, not because the Earth is nearer the Sun in July (it is farthest).</p>`,
+          hi: `<p>सामान्यतः तापमान ऊँचाई के साथ घटता है। कभी-कभी धरातल के पास यह ऊँचाई के साथ <b>बढ़ता</b> है — <b>तापमान व्युत्क्रमण (inversion)</b> (चित्र 3)। यह <b>लंबी शीत रातों</b> में, <b>साफ़ आकाश</b>, <b>शांत</b> और <b>शुष्क</b> वायु में, विशेषकर <b>हिम</b> के ऊपर होता है: धरातल विकिरण से जल्दी ऊष्मा खोकर अपने संपर्क की वायु को ठंडा कर देता है। पहाड़ी क्षेत्रों में ठंडी भारी वायु रात में ढालों से नीचे बहकर घाटी तल में जमा होती है, जिससे वहाँ <b>कोहरा और पाला</b> पड़ता है — "पाला गर्त" — जबकि ऊपर के ढाल गरम रहते हैं; इसीलिए बाग़ और चाय बागान ढालों पर लगाए जाते हैं। व्युत्क्रमण धुएँ और धूल को धरातल के पास फँसाकर दिल्ली जैसे नगरों में शीतकालीन धुंध (smog) बढ़ाता है। परीक्षा जाल: तापीय विषुवत रेखा अधिक स्थल के कारण उत्तर में है, जुलाई में पृथ्वी के सूर्य के निकट होने से नहीं (तब वह सबसे दूर होती है)।</p>`
+        }
+      }
+    ],
+    diagrams: [
+      {
+        title: { en: `Heat budget of the Earth (NCERT, 100 units)`, hi: `पृथ्वी का ऊष्मा बजट (NCERT, 100 इकाई)` },
+        svg: `<svg class="dg" viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg">
+<rect class="f6" x="8" y="8" width="384" height="44"/><rect class="f1" x="8" y="70" width="384" height="190"/><rect class="f8" x="8" y="290" width="384" height="40"/>
+<text class="ts" x="386" y="24" text-anchor="end">SPACE</text><text class="ts" x="160" y="78" text-anchor="middle">ATMOSPHERE</text><text class="ts" x="120" y="315" text-anchor="middle">EARTH’S SURFACE</text>
+<line class="dash" x1="215" y1="56" x2="215" y2="330"/>
+<text class="tb" x="40" y="32">100 units in</text>
+<line class="hot" x1="30" y1="14" x2="30" y2="118"/>
+<line class="cool" x1="34" y1="120" x2="88" y2="58" marker-end="url(#arr)"/>
+<text class="tb" x="92" y="90">35 reflected</text><text class="ts" x="92" y="104">clouds 27, scatter 6,</text><text class="ts" x="92" y="118">snow 2 = albedo</text>
+<line class="ln" x1="34" y1="122" x2="88" y2="172" marker-end="url(#arr)"/>
+<text class="tb" x="94" y="180">14 absorbed</text><text class="ts" x="94" y="194">by atmosphere</text>
+<line class="hot" x1="30" y1="120" x2="30" y2="286" marker-end="url(#arr)"/>
+<text class="tb" x="40" y="236">51 absorbed</text><text class="ts" x="40" y="250">by surface</text>
+<line class="ln" x1="245" y1="288" x2="245" y2="58" marker-end="url(#arr)"/>
+<text class="tb" x="251" y="150">17</text><text class="ts" x="251" y="164">direct to space</text>
+<line class="ln" x1="290" y1="288" x2="290" y2="192" marker-end="url(#arr)"/>
+<text class="tb" x="296" y="210">34 to air</text><text class="ts" x="296" y="224">6 radiation</text><text class="ts" x="296" y="238">9 convection</text><text class="ts" x="296" y="252">19 latent heat</text>
+<line class="ln" x1="382" y1="180" x2="382" y2="58" marker-end="url(#arr)"/>
+<text class="tb" x="374" y="88" text-anchor="end">48 from air</text><text class="ts" x="374" y="102" text-anchor="end">to space (14 + 34)</text>
+<text class="ts" x="110" y="350" text-anchor="middle">Shortwave (insolation)</text><text class="ts" x="305" y="350" text-anchor="middle">Longwave (terrestrial)</text>
+<text class="tb" x="200" y="370" text-anchor="middle">Out: 35 + 17 + 48 = 100</text>
+</svg>`,
+        caption: {
+          en: `Left: of 100 units of incoming sunlight, 35 are reflected (albedo), 14 absorbed by the air and 51 by the surface. Right: the surface returns 17 units directly to space and 34 to the air; the air radiates 48 units to space. Total out = 100.`,
+          hi: `बाएँ: आने वाली 100 इकाइयों में से 35 परावर्तित (एल्बिडो — बादल 27, प्रकीर्णन 6, हिम 2), 14 वायुमंडल और 51 धरातल द्वारा अवशोषित। दाएँ: धरातल 17 इकाई सीधे अंतरिक्ष में और 34 वायु को लौटाता है (6 विकिरण, 9 संवहन, 19 गुप्त ऊष्मा); वायु 48 इकाई अंतरिक्ष में विकिरित करती है। कुल बाहर = 100। Shortwave = लघु तरंग, Longwave = दीर्घ तरंग।`
+        }
+      },
+      {
+        title: { en: `Latitudinal heat balance`, hi: `अक्षांशीय ऊष्मा संतुलन` },
+        svg: `<svg class="dg" viewBox="0 0 400 262" xmlns="http://www.w3.org/2000/svg">
+<polygon class="f4" points="134.4,115 172.2,70 210,60 247.8,70 285.6,115 247.8,103 210,100 172.2,103"/>
+<polygon class="f1" points="40,212 58.9,205 96.7,170 134.4,115 96.7,135 58.9,150 40,155"/>
+<polygon class="f1" points="380,212 361.1,205 323.3,170 285.6,115 323.3,135 361.1,150 380,155"/>
+<polyline class="hot" points="40,212 58.9,205 96.7,170 134.4,115 172.2,70 210,60 247.8,70 285.6,115 323.3,170 361.1,205 380,212"/>
+<polyline class="cool" points="40,155 58.9,150 96.7,135 134.4,115 172.2,103 210,100 247.8,103 285.6,115 323.3,135 361.1,150 380,155"/>
+<line class="ln" x1="30" y1="230" x2="390" y2="230"/>
+<line class="dash" x1="134.4" y1="115" x2="134.4" y2="230"/><line class="dash" x1="285.6" y1="115" x2="285.6" y2="230"/>
+<text class="ts" x="14" y="246">90°S</text><text class="ts" x="134" y="246" text-anchor="middle">40°S</text><text class="ts" x="210" y="246" text-anchor="middle">0°</text><text class="ts" x="286" y="246" text-anchor="middle">40°N</text><text class="ts" x="386" y="246" text-anchor="end">90°N</text>
+<line class="hot" x1="20" y1="20" x2="40" y2="20"/><text class="ts" x="46" y="24">Incoming solar</text>
+<line class="cool" x1="200" y1="20" x2="220" y2="20"/><text class="ts" x="226" y="24">Outgoing terrestrial</text>
+<text class="tb" x="210" y="90" text-anchor="middle">Surplus</text>
+<text class="tb" x="80" y="172" text-anchor="middle">Deficit</text><text class="tb" x="340" y="172" text-anchor="middle">Deficit</text>
+<line class="ln2" x1="160" y1="44" x2="110" y2="44" marker-end="url(#arr)"/><line class="ln2" x1="260" y1="44" x2="310" y2="44" marker-end="url(#arr)"/>
+<text class="ts" x="210" y="48" text-anchor="middle">heat moves poleward</text>
+<text class="ts" x="210" y="222" text-anchor="middle">by winds and ocean currents</text>
+</svg>`,
+        caption: {
+          en: `Incoming solar radiation (red) exceeds outgoing terrestrial radiation (blue) between about 40°N and 40°S (surplus, orange). Poleward of 40° there is a deficit (blue). Winds and ocean currents carry the extra heat poleward.`,
+          hi: `लगभग 40°उ और 40°द के बीच आने वाला सौर विकिरण (लाल) जाने वाले पार्थिव विकिरण (नीला) से अधिक है — अधिशेष (Surplus, नारंगी)। 40° से ध्रुवों की ओर कमी (Deficit, नीला) है। पवनें और महासागरीय धाराएँ अतिरिक्त ऊष्मा को ध्रुवों की ओर ले जाती हैं।`
+        }
+      },
+      {
+        title: { en: `Temperature inversion and the frost pocket`, hi: `तापमान व्युत्क्रमण और पाला गर्त` },
+        svg: `<svg class="dg" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+<text class="tb" x="115" y="22" text-anchor="middle">Inversion profile</text><text class="tb" x="300" y="22" text-anchor="middle">Valley on a winter night</text>
+<line class="ln" x1="40" y1="215" x2="195" y2="215" marker-end="url(#arr)"/><line class="ln" x1="40" y1="215" x2="40" y2="38" marker-end="url(#arr)"/>
+<text class="ts" x="46" y="36">Height</text><text class="ts" x="195" y="234" text-anchor="end">Temperature →</text>
+<line class="dash" x1="170" y1="215" x2="62" y2="45"/>
+<polyline class="hot" points="85,215 140,150 70,45"/>
+<line class="ln2" x1="44" y1="150" x2="190" y2="150"/>
+<text class="ts" x="116" y="196">inversion</text><text class="ts" x="116" y="208">layer</text>
+<text class="ts" x="150" y="120">normal</text><text class="ts" x="150" y="132">lapse</text>
+<path class="f8" d="M210 60 L300 200 L392 60 L392 240 L210 240 Z"/><path class="ln" d="M210 60 L300 200 L392 60"/>
+<polygon class="f1" points="281,170 319,170 300,200"/>
+<line class="cool" x1="232" y1="95" x2="268" y2="152" marker-end="url(#arr)"/><line class="cool" x1="370" y1="95" x2="334" y2="152" marker-end="url(#arr)"/>
+<text class="ts" x="300" y="105" text-anchor="middle">Warm belt (orchards)</text>
+<text class="ts" x="300" y="132" text-anchor="middle">Cold air sinks</text>
+<text class="tb" x="300" y="222" text-anchor="middle">Frost pocket, fog</text>
+</svg>`,
+        caption: {
+          en: `Left: in an inversion, temperature rises with height near the ground instead of falling (dashed line = normal lapse rate). Right: on calm, clear winter nights, cold air drains into the valley bottom, giving fog and frost, while the slopes stay warmer.`,
+          hi: `बाएँ: व्युत्क्रमण में धरातल के पास तापमान ऊँचाई के साथ घटने के बजाय बढ़ता है (डैश रेखा = सामान्य ह्रास दर)। दाएँ: शांत, साफ़ शीत रातों में ठंडी वायु घाटी तल में बह आती है, जिससे कोहरा और पाला (Frost pocket) बनता है, जबकि ढाल गरम रहते हैं (Warm belt — बाग़)।`
+        }
+      }
+    ],
+    mistakes: [
+      { en: `The Earth is farthest from the Sun in July (aphelion), not nearest. Seasons depend on the angle of rays, not distance.`, hi: `जुलाई में पृथ्वी सूर्य से सबसे दूर (अपसौर) होती है, निकट नहीं। ऋतुएँ किरणों के कोण पर निर्भर हैं, दूरी पर नहीं।` },
+      { en: `In the NCERT heat budget, 35 units are reflected (albedo); 51, not 35, are absorbed by the surface.`, hi: `NCERT ऊष्मा बजट में 35 इकाइयाँ परावर्तित (एल्बिडो) होती हैं; धरातल 51 इकाइयाँ सोखता है, 35 नहीं।` },
+      { en: `The atmosphere is heated mainly from below by terrestrial radiation, not directly by sunlight.`, hi: `वायुमंडल मुख्यतः नीचे से पार्थिव विकिरण द्वारा गरम होता है, सीधे सूर्य-प्रकाश से नहीं।` },
+      { en: `Cloudy, windy nights prevent inversion; inversion needs clear, calm, dry, long nights.`, hi: `बादल और हवादार रातें व्युत्क्रमण रोकती हैं; व्युत्क्रमण के लिए साफ़, शांत, शुष्क, लंबी रातें चाहिए।` }
+    ],
+    check: [
+      { q: { en: `What is the approximate value of the solar constant?`, hi: `सौर स्थिरांक का अनुमानित मान क्या है?` }, a: { en: `About 1361–1367 W/m² (≈ 2 cal/cm²/min).`, hi: `लगभग 1361–1367 वाट/मी² (≈ 2 कैलोरी/सेमी²/मिनट)।` } },
+      { q: { en: `Out of 100 units, how many are absorbed by the Earth’s surface?`, hi: `100 इकाइयों में से धरातल कितनी सोखता है?` }, a: { en: `51 units.`, hi: `51 इकाइयाँ।` } },
+      { q: { en: `Between which latitudes is there a heat surplus?`, hi: `किन अक्षांशों के बीच ऊष्मा अधिशेष है?` }, a: { en: `Roughly 40°N and 40°S.`, hi: `लगभग 40°उ और 40°द।` } },
+      { q: { en: `Why does the thermal equator lie north of the equator?`, hi: `तापीय विषुवत रेखा भूमध्य रेखा के उत्तर में क्यों है?` }, a: { en: `The northern hemisphere has more land, which heats more.`, hi: `उत्तरी गोलार्ध में अधिक स्थल है, जो अधिक गरम होता है।` } },
+      { q: { en: `Why are orchards planted on slopes rather than valley floors in hills?`, hi: `पहाड़ों में बाग़ घाटी तल के बजाय ढालों पर क्यों लगाए जाते हैं?` }, a: { en: `Cold air drains into valleys at night causing frost; slopes stay warmer.`, hi: `रात में ठंडी वायु घाटी में बहकर पाला लाती है; ढाल गरम रहते हैं।` } }
     ]
   }
 });

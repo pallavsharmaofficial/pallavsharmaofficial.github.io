@@ -1185,4 +1185,552 @@ Object.assign(window.NETDATA.extra, {
  }
 });
 
-Object.assign(window.NETDATA.qlevel, {});
+Object.assign(window.NETDATA.extra, {
+ "g10-t7": {
+  "level": 2,
+  "minutes": 35,
+  "before": {
+   "en": "Recall Weber’s least-cost theory (raw material, labour, transport) and the mineral belts lesson.",
+   "hi": "वेबर का न्यूनतम लागत सिद्धांत (कच्चा माल, श्रम, परिवहन) और खनिज पेटियों का पाठ याद करें।"
+  },
+  "goals": [
+   {
+    "en": "Explain location factors for cotton, jute, iron and steel and sugar industries in India.",
+    "hi": "भारत में सूती वस्त्र, जूट, लौह-इस्पात और चीनी उद्योगों के स्थानीयकरण कारक समझाना।"
+   },
+   {
+    "en": "Match steel plants with their foreign collaborators and order key industrial dates.",
+    "hi": "इस्पात संयंत्रों को विदेशी सहयोगियों से मिलाना और प्रमुख औद्योगिक तिथियों को क्रम में रखना।"
+   },
+   {
+    "en": "Name and locate the eight major industrial regions (NCERT).",
+    "hi": "आठ प्रमुख औद्योगिक प्रदेशों (NCERT) के नाम और स्थिति बताना।"
+   }
+  ],
+  "steps": [
+   {
+    "title": {
+     "en": "Why does a factory stand where it stands?",
+     "hi": "कारखाना वहीं क्यों है जहाँ है?"
+    },
+    "body": {
+     "en": "<p>Every factory is a compromise between pulls: <b>raw material</b>, <b>power</b>, <b>market</b>, <b>labour</b>, <b>capital</b>, <b>transport</b> and <b>government policy</b>. Weber’s least-cost idea helps: if the raw material loses much weight in processing (sugarcane, iron ore with coal), the factory goes to the raw material; if the product gains weight or is fragile, it goes to the market. Indian examples fit neatly. Steel plants sit in the <b>Chhotanagpur</b> region, close to iron ore and coking coal. Sugar mills stand in the cane fields because cane dries and loses sucrose within a day. Cotton textiles, using a \"pure\" raw material that loses little weight, could locate near markets and ports such as Mumbai.</p>",
+     "hi": "<p>हर कारखाना अनेक खिंचावों के बीच समझौता है: <b>कच्चा माल</b>, <b>शक्ति</b>, <b>बाज़ार</b>, <b>श्रम</b>, <b>पूँजी</b>, <b>परिवहन</b> और <b>सरकारी नीति</b>। वेबर का न्यूनतम लागत विचार मदद करता है: यदि कच्चा माल प्रसंस्करण में बहुत भार खोता है (गन्ना, कोयले के साथ लौह अयस्क), तो कारखाना कच्चे माल के पास जाता है; यदि उत्पाद भार बढ़ाता है या नाज़ुक है, तो बाज़ार के पास। भारतीय उदाहरण ठीक बैठते हैं। इस्पात संयंत्र लौह अयस्क और कोकिंग कोयले के पास <b>छोटानागपुर</b> क्षेत्र में हैं। चीनी मिलें गन्ने के खेतों में हैं क्योंकि गन्ना एक दिन में सूखकर सुक्रोज़ खो देता है। सूती वस्त्र उद्योग \"शुद्ध\" कच्चे माल (कम भार खोने वाले) के कारण मुंबई जैसे बाज़ारों और बंदरगाहों के पास लग सका।</p>"
+    }
+   },
+   {
+    "title": {
+     "en": "Cotton and jute — the first factories",
+     "hi": "कपास और जूट — पहले कारखाने"
+    },
+    "body": {
+     "en": "<p>India’s first successful <b>cotton mill</b> started in <b>Mumbai in 1854</b>. Mumbai and <b>Ahmedabad</b> (\"Manchester of India\") led because of cotton from the black-soil hinterland, a humid climate that keeps yarn from breaking, a port to import machinery, local capital and labour. Later the industry spread to Coimbatore, Kanpur, Indore, Solapur and many smaller centres as electricity and markets spread. The first <b>jute mill</b> started at <b>Rishra near Kolkata in 1855</b>. Jute mills crowd along the <b>Hugli</b>: raw jute from the Ganga–Brahmaputra delta, plenty of water for processing, cheap labour, coal from the Damodar valley and the port of Kolkata for export. Partition in 1947 separated the mills from much of the jute-growing area.</p>",
+     "hi": "<p>भारत की पहली सफल <b>सूती मिल</b> <b>1854 में मुंबई</b> में शुरू हुई। मुंबई और <b>अहमदाबाद</b> (\"भारत का मैनचेस्टर\") आगे रहे — काली मिट्टी वाले पृष्ठ प्रदेश से कपास, आर्द्र जलवायु जो धागा टूटने से बचाती है, मशीनें मँगाने के लिए बंदरगाह, स्थानीय पूँजी और श्रम। बाद में बिजली और बाज़ार फैलने से उद्योग कोयंबटूर, कानपुर, इंदौर, सोलापुर और अनेक छोटे केंद्रों में फैला। पहली <b>जूट मिल</b> <b>1855 में कोलकाता के पास रिशरा</b> में शुरू हुई। जूट मिलें <b>हुगली</b> के किनारे सघन हैं: गंगा–ब्रह्मपुत्र डेल्टा से कच्चा जूट, प्रसंस्करण के लिए प्रचुर जल, सस्ता श्रम, दामोदर घाटी का कोयला और निर्यात के लिए कोलकाता बंदरगाह। 1947 के विभाजन ने मिलों को जूट उगाने वाले अधिकांश क्षेत्र से अलग कर दिया।</p>"
+    }
+   },
+   {
+    "title": {
+     "en": "Iron and steel — following ore and coal",
+     "hi": "लौह-इस्पात — अयस्क और कोयले के पीछे"
+    },
+    "body": {
+     "en": "<p>Steel needs iron ore, coking coal, limestone, manganese and water — all heavy, all weight-losing. So India’s plants lie in the <b>mineral-rich north-eastern plateau</b>. <b>TISCO, Jamshedpur (1907)</b>, a private venture, was the first big plant, near the Subarnarekha and Kharkai rivers, with ore from Noamundi and coal from Jharia. After Independence, public-sector plants were built with foreign help (Diagram 3): <b>Bhilai</b> (Chhattisgarh) and <b>Bokaro</b> (Jharkhand) with the <b>USSR</b>, <b>Rourkela</b> (Odisha) with <b>West Germany</b>, and <b>Durgapur</b> (West Bengal) with the <b>UK</b>. Later came Visakhapatnam — the first coastal plant, using imported coal — Salem and Vijayanagar. IISCO (Burnpur–Kulti) and Visvesvaraya (Bhadravati) are older plants.</p>",
+     "hi": "<p>इस्पात को लौह अयस्क, कोकिंग कोयला, चूना पत्थर, मैंगनीज़ और जल चाहिए — सब भारी, सब भार खोने वाले। इसलिए भारत के संयंत्र <b>खनिज-समृद्ध उत्तर-पूर्वी पठार</b> में हैं। <b>TISCO, जमशेदपुर (1907)</b>, एक निजी उद्यम, पहला बड़ा संयंत्र था — सुवर्णरेखा और खरकई नदियों के पास, नोआमुंडी के अयस्क और झरिया के कोयले के साथ। स्वतंत्रता के बाद विदेशी सहायता से सार्वजनिक क्षेत्र के संयंत्र बने (चित्र 3): <b>भिलाई</b> (छत्तीसगढ़) और <b>बोकारो</b> (झारखंड) <b>सोवियत संघ</b> के साथ, <b>राउरकेला</b> (ओडिशा) <b>पश्चिम जर्मनी</b> के साथ, और <b>दुर्गापुर</b> (पश्चिम बंगाल) <b>ब्रिटेन</b> के साथ। बाद में विशाखापत्तनम — आयातित कोयले वाला पहला तटीय संयंत्र — सेलम और विजयनगर आए। IISCO (बर्नपुर–कुल्टी) और विश्वेश्वरैया (भद्रावती) पुराने संयंत्र हैं।</p>"
+    }
+   },
+   {
+    "title": {
+     "en": "Sugar, chemicals and knowledge industries",
+     "hi": "चीनी, रसायन और ज्ञान उद्योग"
+    },
+    "body": {
+     "en": "<p><b>Sugar</b> mills are tied to cane fields. Uttar Pradesh and Maharashtra lead, and the industry has been <b>shifting south</b> — to Maharashtra, Karnataka and Tamil Nadu — because cane there has <b>higher sucrose content</b>, the tropical climate gives a <b>longer crushing season</b>, yields are higher and cooperatives are strong. <b>Petrochemicals and refining</b> cluster at Jamnagar, Vadodara and Mumbai, close to oilfields and ports. <b>Information technology</b> grew where skilled people, universities and good connectivity existed — Bengaluru, Hyderabad, Pune, Chennai and the National Capital Region — showing that for modern \"footloose\" industries, labour and knowledge matter more than raw materials.</p>",
+     "hi": "<p><b>चीनी</b> मिलें गन्ने के खेतों से बँधी हैं। उत्तर प्रदेश और महाराष्ट्र अग्रणी हैं, और उद्योग <b>दक्षिण की ओर खिसक</b> रहा है — महाराष्ट्र, कर्नाटक, तमिलनाडु — क्योंकि वहाँ गन्ने में <b>सुक्रोज़ अधिक</b> है, उष्णकटिबंधीय जलवायु से <b>पेराई का मौसम लंबा</b> है, उपज अधिक है और सहकारी समितियाँ मज़बूत हैं। <b>पेट्रो-रसायन और शोधन</b> जामनगर, वडोदरा और मुंबई में तेल क्षेत्रों व बंदरगाहों के पास केंद्रित हैं। <b>सूचना प्रौद्योगिकी</b> वहाँ बढ़ी जहाँ कुशल लोग, विश्वविद्यालय और अच्छी संपर्कता थी — बेंगलुरु, हैदराबाद, पुणे, चेन्नई और राष्ट्रीय राजधानी क्षेत्र — यह दिखाता है कि आधुनिक \"स्वच्छंद (footloose)\" उद्योगों के लिए कच्चे माल से अधिक श्रम और ज्ञान महत्वपूर्ण हैं।</p>"
+    }
+   },
+   {
+    "title": {
+     "en": "Eight major industrial regions",
+     "hi": "आठ प्रमुख औद्योगिक प्रदेश"
+    },
+    "body": {
+     "en": "<p>NCERT identifies eight major industrial regions (Diagram 1): (1) <b>Mumbai–Pune</b>, (2) <b>Hugli</b>, (3) <b>Bengaluru–Tamil Nadu</b>, (4) <b>Gujarat</b>, (5) <b>Chhotanagpur</b>, (6) <b>Visakhapatnam–Guntur</b>, (7) <b>Gurugram–Delhi–Meerut</b> and (8) <b>Kollam–Thiruvananthapuram</b>. Each has a reason: Mumbai–Pune — cotton, port, capital, later engineering and petrochemicals; Hugli — jute and the river port; Chhotanagpur — coal and iron, hence heavy industry; Gujarat — cotton, then petrochemicals after oil discoveries; Bengaluru–Tamil Nadu — cotton, hydropower, then electronics and IT; Gurugram–Delhi–Meerut — market and light, high-tech industries. Kollam–Thiruvananthapuram is based on agricultural raw materials and plantation products.</p>",
+     "hi": "<p>NCERT आठ प्रमुख औद्योगिक प्रदेश बताता है (चित्र 1): (1) <b>मुंबई–पुणे</b>, (2) <b>हुगली</b>, (3) <b>बेंगलुरु–तमिलनाडु</b>, (4) <b>गुजरात</b>, (5) <b>छोटानागपुर</b>, (6) <b>विशाखापत्तनम–गुंटूर</b>, (7) <b>गुरुग्राम–दिल्ली–मेरठ</b> और (8) <b>कोल्लम–तिरुवनंतपुरम</b>। हर एक का कारण है: मुंबई–पुणे — कपास, बंदरगाह, पूँजी, बाद में अभियांत्रिकी और पेट्रो-रसायन; हुगली — जूट और नदी बंदरगाह; छोटानागपुर — कोयला और लोहा, इसलिए भारी उद्योग; गुजरात — कपास, फिर तेल खोज के बाद पेट्रो-रसायन; बेंगलुरु–तमिलनाडु — कपास, जलविद्युत, फिर इलेक्ट्रॉनिक्स और IT; गुरुग्राम–दिल्ली–मेरठ — बाज़ार और हल्के, उच्च-तकनीकी उद्योग। कोल्लम–तिरुवनंतपुरम कृषि कच्चे माल और बागानी उत्पादों पर आधारित है।</p>"
+    }
+   },
+   {
+    "title": {
+     "en": "Policy milestones and the exam summary",
+     "hi": "नीतिगत पड़ाव और परीक्षा सार"
+    },
+    "body": {
+     "en": "<p>Policy shaped location too. The <b>Industrial Policy Resolutions of 1948 and 1956</b> gave the public sector the lead in heavy industry and tried to develop backward areas. The <b>New Industrial Policy of 1991</b> brought <b>liberalisation, privatisation and globalisation (LPG)</b>, ended most licensing, and drew investment to coastal states with ports and infrastructure. Special Economic Zones and \"Make in India\" (2014) followed. <b>Chronology</b> (Diagram 2): Mumbai cotton mill 1854 → Rishra jute mill 1855 → TISCO 1907 → New Industrial Policy 1991. <b>Pairs:</b> Bhilai, Bokaro — USSR; Rourkela — West Germany; Durgapur — UK; Ahmedabad — Manchester of India; sugar moving south for sucrose and season.</p>",
+     "hi": "<p>नीति ने भी स्थानीयकरण तय किया। <b>1948 और 1956 के औद्योगिक नीति प्रस्तावों</b> ने भारी उद्योग में सार्वजनिक क्षेत्र को अग्रणी बनाया और पिछड़े क्षेत्रों के विकास का प्रयास किया। <b>1991 की नई औद्योगिक नीति</b> <b>उदारीकरण, निजीकरण और वैश्वीकरण (LPG)</b> लाई, अधिकांश लाइसेंस व्यवस्था समाप्त की और बंदरगाह व अवसंरचना वाले तटीय राज्यों में निवेश खींचा। फिर विशेष आर्थिक क्षेत्र और \"मेक इन इंडिया\" (2014) आए। <b>कालक्रम</b> (चित्र 2): मुंबई सूती मिल 1854 → रिशरा जूट मिल 1855 → TISCO 1907 → नई औद्योगिक नीति 1991। <b>जोड़ियाँ:</b> भिलाई, बोकारो — सोवियत संघ; राउरकेला — पश्चिम जर्मनी; दुर्गापुर — ब्रिटेन; अहमदाबाद — भारत का मैनचेस्टर; सुक्रोज़ और मौसम के कारण चीनी उद्योग दक्षिण की ओर।</p>"
+    }
+   }
+  ],
+  "diagrams": [
+   {
+    "title": {
+     "en": "Eight major industrial regions (schematic)",
+     "hi": "आठ प्रमुख औद्योगिक प्रदेश (योजनात्मक)"
+    },
+    "svg": "<svg class=\"dg\" viewBox=\"0 0 400 430\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"30\" y=\"34\" width=\"300\" height=\"40\" rx=\"6\" class=\"f6\"/><rect x=\"330\" y=\"34\" width=\"52\" height=\"120\" rx=\"6\" class=\"f6\"/><rect x=\"18\" y=\"78\" width=\"74\" height=\"76\" rx=\"6\" class=\"f6\"/><rect x=\"96\" y=\"78\" width=\"230\" height=\"50\" rx=\"6\" class=\"f6\"/><polygon points=\"100,132 322,132 254,280 205,334 168,280\" class=\"f6\"/><polygon points=\"86,138 98,134 168,284 158,290\" class=\"f6\"/><polygon points=\"324,138 334,142 260,288 252,282\" class=\"f6\"/><circle cx=\"52\" cy=\"280\" r=\"5\" class=\"f6\"/><circle cx=\"60\" cy=\"296\" r=\"4\" class=\"f6\"/><circle cx=\"50\" cy=\"310\" r=\"4\" class=\"f6\"/><ellipse cx=\"352\" cy=\"240\" rx=\"5\" ry=\"14\" class=\"f6\"/><ellipse cx=\"358\" cy=\"272\" rx=\"4\" ry=\"10\" class=\"f6\"/><ellipse cx=\"362\" cy=\"300\" rx=\"4\" ry=\"8\" class=\"f6\"/><circle cx=\"112\" cy=\"176\" r=\"9\" class=\"F4\"/><text x=\"112\" y=\"180\" class=\"tw\" text-anchor=\"middle\">1</text><circle cx=\"316\" cy=\"140\" r=\"9\" class=\"F4\"/><text x=\"316\" y=\"144\" class=\"tw\" text-anchor=\"middle\">2</text><circle cx=\"206\" cy=\"272\" r=\"9\" class=\"F4\"/><text x=\"206\" y=\"276\" class=\"tw\" text-anchor=\"middle\">3</text><circle cx=\"88\" cy=\"146\" r=\"9\" class=\"F4\"/><text x=\"88\" y=\"150\" class=\"tw\" text-anchor=\"middle\">4</text><circle cx=\"272\" cy=\"150\" r=\"9\" class=\"F4\"/><text x=\"272\" y=\"154\" class=\"tw\" text-anchor=\"middle\">5</text><circle cx=\"262\" cy=\"214\" r=\"9\" class=\"F4\"/><text x=\"262\" y=\"218\" class=\"tw\" text-anchor=\"middle\">6</text><circle cx=\"160\" cy=\"100\" r=\"9\" class=\"F4\"/><text x=\"160\" y=\"104\" class=\"tw\" text-anchor=\"middle\">7</text><circle cx=\"170\" cy=\"300\" r=\"9\" class=\"F4\"/><text x=\"170\" y=\"304\" class=\"tw\" text-anchor=\"middle\">8</text><text x=\"200\" y=\"20\" class=\"ts\" text-anchor=\"middle\">Schematic, not to scale</text><text x=\"14\" y=\"354\" class=\"ts\">1 Mumbai–Pune</text><text x=\"14\" y=\"368\" class=\"ts\">2 Hugli</text><text x=\"14\" y=\"382\" class=\"ts\">3 Bengaluru–Tamil Nadu</text><text x=\"14\" y=\"396\" class=\"ts\">4 Gujarat</text><text x=\"206\" y=\"354\" class=\"ts\">5 Chhotanagpur</text><text x=\"206\" y=\"368\" class=\"ts\">6 Visakhapatnam–Guntur</text><text x=\"206\" y=\"382\" class=\"ts\">7 Gurugram–Delhi–Meerut</text><text x=\"206\" y=\"396\" class=\"ts\">8 Kollam–Thiruvananthapuram</text><text x=\"200\" y=\"420\" class=\"ts\" text-anchor=\"middle\">numbers show relative position only</text></svg>",
+    "caption": {
+     "en": "Schematic, not to scale: the eight industrial regions listed by NCERT, placed in their relative positions on the physiographic block layout.",
+     "hi": "योजनात्मक, पैमाने पर नहीं: NCERT के आठ औद्योगिक प्रदेश सापेक्ष स्थिति में — 1 मुंबई–पुणे, 2 हुगली, 3 बेंगलुरु–तमिलनाडु, 4 गुजरात, 5 छोटानागपुर, 6 विशाखापत्तनम–गुंटूर, 7 गुरुग्राम–दिल्ली–मेरठ, 8 कोल्लम–तिरुवनंतपुरम।"
+    }
+   },
+   {
+    "title": {
+     "en": "Industrial milestones (not to time scale)",
+     "hi": "औद्योगिक पड़ाव (समय-पैमाने पर नहीं)"
+    },
+    "svg": "<svg class=\"dg\" viewBox=\"0 0 400 200\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"200\" y=\"24\" class=\"tt\" text-anchor=\"middle\">Chronology asked in exams</text><rect x=\"12\" y=\"50\" width=\"66\" height=\"30\" rx=\"6\" class=\"F1\"/><text x=\"45\" y=\"70\" class=\"tw\" text-anchor=\"middle\">1854</text><text x=\"45\" y=\"100\" class=\"tb\" text-anchor=\"middle\">Cotton mill</text><text x=\"45\" y=\"114\" class=\"ts\" text-anchor=\"middle\">Mumbai</text><line x1=\"80\" y1=\"65\" x2=\"88\" y2=\"65\" class=\"ln\" marker-end=\"url(#arr)\"/><rect x=\"90\" y=\"50\" width=\"66\" height=\"30\" rx=\"6\" class=\"F1\"/><text x=\"123\" y=\"70\" class=\"tw\" text-anchor=\"middle\">1855</text><text x=\"123\" y=\"100\" class=\"tb\" text-anchor=\"middle\">Jute mill</text><text x=\"123\" y=\"114\" class=\"ts\" text-anchor=\"middle\">Rishra</text><line x1=\"158\" y1=\"65\" x2=\"166\" y2=\"65\" class=\"ln\" marker-end=\"url(#arr)\"/><rect x=\"168\" y=\"50\" width=\"66\" height=\"30\" rx=\"6\" class=\"F1\"/><text x=\"201\" y=\"70\" class=\"tw\" text-anchor=\"middle\">1907</text><text x=\"201\" y=\"100\" class=\"tb\" text-anchor=\"middle\">TISCO</text><text x=\"201\" y=\"114\" class=\"ts\" text-anchor=\"middle\">Jamshedpur</text><line x1=\"236\" y1=\"65\" x2=\"244\" y2=\"65\" class=\"ln\" marker-end=\"url(#arr)\"/><rect x=\"246\" y=\"50\" width=\"66\" height=\"30\" rx=\"6\" class=\"F1\"/><text x=\"279\" y=\"70\" class=\"tw\" text-anchor=\"middle\">1956</text><text x=\"279\" y=\"100\" class=\"tb\" text-anchor=\"middle\">Industrial</text><text x=\"279\" y=\"114\" class=\"ts\" text-anchor=\"middle\">Policy Res.</text><line x1=\"314\" y1=\"65\" x2=\"322\" y2=\"65\" class=\"ln\" marker-end=\"url(#arr)\"/><rect x=\"324\" y=\"50\" width=\"66\" height=\"30\" rx=\"6\" class=\"F4\"/><text x=\"357\" y=\"70\" class=\"tw\" text-anchor=\"middle\">1991</text><text x=\"357\" y=\"100\" class=\"tb\" text-anchor=\"middle\">New Ind.</text><text x=\"357\" y=\"114\" class=\"ts\" text-anchor=\"middle\">Policy (LPG)</text><text x=\"200\" y=\"150\" class=\"ts\" text-anchor=\"middle\">Public-sector steel plants came in the 1950s–60s</text><text x=\"200\" y=\"166\" class=\"ts\" text-anchor=\"middle\">(Bhilai, Rourkela, Durgapur; Bokaro later)</text></svg>",
+    "caption": {
+     "en": "Key dates in order: first successful cotton mill (Mumbai, 1854), first jute mill (Rishra, 1855), TISCO (1907), Industrial Policy Resolution (1956), New Industrial Policy (1991).",
+     "hi": "प्रमुख तिथियाँ क्रम से: पहली सफल सूती मिल (मुंबई, 1854), पहली जूट मिल (रिशरा, 1855), TISCO (1907), औद्योगिक नीति प्रस्ताव (1956), नई औद्योगिक नीति — उदारीकरण, निजीकरण, वैश्वीकरण (1991)। सार्वजनिक क्षेत्र के इस्पात संयंत्र 1950–60 के दशक में आए।"
+    }
+   },
+   {
+    "title": {
+     "en": "Steel plants and their foreign partners",
+     "hi": "इस्पात संयंत्र और उनके विदेशी सहयोगी"
+    },
+    "svg": "<svg class=\"dg\" viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"200\" y=\"22\" class=\"tt\" text-anchor=\"middle\">Public-sector steel plants</text><rect x=\"30\" y=\"36\" width=\"150\" height=\"36\" rx=\"6\" class=\"f6\"/><text x=\"105\" y=\"51\" class=\"tb\" text-anchor=\"middle\">Bhilai</text><text x=\"105\" y=\"65\" class=\"ts\" text-anchor=\"middle\">Chhattisgarh</text><line x1=\"184\" y1=\"54\" x2=\"226\" y2=\"54\" class=\"ln\" marker-end=\"url(#arr)\"/><rect x=\"230\" y=\"36\" width=\"140\" height=\"36\" rx=\"6\" class=\"f4\"/><text x=\"300\" y=\"58\" class=\"tb\" text-anchor=\"middle\">USSR</text><rect x=\"30\" y=\"80\" width=\"150\" height=\"36\" rx=\"6\" class=\"f6\"/><text x=\"105\" y=\"95\" class=\"tb\" text-anchor=\"middle\">Bokaro</text><text x=\"105\" y=\"109\" class=\"ts\" text-anchor=\"middle\">Jharkhand</text><line x1=\"184\" y1=\"98\" x2=\"226\" y2=\"98\" class=\"ln\" marker-end=\"url(#arr)\"/><rect x=\"230\" y=\"80\" width=\"140\" height=\"36\" rx=\"6\" class=\"f4\"/><text x=\"300\" y=\"102\" class=\"tb\" text-anchor=\"middle\">USSR</text><rect x=\"30\" y=\"124\" width=\"150\" height=\"36\" rx=\"6\" class=\"f6\"/><text x=\"105\" y=\"139\" class=\"tb\" text-anchor=\"middle\">Rourkela</text><text x=\"105\" y=\"153\" class=\"ts\" text-anchor=\"middle\">Odisha</text><line x1=\"184\" y1=\"142\" x2=\"226\" y2=\"142\" class=\"ln\" marker-end=\"url(#arr)\"/><rect x=\"230\" y=\"124\" width=\"140\" height=\"36\" rx=\"6\" class=\"f3\"/><text x=\"300\" y=\"146\" class=\"tb\" text-anchor=\"middle\">West Germany</text><rect x=\"30\" y=\"168\" width=\"150\" height=\"36\" rx=\"6\" class=\"f6\"/><text x=\"105\" y=\"183\" class=\"tb\" text-anchor=\"middle\">Durgapur</text><text x=\"105\" y=\"197\" class=\"ts\" text-anchor=\"middle\">West Bengal</text><line x1=\"184\" y1=\"186\" x2=\"226\" y2=\"186\" class=\"ln\" marker-end=\"url(#arr)\"/><rect x=\"230\" y=\"168\" width=\"140\" height=\"36\" rx=\"6\" class=\"f1\"/><text x=\"300\" y=\"190\" class=\"tb\" text-anchor=\"middle\">UK</text><text x=\"200\" y=\"222\" class=\"ts\" text-anchor=\"middle\">TISCO Jamshedpur (1907) was private; Vizag — first coastal plant</text></svg>",
+    "caption": {
+     "en": "Bhilai and Bokaro were built with Soviet help, Rourkela with West German help and Durgapur with British help.",
+     "hi": "भिलाई (छत्तीसगढ़) और बोकारो (झारखंड) सोवियत संघ (USSR) की सहायता से, राउरकेला (ओडिशा) पश्चिम जर्मनी के साथ और दुर्गापुर (पश्चिम बंगाल) ब्रिटेन (UK) के साथ बने। TISCO जमशेदपुर (1907) निजी था; विशाखापत्तनम पहला तटीय संयंत्र।"
+    }
+   }
+  ],
+  "mistakes": [
+   {
+    "en": "Rourkela was built with West Germany, not the USSR; Durgapur with the UK.",
+    "hi": "राउरकेला पश्चिम जर्मनी के साथ बना, सोवियत संघ के साथ नहीं; दुर्गापुर ब्रिटेन के साथ।"
+   },
+   {
+    "en": "The first jute mill was at Rishra (1855), the first successful cotton mill at Mumbai (1854) — one year apart, cotton first.",
+    "hi": "पहली जूट मिल रिशरा (1855), पहली सफल सूती मिल मुंबई (1854) — एक वर्ष का अंतर, सूती पहले।"
+   },
+   {
+    "en": "Sugar is moving south because of higher sucrose and a longer crushing season, not because of more rain.",
+    "hi": "चीनी उद्योग अधिक सुक्रोज़ और लंबे पेराई मौसम के कारण दक्षिण जा रहा है, अधिक वर्षा के कारण नहीं।"
+   }
+  ],
+  "check": [
+   {
+    "q": {
+     "en": "Which city is called the “Manchester of India”?",
+     "hi": "“भारत का मैनचेस्टर” किस नगर को कहते हैं?"
+    },
+    "a": {
+     "en": "Ahmedabad.",
+     "hi": "अहमदाबाद।"
+    }
+   },
+   {
+    "q": {
+     "en": "Bokaro steel plant was set up with whose help?",
+     "hi": "बोकारो इस्पात संयंत्र किसकी सहायता से बना?"
+    },
+    "a": {
+     "en": "USSR.",
+     "hi": "सोवियत संघ।"
+    }
+   },
+   {
+    "q": {
+     "en": "Why are jute mills concentrated along the Hugli?",
+     "hi": "जूट मिलें हुगली के किनारे क्यों केंद्रित हैं?"
+    },
+    "a": {
+     "en": "Raw jute from the delta, water, cheap labour, coal and the Kolkata port.",
+     "hi": "डेल्टा का कच्चा जूट, जल, सस्ता श्रम, कोयला और कोलकाता बंदरगाह।"
+    }
+   },
+   {
+    "q": {
+     "en": "What did the 1991 policy introduce?",
+     "hi": "1991 की नीति क्या लाई?"
+    },
+    "a": {
+     "en": "Liberalisation, privatisation and globalisation (LPG).",
+     "hi": "उदारीकरण, निजीकरण और वैश्वीकरण (LPG)।"
+    }
+   }
+  ]
+ }
+});
+
+Object.assign(window.NETDATA.extra, {
+ "g10-t8": {
+  "level": 1,
+  "minutes": 30,
+  "before": {
+   "en": "Recall the meaning of density, sex ratio, literacy rate and decadal growth rate.",
+   "hi": "घनत्व, लिंगानुपात, साक्षरता दर और दशकीय वृद्धि दर का अर्थ याद करें।"
+  },
+  "goals": [
+   {
+    "en": "Recall the key Census 2011 figures for India and the state extremes.",
+    "hi": "भारत के लिए जनगणना 2011 के प्रमुख आँकड़े और राज्यों के चरम मान याद रखना।"
+   },
+   {
+    "en": "Describe the four phases of population growth since 1901, explaining 1921.",
+    "hi": "1901 से जनसंख्या वृद्धि के चार चरण बताना और 1921 को समझाना।"
+   },
+   {
+    "en": "Explain the distribution of population and relate India to the demographic transition model.",
+    "hi": "जनसंख्या वितरण समझाना और भारत को जनांकिकीय संक्रमण मॉडल से जोड़ना।"
+   }
+  ],
+  "steps": [
+   {
+    "title": {
+     "en": "Counting a nation",
+     "hi": "एक राष्ट्र की गिनती"
+    },
+    "body": {
+     "en": "<p>The Census of India is one of the largest administrative exercises in the world. The <b>first census</b> was taken in <b>1872</b> but not everywhere at the same time; the <b>first synchronous census</b> was in <b>1881</b>, and since then it has been held every ten years. <b>Census 2011</b> was the 15th census and the 7th after Independence. Figures to learn: population <b>121.09 crore</b>; decadal growth 2001–11 <b>17.7%</b>; density <b>382</b> persons per km²; sex ratio <b>943</b> females per 1,000 males; child sex ratio (0–6 years) <b>919</b>; literacy <b>74.04%</b> (male 82.14%, female 65.46%); urban population about <b>31%</b>.</p>",
+     "hi": "<p>भारत की जनगणना विश्व के सबसे बड़े प्रशासनिक कार्यों में से है। <b>पहली जनगणना</b> <b>1872</b> में हुई पर हर जगह एक साथ नहीं; <b>पहली समकालिक (synchronous) जनगणना</b> <b>1881</b> में हुई, और तब से हर दस वर्ष में होती है। <b>जनगणना 2011</b> 15वीं और स्वतंत्रता के बाद 7वीं जनगणना थी। याद रखने योग्य आँकड़े: जनसंख्या <b>121.09 करोड़</b>; दशकीय वृद्धि 2001–11 <b>17.7%</b>; घनत्व <b>382</b> व्यक्ति प्रति किमी²; लिंगानुपात <b>943</b> स्त्रियाँ प्रति 1,000 पुरुष; शिशु लिंगानुपात (0–6 वर्ष) <b>919</b>; साक्षरता <b>74.04%</b> (पुरुष 82.14%, स्त्री 65.46%); नगरीय जनसंख्या लगभग <b>31%</b>।</p>"
+    }
+   },
+   {
+    "title": {
+     "en": "State extremes in Census 2011",
+     "hi": "जनगणना 2011 में राज्यों के चरम मान"
+    },
+    "body": {
+     "en": "<p>Examiners love the highest and lowest (Diagram 3):<ul><li>Most populous — <b>Uttar Pradesh</b>; least populous — <b>Sikkim</b>.</li><li>Highest density — <b>Bihar (1,106)</b>; lowest — <b>Arunachal Pradesh (17)</b>.</li><li>Highest sex ratio — <b>Kerala (1,084)</b>; lowest — <b>Haryana (879)</b>.</li><li>Highest literacy — <b>Kerala</b> (about 94%); lowest — <b>Bihar</b> (about 61.8%).</li><li>Most urbanised large state — <b>Goa</b> (about 62%); least urbanised — <b>Himachal Pradesh</b> (about 10%).</li></ul>Among Union Territories, Puducherry has the highest sex ratio and Daman & Diu the lowest. Notice the pattern: Kerala leads in social indicators; the Hindi heartland lags.</p>",
+     "hi": "<p>परीक्षक सबसे अधिक और सबसे कम पसंद करते हैं (चित्र 3):<ul><li>सर्वाधिक जनसंख्या — <b>उत्तर प्रदेश</b>; न्यूनतम — <b>सिक्किम</b>।</li><li>सर्वाधिक घनत्व — <b>बिहार (1,106)</b>; न्यूनतम — <b>अरुणाचल प्रदेश (17)</b>।</li><li>सर्वाधिक लिंगानुपात — <b>केरल (1,084)</b>; न्यूनतम — <b>हरियाणा (879)</b>।</li><li>सर्वाधिक साक्षरता — <b>केरल</b> (लगभग 94%); न्यूनतम — <b>बिहार</b> (लगभग 61.8%)।</li><li>सबसे नगरीकृत बड़ा राज्य — <b>गोवा</b> (लगभग 62%); सबसे कम — <b>हिमाचल प्रदेश</b> (लगभग 10%)।</li></ul>केंद्रशासित प्रदेशों में पुडुचेरी का लिंगानुपात सर्वाधिक और दमन-दीव का न्यूनतम है। प्रतिरूप देखिए: सामाजिक सूचकांकों में केरल आगे; हिंदी पट्टी पीछे।</p>"
+    }
+   },
+   {
+    "title": {
+     "en": "Four phases of growth since 1901",
+     "hi": "1901 से वृद्धि के चार चरण"
+    },
+    "body": {
+     "en": "<p>Look at Diagram 1. <b>1901–1921: stagnant</b> — high birth and high death rates; famines, epidemics and the influenza pandemic of 1918 kept growth near zero; <b>1911–21 is the only decade of negative growth</b>. That is why <b>1921</b> is called the \"<b>year of great divide</b>\" — after it, population never stopped rising. <b>1921–1951: steady growth</b> — better sanitation and famine relief slowly reduced deaths. <b>1951–1981: population explosion</b> — death rates fell sharply with modern medicine and development, while birth rates stayed high. <b>1981–2011: high but slowing growth</b> — birth rates began to fall with literacy, especially of women, and family planning (the national programme began in 1952).</p>",
+     "hi": "<p>चित्र 1 देखिए। <b>1901–1921: स्थिर</b> — ऊँची जन्म दर और ऊँची मृत्यु दर; अकाल, महामारियों और 1918 की इन्फ्लुएंज़ा महामारी ने वृद्धि लगभग शून्य रखी; <b>1911–21 ऋणात्मक वृद्धि वाला एकमात्र दशक है</b>। इसीलिए <b>1921</b> को \"<b>महान विभाजक वर्ष</b>\" कहते हैं — इसके बाद जनसंख्या कभी नहीं रुकी। <b>1921–1951: स्थिर वृद्धि</b> — बेहतर स्वच्छता और अकाल राहत से मृत्यु धीरे-धीरे घटी। <b>1951–1981: जनसंख्या विस्फोट</b> — आधुनिक चिकित्सा और विकास से मृत्यु दर तेज़ी से गिरी, जबकि जन्म दर ऊँची रही। <b>1981–2011: ऊँची पर घटती वृद्धि</b> — साक्षरता, विशेषतः स्त्री साक्षरता, और परिवार नियोजन (राष्ट्रीय कार्यक्रम 1952 में शुरू) से जन्म दर गिरने लगी।</p>"
+    }
+   },
+   {
+    "title": {
+     "en": "The demographic transition and India",
+     "hi": "जनांकिकीय संक्रमण और भारत"
+    },
+    "body": {
+     "en": "<p>The <b>demographic transition model</b> (Diagram 2) describes how a society moves from <b>high birth and death rates</b> (stage 1) to <b>falling death rates</b> with high birth rates (stage 2, fast growth), then <b>falling birth rates</b> (stage 3), and finally <b>low birth and death rates</b> (stage 4, stable). India’s phases fit: before 1921 was stage 1; the explosion of 1951–81 was stage 2; since the 1980s birth rates have been falling — India is in the later part of stage 3, with southern states such as Kerala and Tamil Nadu nearer stage 4. A large working-age share now gives India a <b>demographic dividend</b> — if people are educated and employed.</p>",
+     "hi": "<p><b>जनांकिकीय संक्रमण मॉडल</b> (चित्र 2) बताता है कि समाज कैसे <b>ऊँची जन्म व मृत्यु दर</b> (चरण 1) से <b>गिरती मृत्यु दर</b> और ऊँची जन्म दर (चरण 2, तेज़ वृद्धि), फिर <b>गिरती जन्म दर</b> (चरण 3), और अंत में <b>निम्न जन्म व मृत्यु दर</b> (चरण 4, स्थिर) तक जाता है। भारत के चरण इसमें बैठते हैं: 1921 से पहले चरण 1; 1951–81 का विस्फोट चरण 2; 1980 के दशक से जन्म दर गिर रही है — भारत चरण 3 के उत्तरार्ध में है, जबकि केरल और तमिलनाडु जैसे दक्षिणी राज्य चरण 4 के निकट हैं। बड़ा कार्यशील आयु वर्ग अब भारत को <b>जनांकिकीय लाभांश</b> देता है — यदि लोग शिक्षित और रोज़गार-युक्त हों।</p>"
+    }
+   },
+   {
+    "title": {
+     "en": "Where Indians live — and why",
+     "hi": "भारतीय कहाँ रहते हैं — और क्यों"
+    },
+    "body": {
+     "en": "<p>Population is very unevenly spread. <b>High densities</b> occur in the fertile <b>Ganga plain</b> (Bihar, West Bengal, Uttar Pradesh), on the coastal plains and deltas, and in Kerala — places with fertile alluvium, water and long settlement history, plus industrial and urban centres. <b>Low densities</b> occur in the <b>Himalaya</b> and the north-east hills (Arunachal Pradesh), the <b>Thar desert</b>, and the rugged forested plateaus of central India — limited by relief, climate, soil and accessibility. Physical factors explain the broad pattern; economic factors (irrigation, industry, cities) and history explain the details. Migration adds to it: rural-to-rural migration is the largest stream, dominated by women moving after marriage.</p>",
+     "hi": "<p>जनसंख्या बहुत असमान रूप से फैली है। <b>उच्च घनत्व</b> उपजाऊ <b>गंगा मैदान</b> (बिहार, पश्चिम बंगाल, उत्तर प्रदेश), तटीय मैदानों व डेल्टाओं और केरल में है — उपजाऊ जलोढ़, जल और लंबे बसाव इतिहास वाले स्थान, साथ ही औद्योगिक और नगरीय केंद्र। <b>निम्न घनत्व</b> <b>हिमालय</b> और उत्तर-पूर्वी पहाड़ियों (अरुणाचल प्रदेश), <b>थार मरुस्थल</b> और मध्य भारत के ऊबड़-खाबड़ वनाच्छादित पठारों में है — उच्चावच, जलवायु, मिट्टी और पहुँच से सीमित। भौतिक कारक मोटा प्रतिरूप समझाते हैं; आर्थिक कारक (सिंचाई, उद्योग, नगर) और इतिहास विवरण। प्रवास भी जुड़ता है: ग्रामीण-से-ग्रामीण प्रवास सबसे बड़ी धारा है, जिसमें विवाह के बाद जाने वाली स्त्रियाँ प्रमुख हैं।</p>"
+    }
+   },
+   {
+    "title": {
+     "en": "Remember this in the exam",
+     "hi": "परीक्षा में यह याद रखें"
+    },
+    "body": {
+     "en": "<p>Census 2011: 121.09 crore; growth 17.7%; density 382; sex ratio 943; child sex ratio 919; literacy 74.04%; urban ~31%. Bihar densest (1,106), Arunachal least dense (17); Kerala highest sex ratio (1,084), Haryana lowest (879); Kerala most literate, Bihar least; Goa most urbanised, Himachal least. First census 1872, first synchronous 1881; 1921 great divide (only negative decade 1911–21); 1951–81 explosion; family planning programme 1952. In an assertion–reason question, check whether the reason actually explains the assertion — \"first synchronous census 1881\" is true but does not explain 1921.</p>",
+     "hi": "<p>जनगणना 2011: 121.09 करोड़; वृद्धि 17.7%; घनत्व 382; लिंगानुपात 943; शिशु लिंगानुपात 919; साक्षरता 74.04%; नगरीय ~31%। बिहार सर्वाधिक घना (1,106), अरुणाचल न्यूनतम (17); केरल सर्वाधिक लिंगानुपात (1,084), हरियाणा न्यूनतम (879); केरल सर्वाधिक साक्षर, बिहार न्यूनतम; गोवा सर्वाधिक नगरीकृत, हिमाचल न्यूनतम। पहली जनगणना 1872, पहली समकालिक 1881; 1921 महान विभाजक (एकमात्र ऋणात्मक दशक 1911–21); 1951–81 विस्फोट; परिवार नियोजन कार्यक्रम 1952। अभिकथन–कारण प्रश्न में देखें कि कारण वास्तव में अभिकथन की व्याख्या करता है या नहीं — \"पहली समकालिक जनगणना 1881\" सत्य है पर 1921 की व्याख्या नहीं करता।</p>"
+    }
+   }
+  ],
+  "diagrams": [
+   {
+    "title": {
+     "en": "India’s population, 1901–2011",
+     "hi": "भारत की जनसंख्या, 1901–2011"
+    },
+    "svg": "<svg class=\"dg\" viewBox=\"0 0 400 290\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"50\" y=\"40\" width=\"60\" height=\"190\" class=\"f6\"/><rect x=\"110\" y=\"40\" width=\"90\" height=\"190\" class=\"f2\"/><rect x=\"200\" y=\"40\" width=\"90\" height=\"190\" class=\"f4\"/><rect x=\"290\" y=\"40\" width=\"90\" height=\"190\" class=\"f3\"/><line x1=\"50\" y1=\"230\" x2=\"390\" y2=\"230\" class=\"ln\"/><line x1=\"50\" y1=\"230\" x2=\"50\" y2=\"36\" class=\"ln\"/><line x1=\"45\" y1=\"230\" x2=\"50\" y2=\"230\" class=\"ln\"/><text x=\"42\" y=\"234\" class=\"ts\" text-anchor=\"end\">0</text><line x1=\"45\" y1=\"170\" x2=\"50\" y2=\"170\" class=\"ln\"/><text x=\"42\" y=\"174\" class=\"ts\" text-anchor=\"end\">40</text><line x1=\"45\" y1=\"110\" x2=\"50\" y2=\"110\" class=\"ln\"/><text x=\"42\" y=\"114\" class=\"ts\" text-anchor=\"end\">80</text><line x1=\"45\" y1=\"50\" x2=\"50\" y2=\"50\" class=\"ln\"/><text x=\"42\" y=\"54\" class=\"ts\" text-anchor=\"end\">120</text><text x=\"50\" y=\"246\" class=\"ts\" text-anchor=\"middle\">1901</text><text x=\"110\" y=\"246\" class=\"ts\" text-anchor=\"middle\">1921</text><text x=\"200\" y=\"246\" class=\"ts\" text-anchor=\"middle\">1951</text><text x=\"290\" y=\"246\" class=\"ts\" text-anchor=\"middle\">1981</text><text x=\"380\" y=\"246\" class=\"ts\" text-anchor=\"middle\">2011</text><path d=\"M 50 194.3 L 80 192.2 L 110 192.3 L 140 188.2 L 170 182.2 L 200 175.8 L 230 164.2 L 260 147.8 L 290 127.6 L 320 103.1 L 350 75.6 L 380 48.4\" class=\"hot\"/><circle cx=\"50\" cy=\"194.3\" r=\"3\" class=\"F4\"/><circle cx=\"80\" cy=\"192.2\" r=\"3\" class=\"F4\"/><circle cx=\"110\" cy=\"192.35\" r=\"3\" class=\"F4\"/><circle cx=\"140\" cy=\"188.15\" r=\"3\" class=\"F4\"/><circle cx=\"170\" cy=\"182.15\" r=\"3\" class=\"F4\"/><circle cx=\"200\" cy=\"175.85\" r=\"3\" class=\"F4\"/><circle cx=\"230\" cy=\"164.15\" r=\"3\" class=\"F4\"/><circle cx=\"260\" cy=\"147.8\" r=\"3\" class=\"F4\"/><circle cx=\"290\" cy=\"127.55000000000001\" r=\"3\" class=\"F4\"/><circle cx=\"320\" cy=\"103.10000000000001\" r=\"3\" class=\"F4\"/><circle cx=\"350\" cy=\"75.64999999999998\" r=\"3\" class=\"F4\"/><circle cx=\"380\" cy=\"48.35000000000002\" r=\"3\" class=\"F4\"/><text x=\"80\" y=\"56\" class=\"ts\" text-anchor=\"middle\">stagnant</text><text x=\"155\" y=\"56\" class=\"ts\" text-anchor=\"middle\">steady</text><text x=\"245\" y=\"56\" class=\"ts\" text-anchor=\"middle\">explosion</text><text x=\"335\" y=\"56\" class=\"ts\" text-anchor=\"middle\">high, slowing</text><text x=\"110\" y=\"178\" class=\"tb\">1921: great divide</text><text x=\"376\" y=\"40.35000000000002\" class=\"tb\" text-anchor=\"end\">121.1</text><text x=\"16\" y=\"30\" class=\"ts\">Population (crore)</text><text x=\"200\" y=\"266\" class=\"ts\" text-anchor=\"middle\">Census year</text><text x=\"200\" y=\"282\" class=\"ts\" text-anchor=\"middle\">1911–21 is the only decade of negative growth</text></svg>",
+    "caption": {
+     "en": "Census totals in crore (23.8 in 1901 to 121.1 in 2011), with the four NCERT phases shaded.",
+     "hi": "जनगणना जनसंख्या करोड़ में (1901 में 23.8 से 2011 में 121.1), NCERT के चार चरण छायांकित: stagnant (स्थिर, 1901–21), steady (नियमित वृद्धि, 1921–51), explosion (विस्फोट, 1951–81), high, slowing (ऊँची पर घटती, 1981–2011)। 1921 = महान विभाजक वर्ष; 1911–21 एकमात्र ऋणात्मक वृद्धि दशक।"
+    }
+   },
+   {
+    "title": {
+     "en": "Demographic transition model",
+     "hi": "जनांकिकीय संक्रमण मॉडल"
+    },
+    "svg": "<svg class=\"dg\" viewBox=\"0 0 400 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"40\" y=\"40\" width=\"80\" height=\"180\" class=\"f1\"/><text x=\"80\" y=\"34\" class=\"tb\" text-anchor=\"middle\">Stage 1</text><rect x=\"120\" y=\"40\" width=\"80\" height=\"180\" class=\"f6\"/><text x=\"160\" y=\"34\" class=\"tb\" text-anchor=\"middle\">Stage 2</text><rect x=\"200\" y=\"40\" width=\"80\" height=\"180\" class=\"f1\"/><text x=\"240\" y=\"34\" class=\"tb\" text-anchor=\"middle\">Stage 3</text><rect x=\"280\" y=\"40\" width=\"80\" height=\"180\" class=\"f6\"/><text x=\"320\" y=\"34\" class=\"tb\" text-anchor=\"middle\">Stage 4</text><line x1=\"40\" y1=\"220\" x2=\"360\" y2=\"220\" class=\"ln\"/><line x1=\"40\" y1=\"220\" x2=\"40\" y2=\"40\" class=\"ln\"/><path d=\"M 40 70 L 120 72 L 174.4 80 C 216 90 248 160 280 175 L 360 180\" class=\"hot\"/><path d=\"M 40 78 C 88 74 104 90 136 140 C 168 170 232 182 360 186\" class=\"cool\"/><path d=\"M 40 205 L 120 200 C 184 180 232 130 296 110 L 360 106\" class=\"dash\"/><text x=\"155.2\" y=\"98\" class=\"tb\" text-anchor=\"middle\">birth rate</text><text x=\"116.8\" y=\"150\" class=\"tb\" text-anchor=\"end\">death rate</text><text x=\"321.6\" y=\"100\" class=\"ts\" text-anchor=\"middle\">population</text><text x=\"80\" y=\"238\" class=\"ts\" text-anchor=\"middle\">high–high</text><text x=\"160\" y=\"238\" class=\"ts\" text-anchor=\"middle\">deaths fall</text><text x=\"240\" y=\"238\" class=\"ts\" text-anchor=\"middle\">births fall</text><text x=\"320\" y=\"238\" class=\"ts\" text-anchor=\"middle\">low–low</text><text x=\"240\" y=\"256\" class=\"tb\" text-anchor=\"middle\">India now: late stage 3</text></svg>",
+    "caption": {
+     "en": "Birth rate (red) and death rate (blue) through four stages; the gap between them is natural increase, so population (dashed) grows fastest in stages 2–3.",
+     "hi": "जन्म दर (लाल, birth rate) और मृत्यु दर (नीली, death rate) चार चरणों में: चरण 1 ऊँची–ऊँची, चरण 2 मृत्यु दर गिरती, चरण 3 जन्म दर गिरती, चरण 4 निम्न–निम्न। दोनों का अंतर प्राकृतिक वृद्धि है, इसलिए जनसंख्या (धराशायी) चरण 2–3 में सबसे तेज़ बढ़ती है। भारत अभी चरण 3 के उत्तरार्ध में।"
+    }
+   },
+   {
+    "title": {
+     "en": "Census 2011: state extremes",
+     "hi": "जनगणना 2011: राज्यों के चरम मान"
+    },
+    "svg": "<svg class=\"dg\" viewBox=\"0 0 400 250\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"100\" y=\"24\" class=\"tb\" text-anchor=\"middle\">Density (per km²)</text><text x=\"300\" y=\"24\" class=\"tb\" text-anchor=\"middle\">Sex ratio (F per 1,000 M)</text><text x=\"14\" y=\"64\" class=\"ts\">Bihar</text><rect x=\"70\" y=\"50\" width=\"110\" height=\"22\" class=\"F4\"/><text x=\"184\" y=\"66\" class=\"tb\">1106</text><text x=\"14\" y=\"114\" class=\"ts\">India</text><rect x=\"70\" y=\"100\" width=\"37.99276672694394\" height=\"22\" class=\"F1\"/><text x=\"111.99276672694394\" y=\"116\" class=\"tb\">382</text><text x=\"14\" y=\"164\" class=\"ts\">Arunachal</text><rect x=\"70\" y=\"150\" width=\"2\" height=\"22\" class=\"F2\"/><text x=\"76\" y=\"166\" class=\"tb\">17</text><text x=\"214\" y=\"64\" class=\"ts\">Kerala</text><rect x=\"262\" y=\"50\" width=\"90\" height=\"22\" class=\"F4\"/><text x=\"356\" y=\"66\" class=\"tb\">1084</text><text x=\"214\" y=\"114\" class=\"ts\">India</text><rect x=\"262\" y=\"100\" width=\"45.316901408450704\" height=\"22\" class=\"F1\"/><text x=\"311.3169014084507\" y=\"116\" class=\"tb\">943</text><text x=\"214\" y=\"164\" class=\"ts\">Haryana</text><rect x=\"262\" y=\"150\" width=\"25.035211267605636\" height=\"22\" class=\"F2\"/><text x=\"291.03521126760563\" y=\"166\" class=\"tb\">879</text><text x=\"300\" y=\"212\" class=\"ts\" text-anchor=\"middle\">bars start at 800</text><text x=\"200\" y=\"238\" class=\"ts\" text-anchor=\"middle\">India 2011: 121.09 crore, growth 17.7%, literacy 74.04%</text></svg>",
+    "caption": {
+     "en": "Highest and lowest states in Census 2011 for density and sex ratio, with the national value in between. The sex-ratio bars start at 800 to show the differences.",
+     "hi": "जनगणना 2011 में घनत्व और लिंगानुपात के लिए सर्वाधिक और न्यूनतम राज्य, बीच में राष्ट्रीय मान: घनत्व — बिहार 1,106, भारत 382, अरुणाचल 17; लिंगानुपात — केरल 1,084, भारत 943, हरियाणा 879 (दंड 800 से शुरू)।"
+    }
+   }
+  ],
+  "mistakes": [
+   {
+    "en": "1921 is the \"great divide\" because growth was negative in 1911–21 and positive ever after — not because of the 1881 census.",
+    "hi": "1921 \"महान विभाजक\" इसलिए है कि 1911–21 में वृद्धि ऋणात्मक और उसके बाद सदा धनात्मक रही — 1881 की जनगणना के कारण नहीं।"
+   },
+   {
+    "en": "The overall sex ratio of 2011 is 943; 919 is the CHILD (0–6) sex ratio.",
+    "hi": "2011 का समग्र लिंगानुपात 943 है; 919 शिशु (0–6) लिंगानुपात है।"
+   },
+   {
+    "en": "Highest density is Bihar, not West Bengal or Uttar Pradesh (Census 2011).",
+    "hi": "सर्वाधिक घनत्व बिहार का है, पश्चिम बंगाल या उत्तर प्रदेश का नहीं (जनगणना 2011)।"
+   }
+  ],
+  "check": [
+   {
+    "q": {
+     "en": "Population density of India in 2011?",
+     "hi": "2011 में भारत का जनसंख्या घनत्व?"
+    },
+    "a": {
+     "en": "382 persons per km².",
+     "hi": "382 व्यक्ति प्रति किमी²।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which state had the lowest sex ratio in 2011?",
+     "hi": "2011 में सबसे कम लिंगानुपात किस राज्य का?"
+    },
+    "a": {
+     "en": "Haryana (879).",
+     "hi": "हरियाणा (879)।"
+    }
+   },
+   {
+    "q": {
+     "en": "When was the first synchronous census?",
+     "hi": "पहली समकालिक जनगणना कब हुई?"
+    },
+    "a": {
+     "en": "1881.",
+     "hi": "1881।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which phase is called the population explosion?",
+     "hi": "किस चरण को जनसंख्या विस्फोट कहते हैं?"
+    },
+    "a": {
+     "en": "1951–1981.",
+     "hi": "1951–1981।"
+    }
+   }
+  ]
+ }
+});
+
+Object.assign(window.NETDATA.extra, {
+ "g10-t9": {
+  "level": 2,
+  "minutes": 35,
+  "before": {
+   "en": "Recall the physiography and industrial regions: transport lines follow relief and connect resource and market regions.",
+   "hi": "भू-आकृति और औद्योगिक प्रदेश याद करें: परिवहन मार्ग उच्चावच का अनुसरण करते हैं और संसाधन व बाज़ार प्रदेशों को जोड़ते हैं।"
+  },
+  "goals": [
+   {
+    "en": "Recall milestones of railways and the main road corridors.",
+    "hi": "रेलवे के पड़ाव और प्रमुख सड़क गलियारे याद रखना।"
+   },
+   {
+    "en": "Name the national waterways and the major ports with their special features.",
+    "hi": "राष्ट्रीय जलमार्ग और प्रमुख बंदरगाहों को उनकी विशेषताओं सहित बताना।"
+   },
+   {
+    "en": "Outline regional planning in India: DVC, target-area programmes, growth poles and NITI Aayog.",
+    "hi": "भारत में प्रादेशिक नियोजन की रूपरेखा देना: DVC, लक्ष्य-क्षेत्र कार्यक्रम, वृद्धि ध्रुव और नीति आयोग।"
+   }
+  ],
+  "steps": [
+   {
+    "title": {
+     "en": "Transport as the nervous system",
+     "hi": "परिवहन — तंत्रिका तंत्र"
+    },
+    "body": {
+     "en": "<p>If industries are the muscles of an economy, transport is its <b>nervous system</b>: it links raw materials to factories and factories to markets and ports. In India the shape of the network follows geography. The flat Northern Plains carry the densest rail and road networks; the Himalaya, the Thar and the forested plateaus have sparse ones. India’s <b>first train</b> ran from <b>Mumbai (Bori Bunder) to Thane on 16 April 1853</b>, about 34 km. Three gauges were used: broad (1.676 m), metre and narrow; most lines have now been converted to broad gauge. The <b>Konkan Railway</b> (Roha to near Mangaluru, about 740 km, opened in 1998) crosses rivers and hills of the Western Ghats coast — an engineering marvel.</p>",
+     "hi": "<p>यदि उद्योग अर्थव्यवस्था की मांसपेशियाँ हैं तो परिवहन उसका <b>तंत्रिका तंत्र</b> है: यह कच्चे माल को कारखानों से और कारखानों को बाज़ारों व बंदरगाहों से जोड़ता है। भारत में जाल का आकार भूगोल के अनुसार है। समतल उत्तरी मैदान में रेल और सड़कों का सबसे घना जाल है; हिमालय, थार और वनाच्छादित पठारों में विरल। भारत की <b>पहली रेलगाड़ी</b> <b>16 अप्रैल 1853 को मुंबई (बोरी बंदर) से ठाणे</b> तक, लगभग 34 किमी चली। तीन गेज रहे: बड़ी (1.676 मी), मीटर और छोटी; अधिकांश लाइनें अब बड़ी गेज में बदल चुकी हैं। <b>कोंकण रेलवे</b> (रोहा से मंगलुरु के पास तक, लगभग 740 किमी, 1998 में शुरू) पश्चिमी घाट तट की नदियों और पहाड़ियों को पार करती है — अभियांत्रिकी का चमत्कार।</p>"
+    }
+   },
+   {
+    "title": {
+     "en": "Road corridors",
+     "hi": "सड़क गलियारे"
+    },
+    "body": {
+     "en": "<p>Look at Diagram 1. Under the National Highways Development Project, the <b>Golden Quadrilateral</b> joins the four metros <b>Delhi–Mumbai–Chennai–Kolkata</b>. Two more corridors cross it: the <b>North–South corridor</b> from <b>Srinagar to Kanyakumari</b>, and the <b>East–West corridor</b> from <b>Silchar (Assam) to Porbandar (Gujarat)</b>. They meet near Jhansi. Later programmes such as <b>Bharatmala</b> (2017) extend economic corridors, border and coastal roads. Roads are vital for short distances, rural areas and the hills, where railways are costly. Remember the end-points carefully — examiners swap Silchar and Porbandar with other towns.</p>",
+     "hi": "<p>चित्र 1 देखिए। राष्ट्रीय राजमार्ग विकास परियोजना के अंतर्गत <b>स्वर्णिम चतुर्भुज</b> चार महानगरों <b>दिल्ली–मुंबई–चेन्नई–कोलकाता</b> को जोड़ता है। दो और गलियारे इसे काटते हैं: <b>श्रीनगर से कन्याकुमारी</b> तक <b>उत्तर–दक्षिण गलियारा</b>, और <b>सिलचर (असम) से पोरबंदर (गुजरात)</b> तक <b>पूर्व–पश्चिम गलियारा</b>। ये झाँसी के पास मिलते हैं। बाद के कार्यक्रम जैसे <b>भारतमाला</b> (2017) आर्थिक गलियारों, सीमा और तटीय सड़कों का विस्तार करते हैं। सड़कें छोटी दूरी, ग्रामीण क्षेत्रों और पहाड़ों के लिए आवश्यक हैं, जहाँ रेलवे महँगी है। अंत-बिंदु ध्यान से याद रखें — परीक्षक सिलचर और पोरबंदर को अन्य नगरों से बदल देते हैं।</p>"
+    }
+   },
+   {
+    "title": {
+     "en": "Inland waterways",
+     "hi": "अंतर्देशीय जलमार्ग"
+    },
+    "body": {
+     "en": "<p>Water transport is the cheapest for bulky goods and is fuel-efficient. The first three national waterways are: <b>NW-1</b> — the Ganga–Bhagirathi–Hugli system from <b>Prayagraj to Haldia</b>, the longest; <b>NW-2</b> — the Brahmaputra from <b>Dhubri to Sadiya</b>; <b>NW-3</b> — the West Coast Canal in Kerala from <b>Kottapuram to Kollam</b>, with the Champakara and Udyogmandal canals. Many more waterways have since been declared. Problems include seasonal fall in water level, silting and shifting channels — which is why most cargo still moves by rail and road. The <b>Inland Waterways Authority of India</b> develops these routes.</p>",
+     "hi": "<p>भारी माल के लिए जल परिवहन सबसे सस्ता और ईंधन-कुशल है। पहले तीन राष्ट्रीय जलमार्ग: <b>NW-1</b> — गंगा–भागीरथी–हुगली तंत्र, <b>प्रयागराज से हल्दिया</b>, सबसे लंबा; <b>NW-2</b> — ब्रह्मपुत्र, <b>धुबरी से सदिया</b>; <b>NW-3</b> — केरल की पश्चिमी तट नहर, <b>कोट्टापुरम से कोल्लम</b>, चंपकारा और उद्योगमंडल नहरों सहित। तब से अनेक और जलमार्ग घोषित हुए हैं। समस्याएँ: मौसमी जल-स्तर गिरावट, गाद भराव और खिसकती धाराएँ — इसीलिए अधिकांश माल अब भी रेल और सड़क से जाता है। <b>भारतीय अंतर्देशीय जलमार्ग प्राधिकरण</b> इन मार्गों का विकास करता है।</p>"
+    }
+   },
+   {
+    "title": {
+     "en": "Major ports, coast by coast",
+     "hi": "प्रमुख बंदरगाह, तट-दर-तट"
+    },
+    "body": {
+     "en": "<p>Diagram 2, west coast from north: <b>Deendayal (Kandla)</b> — a <b>tidal port</b> in the Gulf of Kachchh, built after Partition to replace Karachi; <b>Mumbai</b> — the largest natural harbour; <b>Jawaharlal Nehru Port (Nhava Sheva)</b> — the largest container port; <b>Marmagao</b> (Goa) — iron-ore export; <b>New Mangalore</b> — Kudremukh iron ore; <b>Kochi</b> — a natural harbour at the head of the <b>Vembanad lagoon</b>. East coast from south: <b>V.O. Chidambaranar (Tuticorin)</b>; <b>Chennai</b> — the oldest artificial harbour on the east coast; <b>Kamarajar (Ennore)</b> — the first corporatised major port; <b>Visakhapatnam</b> — the <b>deepest land-locked</b>, well-protected harbour; <b>Paradip</b> — iron ore; <b>Kolkata–Haldia</b> — a <b>riverine</b> port on the Hugli with a <b>silting</b> problem.</p>",
+     "hi": "<p>चित्र 2, पश्चिमी तट उत्तर से: <b>दीनदयाल (कांडला)</b> — कच्छ की खाड़ी में <b>ज्वारीय बंदरगाह</b>, विभाजन के बाद कराची की जगह बना; <b>मुंबई</b> — सबसे बड़ा प्राकृतिक पोताश्रय; <b>जवाहरलाल नेहरू पत्तन (न्हावा शेवा)</b> — सबसे बड़ा कंटेनर बंदरगाह; <b>मार्मागाओ</b> (गोवा) — लौह अयस्क निर्यात; <b>न्यू मंगलौर</b> — कुद्रेमुख लौह अयस्क; <b>कोच्चि</b> — <b>वेम्बनाड लैगून</b> के मुहाने पर प्राकृतिक पोताश्रय। पूर्वी तट दक्षिण से: <b>वी.ओ. चिदंबरनार (तूतीकोरिन)</b>; <b>चेन्नई</b> — पूर्वी तट का सबसे पुराना कृत्रिम पोताश्रय; <b>कामराजर (एन्नोर)</b> — पहला निगमित प्रमुख बंदरगाह; <b>विशाखापत्तनम</b> — <b>सबसे गहरा स्थलरुद्ध</b>, सुरक्षित पोताश्रय; <b>पारादीप</b> — लौह अयस्क; <b>कोलकाता–हल्दिया</b> — हुगली पर <b>नदी</b> बंदरगाह, <b>गाद</b> की समस्या सहित।</p>"
+    }
+   },
+   {
+    "title": {
+     "en": "Regional planning: from DVC to NITI Aayog",
+     "hi": "प्रादेशिक नियोजन: DVC से नीति आयोग तक"
+    },
+    "body": {
+     "en": "<p>India plans not only sectors but <b>regions</b>, because development is uneven (Diagram 3). The <b>Damodar Valley Corporation (1948)</b>, India’s first multipurpose river-valley project, was modelled on the <b>Tennessee Valley Authority (TVA)</b> of the USA — flood control, irrigation, power and regional development in one basin. Five-Year Plans began in 1951. <b>Target-area programmes</b> addressed problem regions: Command Area Development, the <b>Drought Prone Areas Programme (1973)</b>, the <b>Desert Development Programme (1977–78)</b>, hill-area and tribal sub-plans. <b>Target-group</b> programmes helped small and marginal farmers and the rural poor. The <b>NITI Aayog</b> replaced the Planning Commission on <b>1 January 2015</b>; its Aspirational Districts Programme focuses on the most backward districts.</p>",
+     "hi": "<p>भारत केवल क्षेत्रों (sectors) का नहीं, <b>प्रदेशों</b> का भी नियोजन करता है, क्योंकि विकास असमान है (चित्र 3)। <b>दामोदर घाटी निगम (1948)</b> — भारत की पहली बहुउद्देशीय नदी घाटी परियोजना — अमेरिका के <b>टेनेसी घाटी प्राधिकरण (TVA)</b> के आदर्श पर बना — एक ही द्रोणी में बाढ़ नियंत्रण, सिंचाई, बिजली और प्रादेशिक विकास। पंचवर्षीय योजनाएँ 1951 में शुरू हुईं। <b>लक्ष्य-क्षेत्र कार्यक्रमों</b> ने समस्याग्रस्त प्रदेशों पर ध्यान दिया: कमान क्षेत्र विकास, <b>सूखा प्रवण क्षेत्र कार्यक्रम (1973)</b>, <b>मरुस्थल विकास कार्यक्रम (1977–78)</b>, पर्वतीय क्षेत्र और जनजातीय उप-योजनाएँ। <b>लक्ष्य-समूह</b> कार्यक्रमों ने लघु व सीमांत किसानों और ग्रामीण निर्धनों की मदद की। <b>नीति आयोग</b> ने <b>1 जनवरी 2015</b> को योजना आयोग का स्थान लिया; इसका आकांक्षी ज़िला कार्यक्रम सबसे पिछड़े ज़िलों पर केंद्रित है।</p>"
+    }
+   },
+   {
+    "title": {
+     "en": "Growth poles and the exam summary",
+     "hi": "वृद्धि ध्रुव और परीक्षा सार"
+    },
+    "body": {
+     "en": "<p>The <b>growth pole</b> idea of <b>François Perroux</b> says development starts at a few dynamic centres with propulsive industries and then spreads to the surroundings; Boudeville gave it a geographical (growth centre) form. Indian planners tried a hierarchy of growth centres down to the village level, but \"spread\" effects were often weaker than \"backwash\" effects. <b>Summary:</b> first train Mumbai–Thane 16 April 1853; GQ Delhi–Mumbai–Chennai–Kolkata; N–S Srinagar–Kanyakumari; E–W Silchar–Porbandar; NW-1 Prayagraj–Haldia, NW-2 Dhubri–Sadiya, NW-3 Kottapuram–Kollam; Kandla tidal, Visakhapatnam deepest land-locked, Kolkata riverine, Kochi lagoon, Marmagao iron ore; DVC 1948 = TVA; DPAP 1973; DDP 1977–78; NITI Aayog 2015.</p>",
+     "hi": "<p><b>फ़्रांस्वा पेरू</b> का <b>वृद्धि ध्रुव</b> विचार कहता है कि विकास प्रेरक उद्योगों वाले कुछ गतिशील केंद्रों से शुरू होकर आसपास फैलता है; बूदविल ने इसे भौगोलिक (वृद्धि केंद्र) रूप दिया। भारतीय नियोजकों ने गाँव स्तर तक वृद्धि केंद्रों का पदानुक्रम आज़माया, पर \"प्रसार\" प्रभाव प्रायः \"प्रतिक्षेप (backwash)\" प्रभावों से कमज़ोर रहे। <b>सार:</b> पहली ट्रेन मुंबई–ठाणे 16 अप्रैल 1853; स्वर्णिम चतुर्भुज दिल्ली–मुंबई–चेन्नई–कोलकाता; उ–द श्रीनगर–कन्याकुमारी; पू–प सिलचर–पोरबंदर; NW-1 प्रयागराज–हल्दिया, NW-2 धुबरी–सदिया, NW-3 कोट्टापुरम–कोल्लम; कांडला ज्वारीय, विशाखापत्तनम सबसे गहरा स्थलरुद्ध, कोलकाता नदी बंदरगाह, कोच्चि लैगून, मार्मागाओ लौह अयस्क; DVC 1948 = TVA; DPAP 1973; DDP 1977–78; नीति आयोग 2015।</p>"
+    }
+   }
+  ],
+  "diagrams": [
+   {
+    "title": {
+     "en": "Golden Quadrilateral and N–S, E–W corridors (schematic)",
+     "hi": "स्वर्णिम चतुर्भुज और उ–द, पू–प गलियारे (योजनात्मक)"
+    },
+    "svg": "<svg class=\"dg\" viewBox=\"0 0 400 360\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"160,96 312,168 236,280 80,214\" class=\"f3\"/><path d=\"M 160 96 L 312 168 L 236 280 L 80 214 Z\" class=\"hot\"/><path d=\"M 148 40 L 160 96 L 176 170 L 196 340\" class=\"cool\"/><path d=\"M 30 186 L 176 170 L 300 150 L 380 140\" class=\"dash\"/><circle cx=\"160\" cy=\"96\" r=\"5\" class=\"F1\"/><circle cx=\"80\" cy=\"214\" r=\"5\" class=\"F1\"/><circle cx=\"236\" cy=\"280\" r=\"5\" class=\"F1\"/><circle cx=\"312\" cy=\"168\" r=\"5\" class=\"F1\"/><circle cx=\"148\" cy=\"40\" r=\"5\" class=\"F1\"/><circle cx=\"196\" cy=\"340\" r=\"5\" class=\"F1\"/><circle cx=\"30\" cy=\"186\" r=\"5\" class=\"F1\"/><circle cx=\"380\" cy=\"140\" r=\"5\" class=\"F1\"/><circle cx=\"176\" cy=\"170\" r=\"4\" class=\"ln\"/><text x=\"168\" y=\"90\" class=\"tb\">Delhi</text><text x=\"72\" y=\"218\" class=\"tb\" text-anchor=\"end\">Mumbai</text><text x=\"244\" y=\"284\" class=\"tb\">Chennai</text><text x=\"320\" y=\"184\" class=\"tb\">Kolkata</text><text x=\"156\" y=\"44\" class=\"t\">Srinagar</text><text x=\"204\" y=\"344\" class=\"t\">Kanyakumari</text><text x=\"30\" y=\"176\" class=\"t\">Porbandar</text><text x=\"380\" y=\"130\" class=\"t\" text-anchor=\"end\">Silchar</text><text x=\"182\" y=\"186\" class=\"ts\">Jhansi</text><line x1=\"250\" y1=\"300\" x2=\"274\" y2=\"300\" class=\"hot\"/><text x=\"280\" y=\"304\" class=\"ts\">Golden Quadrilateral</text><line x1=\"250\" y1=\"316\" x2=\"274\" y2=\"316\" class=\"cool\"/><text x=\"280\" y=\"320\" class=\"ts\">North–South</text><line x1=\"250\" y1=\"332\" x2=\"274\" y2=\"332\" class=\"dash\"/><text x=\"280\" y=\"336\" class=\"ts\">East–West</text><text x=\"14\" y=\"20\" class=\"ts\">Schematic, not to scale</text></svg>",
+    "caption": {
+     "en": "Schematic, not to scale: cities shown only as relative nodes. The Golden Quadrilateral links the four metros; the North–South (Srinagar–Kanyakumari) and East–West (Silchar–Porbandar) corridors cross near Jhansi.",
+     "hi": "योजनात्मक, पैमाने पर नहीं: नगर केवल सापेक्ष बिंदु। स्वर्णिम चतुर्भुज (लाल) चार महानगरों दिल्ली–कोलकाता–चेन्नई–मुंबई को जोड़ता है; उत्तर–दक्षिण गलियारा (नीला, श्रीनगर–कन्याकुमारी) और पूर्व–पश्चिम गलियारा (धराशायी, सिलचर–पोरबंदर) झाँसी के पास मिलते हैं।"
+    }
+   },
+   {
+    "title": {
+     "en": "Major ports of the west and east coasts",
+     "hi": "पश्चिमी और पूर्वी तट के प्रमुख बंदरगाह"
+    },
+    "svg": "<svg class=\"dg\" viewBox=\"0 0 400 300\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"100\" y=\"22\" class=\"tb\" text-anchor=\"middle\">West coast (N → S)</text><text x=\"300\" y=\"22\" class=\"tb\" text-anchor=\"middle\">East coast (N → S)</text><line x1=\"30\" y1=\"40\" x2=\"30\" y2=\"290\" class=\"cool\"/><line x1=\"230\" y1=\"40\" x2=\"230\" y2=\"290\" class=\"cool\"/><circle cx=\"30\" cy=\"52\" r=\"5\" class=\"F4\"/><text x=\"42\" y=\"52\" class=\"tb\">Deendayal (Kandla)</text><text x=\"42\" y=\"66\" class=\"ts\">tidal port, Gulf of Kachchh</text><circle cx=\"30\" cy=\"96\" r=\"5\" class=\"F4\"/><text x=\"42\" y=\"96\" class=\"tb\">Mumbai</text><text x=\"42\" y=\"110\" class=\"ts\">largest natural harbour</text><circle cx=\"30\" cy=\"140\" r=\"5\" class=\"F4\"/><text x=\"42\" y=\"140\" class=\"tb\">JNPT (Nhava Sheva)</text><text x=\"42\" y=\"154\" class=\"ts\">largest container port</text><circle cx=\"30\" cy=\"184\" r=\"5\" class=\"F4\"/><text x=\"42\" y=\"184\" class=\"tb\">Marmagao</text><text x=\"42\" y=\"198\" class=\"ts\">iron-ore export (Goa)</text><circle cx=\"30\" cy=\"228\" r=\"5\" class=\"F4\"/><text x=\"42\" y=\"228\" class=\"tb\">New Mangalore</text><text x=\"42\" y=\"242\" class=\"ts\">Kudremukh iron ore</text><circle cx=\"30\" cy=\"272\" r=\"5\" class=\"F4\"/><text x=\"42\" y=\"272\" class=\"tb\">Kochi</text><text x=\"42\" y=\"286\" class=\"ts\">Vembanad lagoon harbour</text><circle cx=\"230\" cy=\"52\" r=\"5\" class=\"F4\"/><text x=\"242\" y=\"52\" class=\"tb\">Kolkata–Haldia</text><text x=\"242\" y=\"66\" class=\"ts\">riverine, silting</text><circle cx=\"230\" cy=\"96\" r=\"5\" class=\"F4\"/><text x=\"242\" y=\"96\" class=\"tb\">Paradip</text><text x=\"242\" y=\"110\" class=\"ts\">iron ore (Odisha)</text><circle cx=\"230\" cy=\"140\" r=\"5\" class=\"F4\"/><text x=\"242\" y=\"140\" class=\"tb\">Visakhapatnam</text><text x=\"242\" y=\"154\" class=\"ts\">deepest land-locked</text><circle cx=\"230\" cy=\"184\" r=\"5\" class=\"F4\"/><text x=\"242\" y=\"184\" class=\"tb\">Kamarajar (Ennore)</text><text x=\"242\" y=\"198\" class=\"ts\">first corporatised</text><circle cx=\"230\" cy=\"228\" r=\"5\" class=\"F4\"/><text x=\"242\" y=\"228\" class=\"tb\">Chennai</text><text x=\"242\" y=\"242\" class=\"ts\">oldest artificial (east)</text><circle cx=\"230\" cy=\"272\" r=\"5\" class=\"F4\"/><text x=\"242\" y=\"272\" class=\"tb\">V.O.C. (Tuticorin)</text><text x=\"242\" y=\"286\" class=\"ts\">southernmost east port</text></svg>",
+    "caption": {
+     "en": "The major ports in coastal order with the feature most often asked. Schematic list; positions are not to scale.",
+     "hi": "प्रमुख बंदरगाह तटीय क्रम में, सबसे अधिक पूछी जाने वाली विशेषता के साथ। पश्चिमी तट: दीनदयाल (कांडला) — ज्वारीय; मुंबई — सबसे बड़ा प्राकृतिक पोताश्रय; JNPT — सबसे बड़ा कंटेनर बंदरगाह; मार्मागाओ — लौह अयस्क; न्यू मंगलौर — कुद्रेमुख अयस्क; कोच्चि — वेम्बनाड लैगून। पूर्वी तट: कोलकाता–हल्दिया — नदी बंदरगाह, गाद; पारादीप — लौह अयस्क; विशाखापत्तनम — सबसे गहरा स्थलरुद्ध; कामराजर (एन्नोर) — पहला निगमित; चेन्नई — सबसे पुराना कृत्रिम; वी.ओ.सी. (तूतीकोरिन)।"
+    }
+   },
+   {
+    "title": {
+     "en": "Waterways and regional-planning milestones",
+     "hi": "जलमार्ग और प्रादेशिक नियोजन के पड़ाव"
+    },
+    "svg": "<svg class=\"dg\" viewBox=\"0 0 400 260\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"200\" y=\"22\" class=\"tb\" text-anchor=\"middle\">National waterways</text><rect x=\"20\" y=\"32\" width=\"56\" height=\"24\" rx=\"4\" class=\"F1\"/><text x=\"48\" y=\"49\" class=\"tw\" text-anchor=\"middle\">NW-1</text><text x=\"86\" y=\"49\" class=\"t\">Ganga–Hugli: Prayagraj–Haldia</text><rect x=\"20\" y=\"62\" width=\"56\" height=\"24\" rx=\"4\" class=\"F1\"/><text x=\"48\" y=\"79\" class=\"tw\" text-anchor=\"middle\">NW-2</text><text x=\"86\" y=\"79\" class=\"t\">Brahmaputra: Dhubri–Sadiya</text><rect x=\"20\" y=\"92\" width=\"56\" height=\"24\" rx=\"4\" class=\"F1\"/><text x=\"48\" y=\"109\" class=\"tw\" text-anchor=\"middle\">NW-3</text><text x=\"86\" y=\"109\" class=\"t\">West Coast Canal: Kottapuram–Kollam</text><text x=\"200\" y=\"140\" class=\"tb\" text-anchor=\"middle\">Regional planning timeline</text><line x1=\"30\" y1=\"180\" x2=\"370\" y2=\"180\" class=\"ln\" marker-end=\"url(#arr)\"/><circle cx=\"50\" cy=\"180\" r=\"5\" class=\"F2\"/><text x=\"50\" y=\"168\" class=\"tb\" text-anchor=\"middle\">1948</text><text x=\"50\" y=\"200\" class=\"ts\" text-anchor=\"middle\">DVC (=TVA)</text><circle cx=\"125\" cy=\"180\" r=\"5\" class=\"F2\"/><text x=\"125\" y=\"168\" class=\"tb\" text-anchor=\"middle\">1951</text><text x=\"125\" y=\"200\" class=\"ts\" text-anchor=\"middle\">1st Plan</text><circle cx=\"200\" cy=\"180\" r=\"5\" class=\"F2\"/><text x=\"200\" y=\"168\" class=\"tb\" text-anchor=\"middle\">1973</text><text x=\"200\" y=\"200\" class=\"ts\" text-anchor=\"middle\">DPAP</text><circle cx=\"275\" cy=\"180\" r=\"5\" class=\"F2\"/><text x=\"275\" y=\"168\" class=\"tb\" text-anchor=\"middle\">1977–78</text><text x=\"275\" y=\"200\" class=\"ts\" text-anchor=\"middle\">DDP</text><circle cx=\"350\" cy=\"180\" r=\"5\" class=\"F4\"/><text x=\"350\" y=\"168\" class=\"tb\" text-anchor=\"middle\">2015</text><text x=\"350\" y=\"200\" class=\"ts\" text-anchor=\"middle\">NITI Aayog</text><text x=\"200\" y=\"236\" class=\"ts\" text-anchor=\"middle\">DPAP = Drought Prone Areas Programme;</text><text x=\"200\" y=\"250\" class=\"ts\" text-anchor=\"middle\">DDP = Desert Development Programme</text></svg>",
+    "caption": {
+     "en": "The first three national waterways and the main milestones of regional planning, from the Damodar Valley Corporation (1948) to the NITI Aayog (2015).",
+     "hi": "पहले तीन राष्ट्रीय जलमार्ग — NW-1 गंगा–हुगली (प्रयागराज–हल्दिया), NW-2 ब्रह्मपुत्र (धुबरी–सदिया), NW-3 पश्चिमी तट नहर (कोट्टापुरम–कोल्लम) — और प्रादेशिक नियोजन के पड़ाव: 1948 दामोदर घाटी निगम (TVA के आदर्श पर), 1951 पहली योजना, 1973 सूखा प्रवण क्षेत्र कार्यक्रम, 1977–78 मरुस्थल विकास कार्यक्रम, 2015 नीति आयोग।"
+    }
+   }
+  ],
+  "mistakes": [
+   {
+    "en": "The E–W corridor is Silchar–Porbandar, not Guwahati–Kandla.",
+    "hi": "पूर्व–पश्चिम गलियारा सिलचर–पोरबंदर है, गुवाहाटी–कांडला नहीं।"
+   },
+   {
+    "en": "Kandla (Deendayal) is a tidal port; Visakhapatnam is the deepest land-locked port; Kochi lies on the Vembanad lagoon.",
+    "hi": "कांडला (दीनदयाल) ज्वारीय बंदरगाह है; विशाखापत्तनम सबसे गहरा स्थलरुद्ध; कोच्चि वेम्बनाड लैगून पर।"
+   },
+   {
+    "en": "DVC was modelled on the TVA of the USA, not on a Soviet scheme.",
+    "hi": "DVC अमेरिका के TVA के आदर्श पर बना, किसी सोवियत योजना पर नहीं।"
+   },
+   {
+    "en": "NW-2 is on the Brahmaputra (Dhubri–Sadiya), not on the Ganga.",
+    "hi": "NW-2 ब्रह्मपुत्र (धुबरी–सदिया) पर है, गंगा पर नहीं।"
+   }
+  ],
+  "check": [
+   {
+    "q": {
+     "en": "When and between which stations did India’s first train run?",
+     "hi": "भारत की पहली ट्रेन कब और किन स्टेशनों के बीच चली?"
+    },
+    "a": {
+     "en": "16 April 1853, Mumbai (Bori Bunder) to Thane.",
+     "hi": "16 अप्रैल 1853, मुंबई (बोरी बंदर) से ठाणे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which port has a serious silting problem?",
+     "hi": "किस बंदरगाह में गाद की गंभीर समस्या है?"
+    },
+    "a": {
+     "en": "Kolkata (Hugli river port).",
+     "hi": "कोलकाता (हुगली नदी बंदरगाह)।"
+    }
+   },
+   {
+    "q": {
+     "en": "End-points of NW-1?",
+     "hi": "NW-1 के अंत-बिंदु?"
+    },
+    "a": {
+     "en": "Prayagraj and Haldia.",
+     "hi": "प्रयागराज और हल्दिया।"
+    }
+   },
+   {
+    "q": {
+     "en": "When did NITI Aayog replace the Planning Commission?",
+     "hi": "नीति आयोग ने योजना आयोग का स्थान कब लिया?"
+    },
+    "a": {
+     "en": "1 January 2015.",
+     "hi": "1 जनवरी 2015।"
+    }
+   },
+   {
+    "q": {
+     "en": "Who proposed the growth pole concept?",
+     "hi": "वृद्धि ध्रुव अवधारणा किसने दी?"
+    },
+    "a": {
+     "en": "François Perroux.",
+     "hi": "फ़्रांस्वा पेरू।"
+    }
+   }
+  ]
+ }
+});
+
+Object.assign(window.NETDATA.qlevel, {"g10-q1":3,"g10-q2":2,"g10-q3":3,"g10-q4":1,"g10-q5":1,"g10-q6":3,"g10-q7":3,"g10-q8":3,"g10-q9":1,"g10-q10":2,"g10-q11":1,"g10-q12":3,"g10-q13":3,"g10-q14":1,"g10-q15":2,"g10-q16":3,"g10-q17":1,"g10-q18":3,"g10-q19":3,"g10-q20":1,"g10-q21":1,"g10-q22":1,"g10-q23":2,"g10-q24":3,"g10-q25":1,"g10-q26":3,"g10-q27":1,"g10-q28":1,"g10-q29":3,"g10-q30":3});
